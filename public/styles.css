@@ -941,6 +941,44 @@ body, body *, body [contenteditable] {
 .detail-copy { padding: 44px 7% 44px; }
 .detail h1 { font-size: clamp(36px, 4.1vw, 52px); line-height: 1.05; }
 
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-block-start: 24px;
+}
+.detail-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.detail-retailer-link {
+  padding: 8px 16px;
+  background: var(--su-accent);
+  color: var(--su-on-dark);
+}
+.detail-back-link {
+  color: var(--su-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--su-text-muted);
+  text-underline-offset: 4px;
+}
+.detail-actions a:focus-visible {
+  outline: 2px solid var(--su-accent-ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .detail-retailer-link:hover { background: var(--su-accent-hover); }
+  .detail-back-link:hover { color: var(--su-accent-ink); }
+}
+
 @media (max-width: 740px) {
   .shop-section { padding-bottom: 40px; }
   .size-cell { min-width: 36px; min-height: 34px; }

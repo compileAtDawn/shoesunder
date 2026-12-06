@@ -169,7 +169,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(detail, /Compared with Amazon&#39;s listed/);
     assert.match(detail, new RegExp(deal.audience));
     assert.match(detail, new RegExp(deal.asin));
-    assert.match(detail, /Sizes observed/);
+    assert.match(detail, /Size at observed price/);
     const withSizeGap = products.find(p => p.deal && p.image && p.sizes.includes('8') &&
       p.sizes.includes('9') && !p.sizes.includes('8.5'));
     assert.ok(withSizeGap);
@@ -184,7 +184,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.doesNotMatch(relatedCards, /class="product-meta">Sizes /);
     globalThis.location = new URL(`http://localhost/shoe/${picksForDate()[0].slug}?from=%2Ftoday`);
     listeners.get('popstate')();
-    assert.match(elements.get('#app').innerHTML, /href="\/today" data-link>← Back to deals/);
+    assert.match(elements.get('#app').innerHTML, /class="detail-back-link" href="\/today" data-link>.* Back to deals/);
   } finally {
     for (const [key, value] of Object.entries(saved)) {
       if (value === undefined) delete globalThis[key]; else globalThis[key] = value;

@@ -58,6 +58,8 @@ Today’s Picks appears at the left of the results row in every catalog view. Th
 
 ### Brands
 
+The catalog includes coupon-only offers by default. Turn off **Include coupons** to see only observed price reductions. The URL records the choice, and coupon cards display the observed item price before applying the coupon.
+
 Open **Brands** to search the brand names and check one or more entries. Results match any checked brand and still respect the other active filters. **Clear** removes the brand selections while keeping the other filters. Brand selections can be shared with repeated URL parameters, such as `/?brand=new+balance&brand=asics`.
 
 The dropdown uses the brands recorded on listed deals and groups products without a recorded brand under “Brand not listed.” A single selected brand appears in the catalog heading with its mark when available. Walk Hero uses its short name throughout the catalog, including when opening a bookmark with its original longer name. Brands without verified artwork use initials.

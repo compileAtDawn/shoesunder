@@ -76,7 +76,8 @@ for (const source of sourceProducts) {
   const canonical = brandByKey.get(displayBrandName(source.brand, source.title).trim().toLowerCase());
   if (canonical && !brandByKey.has(raw)) brandFilterNames.set(raw, canonical);
 }
-export const shoeSizes = [...new Set(displayed.flatMap(product => product.sizes.map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
+const offerSizes = product => product.offerVariant ? [product.offerVariant.size] : [];
+export const shoeSizes = [...new Set(displayed.flatMap(product => offerSizes(product).map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
 export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
 export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
 export function readState(location) {
@@ -98,12 +99,13 @@ export function readState(location) {
     color: colors.find(color => color.toLowerCase() === params.get('color')?.toLowerCase()) || null,
     material: materials.find(material => material.toLowerCase() === params.get('material')?.toLowerCase()) || null,
     lightning: params.get('lightning') === '1',
+    includeCoupons: params.get('coupons') !== '0',
     query: (params.get('q') || '').trim(),
     deals: path === '/deals' || params.get('deals') === '1',
     sort: ['featured','price-asc','price-desc','discount-asc','discount-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
   };
   // A brand change can yield zero deals while the shopper's other filters still apply.
-  if (state.size && !sizeOptions({ ...state, brands: [], query: '' }).some(option => option.value === state.size)) state.size = null;
+  if (state.size && !(numericSize(state.size) === state.size || exactSize(state.size) === state.size)) state.size = null;
   if (state.material && !availableMaterials({ ...state, brands: [], query: '' }).includes(state.material)) state.material = null;
   return state;
 }
@@ -116,9 +118,10 @@ export function filterProducts(state) {
     (!state.category || p.category === state.category) &&
     (!selected.size || selected.has(p.brand.trim().toLowerCase())) &&
     p.deal && Boolean(p.image) &&
+    (state.includeCoupons !== false || p.dealType !== 'coupon') &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
-    (!state.size || p.sizes.some(size => exactSize(size) === state.size || numericSize(size) === state.size)) &&
+    (!state.size || offerSizes(p).some(size => exactSize(size) === state.size || numericSize(size) === state.size)) &&
     (!state.color || p.colorGroup === state.color) &&
     (!state.material || p.materials.includes(state.material)) &&
     (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q) ||
@@ -138,7 +141,7 @@ export function filterProducts(state) {
 
 export function availableSizes(state) {
   return [...new Set(filterProducts({ ...state, size: null })
-    .flatMap(product => product.sizes.map(numericSize).filter(Boolean)))]
+    .flatMap(product => offerSizes(product).map(numericSize).filter(Boolean)))]
     .sort((a, b) => Number(a) - Number(b));
 }
 
@@ -164,7 +167,7 @@ export function paginateProducts(matches, requestedPage) {
 }
 
 export function sizeOptions(state) {
-  const sizes = filterProducts({ ...state, size: null }).flatMap(product => product.sizes);
+  const sizes = filterProducts({ ...state, size: null }).flatMap(offerSizes);
   const sortSizes = values => [...new Set(values)].sort((a, b) => Number(a) - Number(b));
   const options = sortSizes(sizes.map(numericSize).filter(Boolean))
     .map(size => ({ value: size, label: size }));
@@ -201,6 +204,7 @@ export function stateUrl(state) {
   if (state.size) params.set('size', state.size);
   if (state.color) params.set('color', state.color.toLowerCase());
   if (state.material) params.set('material', state.material.toLowerCase());
+  if (state.includeCoupons === false) params.set('coupons', '0');
   if (state.lightning) params.set('lightning', '1');
   else if (state.path === '/') params.set('lightning', '0');
   if (state.deals && path !== '/deals') params.set('deals', '1');
