@@ -2,7 +2,7 @@ import { products as sourceProducts } from './catalog-source.js';
 import { productImages } from './catalog-images.js';
 import { productMetadata } from './catalog-metadata.js';
 import { materialTypes, materialsInText } from './materials.js';
-import { productName } from './product-name.js';
+import { displayBrandName, productName } from './product-name.js';
 
 export const budgets = [10, 25, 50, 100, 150];
 export const categories = ['Sneakers', 'Running', 'Everyday', 'Slides', 'Outdoor', 'Boots', 'Crocs'];
@@ -33,13 +33,21 @@ const normalizedAudience = source => source.audience === 'Not specified'
   ? 'Unisex'
   : source.audience ?? audienceFromTitle(source.title);
 
+export function hasDealSavings(source) {
+  if (!(Number.isFinite(source.price) && source.price > 0)) return false;
+  return (source.dealType === 'reference-price' && Number.isFinite(source.referencePrice) && source.referencePrice > source.price) ||
+    (source.dealType === 'coupon' && Number.isFinite(source.couponPercent) && source.couponPercent > 0 && source.couponPercent <= 100);
+}
+
 export const products = sourceProducts.map(source => ({
   asin: source.asin,
   slug: source.asin.toLowerCase(),
-  brand: source.brand,
+  brand: displayBrandName(source.brand, source.title),
   title: source.title,
   name: productName(source),
   category: source.category,
+  style: source.style ?? null,
+  offerVariant: source.offerVariant ?? null,
   price: Number.isFinite(source.price) ? source.price : null,
   productUrl: source.productUrl,
   sourceUrl: source.sourceUrl,
@@ -47,20 +55,27 @@ export const products = sourceProducts.map(source => ({
   audience: normalizedAudience(source),
   dealType: source.dealType ?? null,
   referencePrice: source.referencePrice ?? null,
+  referencePriceType: source.referencePriceType === 'typical' ? 'typical' : 'list',
   couponPercent: source.couponPercent ?? null,
   discountPercent: source.referencePrice > source.price ? Math.round((1 - source.price / source.referencePrice) * 100) : null,
   image: productImages[source.asin] ?? null,
-  sizes: productMetadata[source.asin]?.sizes ?? [],
-  color: productMetadata[source.asin]?.color ?? null,
-  colorGroup: colorFamily(productMetadata[source.asin]?.color),
-  materials: productMetadata[source.asin]?.materials ?? materialsInText(source.title),
-  metadataDate: productMetadata[source.asin]?.observedDate ?? null,
-  tag: source.brand,
-  deal: Boolean(source.dealType)
+  sizes: source.offerVariant ? [source.offerVariant.size] : productMetadata[source.asin]?.sizes ?? [],
+  color: source.offerVariant?.color ?? productMetadata[source.asin]?.color ?? null,
+  colorGroup: colorFamily(source.offerVariant?.color ?? productMetadata[source.asin]?.color),
+  materials: source.materials ?? productMetadata[source.asin]?.materials ?? materialsInText(source.title),
+  metadataDate: source.offerVariant ? source.observedDate : productMetadata[source.asin]?.observedDate ?? null,
+  tag: displayBrandName(source.brand, source.title),
+  deal: hasDealSavings(source)
 }));
 const displayed = products.filter(product => product.deal && product.image);
 const brandByKey = new Map(displayed.map(p => [p.brand.trim().toLowerCase(), p.brand.trim()]));
 export const brands = [...brandByKey.values()].sort((a, b) => a.localeCompare(b, 'en'));
+const brandFilterNames = new Map(brandByKey);
+for (const source of sourceProducts) {
+  const raw = source.brand.trim().toLowerCase();
+  const canonical = brandByKey.get(displayBrandName(source.brand, source.title).trim().toLowerCase());
+  if (canonical && !brandByKey.has(raw)) brandFilterNames.set(raw, canonical);
+}
 export const shoeSizes = [...new Set(displayed.flatMap(product => product.sizes.map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
 export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
 export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
@@ -74,7 +89,7 @@ export function readState(location) {
   const state = {
     path,
     budget,
-    brand: brandByKey.get(params.get('brand')?.trim().toLowerCase()) ?? null,
+    brands: [...new Set(params.getAll('brand').map(value => brandFilterNames.get(displayBrandName(value).trim().toLowerCase())).filter(Boolean))],
     category: categories.find(c => c.toLowerCase() === requestedCategory?.toLowerCase()) || null,
     audience: params.get('audience')?.toLowerCase() === 'not specified'
       ? 'Unisex'
@@ -87,17 +102,19 @@ export function readState(location) {
     deals: path === '/deals' || params.get('deals') === '1',
     sort: ['featured','price-asc','price-desc','discount-asc','discount-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
   };
-  if (state.size && !sizeOptions(state).some(option => option.value === state.size)) state.size = null;
-  if (state.material && !availableMaterials(state).includes(state.material)) state.material = null;
+  // A brand change can yield zero deals while the shopper's other filters still apply.
+  if (state.size && !sizeOptions({ ...state, brands: [], query: '' }).some(option => option.value === state.size)) state.size = null;
+  if (state.material && !availableMaterials({ ...state, brands: [], query: '' }).includes(state.material)) state.material = null;
   return state;
 }
 
 export function filterProducts(state) {
-  const q = state.query.toLowerCase();
+  const q = displayBrandName(state.query || '').toLowerCase();
+  const selected = new Set(selectedBrands(state).map(brand => brand.toLowerCase()));
   let result = products.filter(p =>
     (!state.budget || (p.price !== null && p.price < state.budget)) &&
     (!state.category || p.category === state.category) &&
-    (!state.brand || p.brand.trim().toLowerCase() === state.brand.toLowerCase()) &&
+    (!selected.size || selected.has(p.brand.trim().toLowerCase())) &&
     p.deal && Boolean(p.image) &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
@@ -105,7 +122,8 @@ export function filterProducts(state) {
     (!state.color || p.colorGroup === state.color) &&
     (!state.material || p.materials.includes(state.material)) &&
     (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q) ||
-      `${p.brand} ${p.title} ${p.category} ${p.asin}`.toLowerCase().includes(q))
+      `${p.brand} ${p.title} ${p.category} ${p.asin}`.toLowerCase().includes(q) ||
+      [p.style, ...p.materials].some(value => value && `${value} ${p.category}`.toLowerCase().includes(q)))
   );
   if (state.sort === 'price-asc') result = result.sort((a,b) =>
     a.price === null ? (b.price === null ? 0 : 1) : b.price === null ? -1 : a.price - b.price);
@@ -156,6 +174,10 @@ export function availableMaterials(state) {
   return materialTypes.filter(material => matching.some(product => product.materials.includes(material)));
 }
 
+function selectedBrands(state) {
+  return state.brands ?? (state.brand ? [state.brand] : []);
+}
+
 export function stateUrl(state) {
   let path = '/';
   if (state.budget) path = `/${state.budget}`;
@@ -163,7 +185,7 @@ export function stateUrl(state) {
   else if (state.deals) path = '/deals';
   const params = new URLSearchParams();
   if (state.budget && state.category) params.set('category', state.category.toLowerCase());
-  if (state.brand) params.set('brand', state.brand.toLowerCase());
+  for (const brand of selectedBrands(state)) params.append('brand', brand.toLowerCase());
   if (state.audience) params.set('audience', state.audience.toLowerCase());
   if (state.size) params.set('size', state.size);
   if (state.color) params.set('color', state.color.toLowerCase());

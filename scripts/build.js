@@ -1,8 +1,9 @@
 import { cp, mkdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { audiences, categories, products } from '../public/catalog.js';
+import { audiences, categories, products, hasDealSavings } from '../public/catalog.js';
 import { products as sourceProducts } from '../public/catalog-source.js';
-import { productName } from '../public/product-name.js';
+import { displayBrandName, productName } from '../public/product-name.js';
+import { isBrowsePage } from './search-pages.js';
 
 const amazonUrl = value => {
   try {
@@ -38,7 +39,9 @@ for (const [index, source] of sourceProducts.entries()) {
   }
   const productUrl = amazonUrl(source.productUrl);
   const sourceUrl = amazonUrl(source.sourceUrl);
-  if (productUrl?.pathname !== `/dp/${source.asin}` || sourceUrl?.pathname !== '/s' || !sourceUrl.searchParams.get('k')) {
+  const searchSource = sourceUrl && /^\/s(?:\/ref=[^/]*)?$/.test(sourceUrl.pathname) &&
+    ['k', 'i', 'rh'].some(key => sourceUrl.searchParams.get(key));
+  if (productUrl?.pathname !== `/dp/${source.asin}` || !sourceUrl || !(searchSource || isBrowsePage(sourceUrl) || sourceUrl.pathname === productUrl.pathname)) {
     throw new Error(`Source record ${index} has an invalid Amazon link`);
   }
   const slug = source.asin.toLowerCase();
@@ -46,7 +49,7 @@ for (const [index, source] of sourceProducts.entries()) {
     throw new Error(`Mapped product ${index} has an invalid or duplicate ASIN slug`);
   }
   slugs.add(product.slug);
-  if (product.brand !== source.brand || product.title !== source.title ||
+  if (product.brand !== displayBrandName(source.brand, source.title) || product.title !== source.title ||
       product.productUrl !== source.productUrl || product.sourceUrl !== source.sourceUrl ||
       product.observedDate !== source.observedDate) {
     throw new Error(`Mapped product ${index} does not preserve source fields`);
@@ -60,8 +63,8 @@ for (const [index, source] of sourceProducts.entries()) {
   if (product.price !== (source.price ?? null)) {
     throw new Error(`Mapped product ${index} does not preserve source price`);
   }
-  if (source.dealType) {
-    if (!['reference-price', 'coupon', 'limited-time'].includes(source.dealType) || !Number.isFinite(source.price) || !product.deal) {
+  if (source.dealType && source.dealType !== 'limited-time') {
+    if (!hasDealSavings(source) || !product.deal) {
       throw new Error(`Source record ${index} has invalid offer evidence`);
     }
     if (source.referencePrice != null && (!(source.referencePrice > source.price) || product.discountPercent !== Math.round((1 - source.price / source.referencePrice) * 100))) {

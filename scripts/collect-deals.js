@@ -1,71 +1,112 @@
+import { mkdir, open, readdir, readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { products as existing } from '../public/catalog-source.js';
-import { audienceFromTitle } from '../public/catalog.js';
-import { parseCard, writeCatalogSnapshot } from './collect-amazon.js';
+import { audienceFromTitle, hasDealSavings } from '../public/catalog.js';
+import { writeCatalogSnapshot } from './collect-amazon.js';
+import { collectTargetedDeals } from './targeted-deals.js';
+import { collectImages } from './collect-images.js';
+import { fillMissingBrands } from './product-metadata.js';
 
-const terms = ['shoe', 'crocs', 'boot', 'boots', 'sneaker', 'sneakers'];
-const date = new Date().toISOString().slice(0, 10);
-const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36', 'accept-language': 'en-US,en;q=0.9' };
+const option = flag => process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : undefined;
+const captureRun = process.argv.includes('--product-pages');
+const capturedDir = option('--product-pages');
+const date = captureRun ? option('--observed-date') : new Date().toISOString().slice(0, 10);
+if (captureRun && (!capturedDir || !/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ||
+    !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date ||
+    date > new Date().toISOString().slice(0, 10))) {
+  throw new Error('Use --product-pages DIRECTORY --observed-date YYYY-MM-DD with the date the pages were captured.');
+}
 const byAsin = new Map(existing.map(p => [p.asin, p]));
-const found = new Map();
-const dollars = text => Number(text.replaceAll(',', ''));
+const targetedOnly = process.argv.includes('--targeted');
+let accessError;
 
-function category(title, brand) {
-  const t = `${brand} ${title}`.toLowerCase();
-  if (/\bboot(s)?\b|bootie/.test(t)) return 'Boots';
-  if (/\bcrocs?\b/.test(t)) return 'Crocs';
-  if (/\bslide(s)?\b|slipper|sandal|flip.flop/.test(t)) return 'Slides';
-  if (/\brunning\b|runner|jogging/.test(t)) return 'Running';
-  if (/\bhiking\b|trail|outdoor/.test(t)) return 'Outdoor';
-  if (/\bsneaker(s)?\b|trainer|court/.test(t)) return 'Sneakers';
-  return 'Everyday';
-}
-
-for (const term of terms) {
-  for (const page of [1, 2]) {
-    const sourceUrl = `https://www.amazon.com/s?k=${encodeURIComponent(term)}&rh=p_n_deal_type%3A23566065011&page=${page}`;
-    const response = await fetch(sourceUrl, { headers, signal: AbortSignal.timeout(45000) });
-    if (!response.ok) throw new Error(`${sourceUrl}: HTTP ${response.status}`);
-    const html = await response.text();
-    const tags = [...html.matchAll(/<div\b[^>]*\bdata-component-type="s-search-result"[^>]*>/g)];
-    if (!tags.length) throw new Error(`No result cards: ${sourceUrl}`);
-    let accepted = 0;
-    for (let i = 0; i < tags.length; i++) {
-      const asin = /\bdata-asin="([A-Z0-9]{10})"/.exec(tags[i][0])?.[1];
-      if (!asin) continue;
-      const card = html.slice(tags[i].index, tags[i + 1]?.index ?? html.length);
-      const parsed = parseCard(card, asin, 'Everyday', sourceUrl, date);
-      if (!parsed || !Number.isFinite(parsed.price)) continue;
-      const plain = card.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-      const list = /\bList:\s*\$([\d,]+\.\d{2})\b/i.exec(plain);
-      const referencePrice = list ? dollars(list[1]) : null;
-      const coupon = /\b(\d{1,2})% off coupon\b/i.exec(plain);
-      const limited = /\bLimited time deal\b/i.test(plain);
-      if (!(referencePrice > parsed.price || coupon || limited)) continue;
-      if (/\b(jibbitz|charms?|shoe\s*laces?|shoelaces?|insoles?|socks?|accessor(?:y|ies))\b/i.test(parsed.title)) continue;
-      const prior = byAsin.get(asin);
-      const product = {
-        ...parsed,
-        category: prior?.category ?? category(parsed.title, parsed.brand),
-        dealType: referencePrice > parsed.price ? 'reference-price' : coupon ? 'coupon' : 'limited-time',
-        ...(referencePrice > parsed.price ? { referencePrice } : {}),
-        ...(coupon ? { couponPercent: Number(coupon[1]) } : {})
-      };
-      if (!found.has(asin) || (product.referencePrice && !found.get(asin).referencePrice)) found.set(asin, product);
-      accepted++;
-    }
-    console.log(`${term} page ${page}: ${tags.length} cards, ${accepted} offers`);
+async function loadPage(url, { allowMissing = false } = {}) {
+  if (accessError) throw accessError;
+  let response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+  if (!allowMissing && [502, 503, 504].includes(response.status) && !response.headers.has('retry-after') &&
+      !response.headers.has('x-amzn-waf-action')) {
+    await response.body?.cancel();
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    response = await fetch(url, { signal: AbortSignal.timeout(45000) });
   }
+  const challenge = /^(?:challenge|captcha)$/i.test(response.headers.get('x-amzn-waf-action') ?? '');
+  if (challenge || !response.ok) {
+    await response.body?.cancel();
+    if (!challenge && allowMissing && [404, 410].includes(response.status)) return '';
+    const error = Object.assign(new Error(url + ': HTTP ' + response.status + (challenge ? ' (verification required)' : '')), {
+      status: response.status
+    });
+    if (challenge || [401, 403, 429].includes(response.status) || response.headers.has('retry-after')) {
+      accessError = Object.assign(error, { stopCollection: true });
+    }
+    throw error;
+  }
+  const html = await response.text();
+  const challengeShell = /<title>\s*(?:&nbsp;)?\s*<\/title>/i.test(html) && /\btriggerInterstitialChallenge\b/.test(html);
+  if (challengeShell || /Enter the characters you see below|id="captchacharacters"|Click the button below to continue shopping/i.test(html)) {
+    accessError = Object.assign(new Error('Amazon returned a verification page at ' + url), { stopCollection: true });
+    throw accessError;
+  }
+  return html;
 }
 
-if (found.size < 30) throw new Error(`Only ${found.size} offers found; leaving source unchanged`);
-const output = existing.map(product => {
-  if (found.has(product.asin)) return found.get(product.asin);
-  if (!product.dealType) return product;
-  // Preserve the dated product observation, but retire its unconfirmed offer.
-  const { dealType, referencePrice, couponPercent, ...observation } = product;
+function retireOffer(product) {
+  const { dealType, referencePrice, referencePriceType, couponPercent, offerVariant, ...observation } = product;
   return observation;
+}
+
+if (process.argv.includes('--brands-only')) {
+  await fillMissingBrands(existing, loadPage, { includeArchived: true });
+  await writeCatalogSnapshot(existing.map(p => p.dealType && !hasDealSavings(p) ? retireOffer(p) : p), date);
+  process.exit(0);
+}
+
+const productAsins = captureRun ? (await readdir(capturedDir)).filter(f => /^[A-Z0-9]{10}\.html$/.test(f)).map(f => f.slice(0, 10)) : undefined;
+if (captureRun && !productAsins.length) throw new Error('No ASIN.html product pages in ' + capturedDir);
+const readProduct = captureRun ? url => readFile(join(capturedDir, new URL(url).pathname.split('/')[2] + '.html'), 'utf8') : loadPage;
+const logDir = resolve('.catalog-runs');
+await mkdir(logDir, { recursive: true });
+const logPath = join(logDir, date + '-' + randomUUID() + '.jsonl');
+const logFile = await open(logPath, 'wx');
+const log = logFile.createWriteStream();
+console.log('Sweep report: ' + logPath);
+const report = row => log.write(JSON.stringify(row) + '\n');
+const { verified, priceOnly, examined, coverage } = await collectTargetedDeals(readProduct, date, option('--targeted'), {
+  includeDepartments: !targetedOnly && !captureRun, productAsins, catalog: existing, report
 });
-for (const [asin, p] of found) if (!byAsin.has(asin)) output.push(p);
-for (const product of output) product.audience = audienceFromTitle(product.title);
-await writeCatalogSnapshot(output, date);
-console.log(`Saved ${found.size} observed offers; ${output.length} total records`);
+const incomplete = Boolean(coverage.stopped || coverage.failedSearches || coverage.unreadable || coverage.pending);
+let missingImages = [];
+console.log(`Read ${coverage.pages} result pages and ${coverage.checked} product pages. ` +
+  `${coverage.failedSearches} incomplete searches, ${coverage.skippedSearches} skipped searches, ${coverage.unreadable} unreadable products, ${coverage.pending} pending products.`);
+if (!verified.size && !examined.size) {
+  console.log('No new offer evidence. Existing catalog retained.');
+} else {
+  const output = existing.map(product => {
+    if (captureRun && product.observedDate > date) return product;
+    if (verified.has(product.asin)) return verified.get(product.asin);
+    if (!product.dealType) return priceOnly.get(product.asin) ?? product;
+    // Missing from a partial run is different from observing that a price reduction ended.
+    if ((targetedOnly || captureRun || incomplete) && hasDealSavings(product) &&
+        !(examined.has(product.asin) && product.dealType === 'reference-price')) return product;
+    return priceOnly.get(product.asin) ?? retireOffer(product);
+  });
+  for (const [asin, product] of verified) if (!byAsin.has(asin)) output.push(product);
+  for (const [asin, product] of priceOnly) if (!byAsin.has(asin)) output.push(product);
+  for (const records of [verified, priceOnly]) {
+    for (const product of records.values()) {
+      product.audience ??= audienceFromTitle(product.title);
+      if (product.brand === 'Unspecified') product.brand = byAsin.get(product.asin)?.brand ?? product.brand;
+    }
+  }
+  if (!coverage.stopped) await fillMissingBrands([...verified.values()], readProduct);
+  if (!captureRun && verified.size) {
+    missingImages = await collectImages(output, { requested: new Set(verified.keys()), loadPage: coverage.stopped ? null : readProduct });
+    for (const asin of missingImages) report({ event: 'image-unavailable', asin });
+  }
+  await writeCatalogSnapshot(output, date);
+  console.log(`Saved ${verified.size} observed offers; ${output.length} total records`);
+}
+report({ event: 'summary', ...coverage, verified: verified.size, missingImages: missingImages.length });
+await new Promise((done, reject) => { log.once('error', reject); log.end(done); });
+if (incomplete || missingImages.length) process.exitCode = 2;

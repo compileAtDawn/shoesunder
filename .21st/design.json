@@ -85,6 +85,16 @@
       "area": "product detail title",
       "choice": "Show the product name without an added trailing dot.",
       "references": []
+    },
+    {
+      "area": "site header",
+      "choice": "Place the shoe icon and ShoesUnder wordmark in the dark masthead, with the Amazon price note directly below them. Keep catalog filters on the white row below.",
+      "references": []
+    },
+    {
+      "area": "brand picker",
+      "choice": "Keep the search field and Clear action above the scrolling list. Align brand marks, names and checkboxes in three columns and keep the menu open for multiple choices.",
+      "references": ["https://21st.dev/@originui/components/multiselect"]
     }
   ],
   "evidence": [],

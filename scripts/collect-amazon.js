@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { searchResultPages } from './search-pages.js';
 
 const SEARCHES = [
   ['Sneakers', 'sneakers shoes'],
@@ -31,16 +32,11 @@ function decodeHtml(value) {
   });
 }
 
-function plainText(html) {
+export function plainText(html) {
   return decodeHtml(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
-function normalizedPair(brand, title) {
-  return `${brand} ${title}`.normalize('NFKC').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
-
-function isShoe(title) {
+export function isShoe(title) {
   // Many real shoe listings use only a model name (for example, "Women's 327").
   // The shoe search and result card establish context; exclude clear accessories.
   return !/\b(shoe\s*(?:laces?|racks?|organizers?|boxes?|horns?|cleaners?|polish|bags?|charms?|covers?|trees?|stretchers?|shapers?|inserts?|dryers?)|boot\s*dryers?|fracture\s*boots?|cam\s*walker|massagers?|compression\s*recovery\s*boots?|shoelaces?|insoles?|socks?|orthotics?|cleaning|storage|accessories|stickers?|shirts?|pants?|dresses?|gloves?|hats?|blu[ -]?ray|dvd|movie|film|soundtrack|video game|book)\b/i.test(title);
@@ -100,26 +96,26 @@ async function collect() {
   const observedDate = new Date().toISOString().slice(0, 10);
   const products = [];
   const asins = new Set();
-  const pairs = new Set();
-
+  async function loadPage(sourceUrl) {
+    const response = await fetch(sourceUrl, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(30000),
+      headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en;q=0.9' }
+    });
+    if (response.status !== 200 || response.url !== sourceUrl) {
+      throw new Error(`Search request failed at ${sourceUrl}: HTTP ${response.status}`);
+    }
+    return response.text();
+  }
   for (const [category, query] of SEARCHES) {
-    for (const page of [1, 2]) {
-      const sourceUrl = `https://www.amazon.com/s?k=${encodeURIComponent(query)}&page=${page}`;
-      const response = await fetch(sourceUrl, {
-        redirect: 'manual',
-        signal: AbortSignal.timeout(30000),
-        headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en;q=0.9' }
-      });
-      if (response.status !== 200 || response.url !== sourceUrl) {
-        throw new Error(`Search request failed at ${sourceUrl}: HTTP ${response.status}`);
-      }
-      const parsed = parseSearchPage(await response.text(), category, sourceUrl, observedDate);
+    const firstUrl = 'https://www.amazon.com/s?k=' + encodeURIComponent(query) + '&page=1';
+    for await (const { html, tags, page, sourceUrl } of searchResultPages(firstUrl, loadPage)) {
+      if (!tags.length) continue;
+      const parsed = parseSearchPage(html, category, sourceUrl, observedDate);
       let added = 0;
       for (const product of parsed.products) {
-        const pair = normalizedPair(product.brand, product.title);
-        if (asins.has(product.asin) || pairs.has(pair)) continue;
+        if (asins.has(product.asin)) continue;
         asins.add(product.asin);
-        pairs.add(pair);
         products.push(product);
         added++;
       }

@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { plainText } from '../scripts/collect-amazon.js';
 import { app } from '../server.js';
-import { products } from '../public/catalog.js';
+import { brands, products } from '../public/catalog.js';
+import { brandArtwork } from '../public/brand-artwork.js';
 import { featuredAsins, featuredEditions, picksForDate, nextPicksCountdown } from '../public/todays-picks.js';
 
 test('direct today entry stays in sync with the main page', async () => {
@@ -71,6 +73,18 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const branded = elements.get('#app').innerHTML;
     assert.match(branded, /<h1><img class="title-mark" src="\/assets\/brands\/adidas\.svg" alt=""> adidas<\/h1>/);
     assert.doesNotMatch(branded, /<h3><img class="title-mark"/);
+    const typical = products.find(p => p.deal && p.referencePriceType === 'typical');
+    if (typical) {
+      globalThis.location = new URL('http://localhost/shoe/' + typical.slug);
+      listeners.get('popstate')();
+      const offer = elements.get('#app').innerHTML;
+      assert.match(offer, /% off typical price/);
+      assert.doesNotMatch(offer.split('Product information')[0], /% off list price/);
+    }
+    for (const brand of brands) {
+      const file = brandArtwork.get(brand.toLowerCase());
+      if (file) assert.ok(home.includes('src="/assets/brands/' + file + '"'), brand);
+    }
     globalThis.location = new URL('http://localhost/category/running');
     listeners.get('popstate')();
     const category = elements.get('#app').innerHTML;
@@ -156,12 +170,13 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(detail, new RegExp(deal.audience));
     assert.match(detail, new RegExp(deal.asin));
     assert.match(detail, /Sizes observed/);
-    const withSizeGap = products.find(p => p.asin === 'B099TDHQT6');
+    const withSizeGap = products.find(p => p.deal && p.image && p.sizes.includes('8') &&
+      p.sizes.includes('9') && !p.sizes.includes('8.5'));
     assert.ok(withSizeGap);
     globalThis.location = new URL(`http://localhost/shoe/${withSizeGap.slug}`);
     listeners.get('popstate')();
     const sizedDetail = elements.get('#app').innerHTML;
-    assert.match(sizedDetail, /<h1>New Balance 237<\/h1>/);
+    assert.equal(plainText(sizedDetail.match(/<h1>(.*?)<\/h1>/)?.[1] ?? ''), withSizeGap.name);
     assert.match(sizedDetail, /aria-label="8, recorded">8<\/li>/);
     assert.match(sizedDetail, /class="size-cell is-unavailable" aria-label="8.5, not recorded">8.5<\/li>/);
     const relatedCards = sizedDetail.split('<section class="wrap related">')[1];

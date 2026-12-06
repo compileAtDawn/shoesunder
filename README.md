@@ -4,9 +4,9 @@ A responsive shoe deals site built from dated Amazon search observations. Produc
 
 ## Product vision and roadmap
 
-ShoesUnder helps shoppers discover observed shoe offers and then check them on Amazon. The December 6, 2026 UTC refresh found 436 distinct offers with matching photos across two pages each for `shoe`, `crocs`, `boot`, `boots`, `sneaker`, and `sneakers`. The source retains 1,147 product records. Each successful refresh replaces the active offers with those it observed. Prices may have changed since observation.
+ShoesUnder helps shoppers find dated Amazon shoe offers. The collector follows Amazon’s next-page links through the configured footwear departments and style searches. A full refresh retires offers it could not reconfirm. A partial refresh preserves earlier dated offers unless there is new price evidence for that pair.
 
-Where Amazon showed a higher `List` price, the card displays the rounded percentage below that reference price and shows both prices. Coupons and limited time labels appear without a calculated comparison when no reference price was available. Audience metadata is inferred from listing titles; titles without an explicit audience are grouped with `Unisex`. Product-page size and color options were observed separately and may change. Material is listed only when explicitly named in the product text. Listings can be filtered by budget, category, audience, size, color family, material, search, and sort.
+Listings require a price and either a higher observed list or typical price or an explicit percentage coupon. Cards name the comparison Amazon supplied and show both amounts and the rounded discount. A limited-time badge alone does not qualify. Audience metadata comes from listing titles. For offers verified on a product page, the catalog shows the selected size and color beside the price and uses that pair in the filters. Other size and color options are dated observations. Material is listed when explicitly named in the product text.
 
 ## Requirements
 
@@ -32,9 +32,17 @@ The build requires at least 300 mapped products and validates source records, un
 
 For static hosting, serve `dist/` at the domain root and configure a single-page app fallback that serves `index.html` for direct visits to routes such as `/shoe/b0c2jzmcpc`, `/category/running`, and `/25`. The `/today` route also has its own entry file for direct visits; keep `public/today/index.html` in sync with `public/index.html`. The app uses root-relative paths for routes and assets, so hosting it under a subpath requires code changes. The local development server already handles these routes.
 
-Maintainers: source records are in `public/catalog-source.js` and mapped for display in `public/catalog.js`. Every refresh keeps the original Amazon title for search and classification. The catalog uses `public/product-name.js` to generate the shopper-facing name for every ASIN, removing audience and footwear labels already shown on the cards. To refresh offers, run `node --use-env-proxy scripts/collect-deals.js` with a working proxy, then `node scripts/prune-nonfootwear.js` and `node --use-env-proxy scripts/collect-images.js`. Images are mapped by ASIN in `public/catalog-images.js` and stored in `public/assets/products/`. Images that cannot be verified or loaded use a neutral text fallback. Search result pages vary between requests; review newly collected records before publishing.
+Maintainers: source records are in `public/catalog-source.js` and mapped for display in `public/catalog.js`. Every refresh keeps the original Amazon title for search and classification. The catalog uses `public/product-name.js` to generate the shopper-facing name for every ASIN, removing audience and footwear labels already shown on the cards. Run `node scripts/collect-deals.js` to refresh offers from public Amazon pages. The live sweep fetches photos for the offers it verifies. Images are mapped by ASIN in `public/catalog-images.js` and stored in `public/assets/products/`. An offer appears in the deal grid once its ASIN has a verified image. The sweep report lists offers still missing a photo. Search result pages vary between requests; review newly collected records before publishing.
 
 To collect missing product options, run `node scripts/collect-metadata.js --slow`. To revisit existing observations, add `--refresh`. The script reads Amazon product pages for displayed deals and writes dated size, color, and material metadata to `public/catalog-metadata.js`. Amazon may reject some requests; those values remain unverified. Product pages link to Amazon for current availability.
+
+The collector browses shoe departments without requiring title keywords. It follows child departments in Amazon’s browse and search navigation, learns additional shoe departments from product breadcrumbs, and supplements them with style searches for Chelsea and combat boots, canvas sneakers, barefoot and trail running shoes, and fashion sneakers. Each result ASIN can lead to a product page and its size and color variations, even when the search card has no readable title or price. Run `node scripts/collect-deals.js --targeted Barefoot`, `--targeted Canvas`, `--targeted Boots`, or `--targeted Fashion` for a style refresh. The summary counts failed and skipped searches separately. An Amazon verification page stops further requests. Exit code 2 indicates partial coverage. Public result pages expose only part of Amazon’s inventory.
+
+Each run writes a JSON-lines report under `.catalog-runs/`. Look up an ASIN to see the result pages where it appeared, the parent listing that exposed it as a variant, and the price decision. A full sweep alternates between department pages, catalog entries, newly listed models, and size and color variations. An individual category failure leaves the other queues available. The collector saves full-price footwear found in results so future sweeps can revisit the family when a size or color goes on sale.
+
+To replay product pages captured on a known date, save each page as `ASIN.html` and run `node scripts/collect-deals.js --product-pages DIRECTORY --observed-date YYYY-MM-DD`. The importer checks the selected ASIN and its own price, and updates only the captured offers. Run `node scripts/collect-images.js ASIN ...` to fetch just their images.
+
+For missing brands, the collector checks for a known brand explicitly named before the audience in the title, or reads the brand field or store byline for the same ASIN. Run `node scripts/collect-deals.js --brands-only` to backfill the existing catalog.
 
 ## Tests
 
@@ -50,9 +58,15 @@ Today’s Picks appears at the left of the results row in every catalog view. Th
 
 ### Brands
 
-The Brand filter uses the brands recorded on listed deals and supports shareable URLs such as `/?brand=new+balance`. Products without a recorded brand are grouped under “Brand not listed.” The catalog heading shows the selected brand and its monochrome logo when available.
+Open **Brands** to search the brand names and check one or more entries. Results match any checked brand and still respect the other active filters. **Clear** removes the brand selections while keeping the other filters. Brand selections can be shared with repeated URL parameters, such as `/?brand=new+balance&brand=asics`.
+
+The dropdown uses the brands recorded on listed deals and groups products without a recorded brand under “Brand not listed.” A single selected brand appears in the catalog heading with its mark when available. Walk Hero uses its short name throughout the catalog, including when opening a bookmark with its original longer name. Brands without verified artwork use initials.
 
 The adidas, Nike, New Balance, Under Armour, PUMA, and Reebok marks come from [Simple Icons 16.0.0](https://www.npmjs.com/package/simple-icons/v/16.0.0). The remaining artwork comes from [Skechers](https://www.skechers.com/on/demandware.static/Sites-USSkechers-Site/-/default/dw8753ae16/images/logo.svg) and the Wikimedia Commons files for [Crocs](https://commons.wikimedia.org/wiki/File:Crocs_wordmark.svg), [Brooks](https://commons.wikimedia.org/wiki/File:Brooks_Sports_201x_logo.svg), and [ASICS](https://commons.wikimedia.org/wiki/File:Asics_Logo.svg).
+
+The monochrome DC Shoes and Vans icons use the primary marks from the [DC Shoes logo](https://en.wikipedia.org/wiki/File:DCSHOECOUSA_Logo.svg) and the [Vans company logo](https://commons.wikimedia.org/wiki/File:Vans_company_logo.svg).
+
+Additional brand artwork is stored locally in `public/assets/brands/`. Each entry in `public/brand-artwork.js` identifies the product page, brand storefront, retailer, manufacturer, or trademark filing that supplied it. Entries using a standard-character trademark drawing are labeled in the map.
 
 ### Themes
 

@@ -33,7 +33,8 @@ test('catalog preserves source identity and calculates evidence-based discounts'
     assert.equal(product.name, productName(source));
     assert.equal(product.price, source.price ?? null);
     assert.equal(product.sourceUrl, source.sourceUrl);
-    assert.equal(product.deal, Boolean(source.dealType));
+    assert.equal(product.deal, source.dealType === 'reference-price' && source.referencePrice > source.price ||
+      source.dealType === 'coupon' && source.couponPercent > 0 && source.couponPercent <= 100 && source.price > 0);
     assert.ok(audiences.includes(product.audience));
     assert.doesNotMatch(product.title, /blu[ -]?ray|dvd|shoe trees?|shoe dryers?|boot dryers?|fracture boots?|cam walker|massager|compression recovery boots?/i);
     if (product.deal) assert.ok(Number.isFinite(product.price));
@@ -87,7 +88,7 @@ test('every listing contains deals and filters combine', () => {
 });
 
 test('URL state retains brand, audience, search, category and sort', () => {
-  const original = { budget: 100, category: 'Crocs', brand: 'Crocs', audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
+  const original = { budget: 100, category: 'Crocs', brands: ['Crocs'], audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
   const url = stateUrl(original);
   assert.equal(url, '/100?category=crocs&brand=crocs&audience=kids&q=clog&sort=price-desc');
   assert.deepEqual(state(url), { path: '/100', ...original });
@@ -102,18 +103,42 @@ test('URL state retains brand, audience, search, category and sort', () => {
 
 test('brand filter includes every listed brand and combines with the other filters', () => {
   const all = filterProducts(state('/deals'));
-  assert.deepEqual(new Set(brands), new Set(all.map(p => p.brand)));
+  const brandKey = value => value.trim().toLowerCase();
+  const keys = brands.map(brandKey);
+  assert.equal(new Set(keys).size, brands.length);
+  assert.deepEqual(new Set(keys), new Set(all.map(p => brandKey(p.brand))));
   for (const brand of brands) {
     const chosen = state('/deals?brand=' + encodeURIComponent(brand.toUpperCase()));
-    assert.equal(chosen.brand, brand);
+    assert.deepEqual(chosen.brands, [brand]);
     assert.deepEqual(state(stateUrl(chosen)), chosen);
-    assert.deepEqual(filterProducts(chosen), all.filter(p => p.brand === brand));
+    assert.deepEqual(filterProducts(chosen), all.filter(p => brandKey(p.brand) === brandKey(brand)));
   }
   const baseline = state('/50?category=sneakers&audience=women&sort=price-asc');
   const expected = filterProducts(baseline).filter(p => p.brand === 'adidas');
   assert.ok(expected.length);
-  assert.deepEqual(filterProducts({ ...baseline, brand: 'adidas' }), expected);
-  assert.equal(state('/?brand=unknown-test-brand').brand, null);
+  assert.deepEqual(filterProducts({ ...baseline, brands: ['adidas'] }), expected);
+  assert.deepEqual(state('/?brand=unknown-test-brand').brands, []);
+});
+
+test('multiple brands share a URL, match either brand, and clear independently of other filters', () => {
+  const base = state('/100?audience=men&sort=price-asc');
+  const selected = state('/100?audience=men&sort=price-asc&brand=nike&brand=asics&brand=NIKE&brand=no-such-brand');
+  assert.deepEqual(selected.brands, ['Nike', 'ASICS']);
+  assert.deepEqual(state(stateUrl(selected)), selected);
+  const expected = filterProducts(base).filter(p => selected.brands.includes(p.brand));
+  assert.ok(expected.length);
+  assert.deepEqual(filterProducts(selected), expected);
+  assert.deepEqual(state(stateUrl({ ...selected, brands: [] })), base);
+  const oldLink = state('/?brand=' + encodeURIComponent('WALK·HERO COMFORT AND SUPPORT'));
+  assert.deepEqual(oldLink.brands, ['Walk Hero']);
+  assert.ok(filterProducts(oldLink).every(p => p.brand === 'Walk Hero' && p.name.startsWith('Walk Hero ')));
+  const brandOnly = state('/?brand=nike');
+  const missingSize = shoeSizes.find(size => !availableSizes(brandOnly).includes(size));
+  assert.ok(missingSize);
+  const noMatch = state(stateUrl({ ...brandOnly, size: missingSize }));
+  assert.equal(noMatch.size, missingSize);
+  assert.equal(filterProducts(noMatch).length, 0);
+  assert.ok(filterProducts(state(stateUrl({ ...noMatch, brands: [] }))).length);
 });
 
 test('size, color and material filters retain URL state and combine', () => {

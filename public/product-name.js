@@ -31,10 +31,17 @@ function withoutBrandPrefix(text, brand) {
   return text;
 }
 
+export function displayBrandName(brand, title = '') {
+  if (brand === 'DC Comics' && /^DC\b.*\bCourt Graffik\b/i.test(title)) return 'DC Shoes';
+  if (brand?.trim().toLowerCase() === 'dc shoes') return 'DC Shoes';
+  return /^walk[\s·-]*hero(?:\s+comfort and support)?$/i.test(brand?.trim()) ? 'Walk Hero' : brand;
+}
+
 export function productName({ brand, title, category, asin }) {
-  const label = brand === 'Unspecified' ? '' : brand;
-  let model = withoutBrandPrefix(title.trim(), label);
-  model = withoutBrandPrefix(tidyName(model.replace(audienceLabels, ' ')), label);
+  const label = brand === 'Unspecified' ? '' : displayBrandName(brand, title);
+  const sourceLabel = label === 'DC Shoes' && brand === 'DC Comics' ? 'DC' : label ? brand : '';
+  let model = withoutBrandPrefix(title.trim(), sourceLabel);
+  model = withoutBrandPrefix(tidyName(model.replace(audienceLabels, ' ')), sourceLabel);
   model = model.replace(/\b(?:running[\s-]+)?(?:shoes?|sneakers?)\b/gi, ' ');
   if (categoryLabels[category]) model = model.replace(categoryLabels[category], ' ');
   model = withoutBrandPrefix(tidyName(model), label);
