@@ -110,11 +110,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('toggle', e => {
   if (!e.target.matches?.('.filter-menu[open]')) return;
-  if (matchMedia('(max-width: 740px)').matches) {
-    const box = e.target.querySelector('summary').getBoundingClientRect();
-    e.target.style.setProperty('--menu-top', `${box.bottom + 6}px`);
-    e.target.style.setProperty('--menu-left', `${Math.max(16, Math.min(box.left, innerWidth - 196))}px`);
-  }
   for (const menu of document.querySelectorAll('.filter-menu[open]')) {
     if (menu !== e.target) menu.open = false;
   }

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "project": {
+    "name": "shoesunder-demo",
+    "productType": "shoe deal catalog",
+    "stack": ["Vanilla JavaScript", "CSS"]
+  },
+  "sources": {
+    "tokens": ["public/styles.css"],
+    "components": ["public/app.js"],
+    "assets": [
+      "public/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "ink": "#18202f",
+      "canvas": "#f7f8fb",
+      "surface": "#ffffff",
+      "coral": "#ef7a65"
+    },
+    "typography": {
+      "body": "DM Sans",
+      "display": "Nunito"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {
+      "menuEntrance": "160ms fade and 4px rise",
+      "controlFeedback": "120-160ms color and shadow transitions",
+      "cardHover": "2px lift and 1.5% image scale on fine pointers"
+    },
+    "density": "compact"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": ["Keep the catalog filters in one compact row", "Preserve visible keyboard focus and reduced-motion behavior"],
+    "avoid": ["Touch hover flashes", "Animating the full product grid on load"]
+  },
+  "decisions": [
+    {
+      "area": "catalog interactions",
+      "choice": "Use restrained CSS motion on the existing native controls, with hover effects limited to fine pointers.",
+      "references": [
+        "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
+        "https://21st.dev/@alexander-rukin/components/chip",
+        "https://21st.dev/@dillionverma/components/interactive-hover-button"
+      ]
+    }
+  ],
+  "evidence": [],
+  "generatedAt": "2026-12-06T04:06:33.179Z"
+}
