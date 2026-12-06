@@ -117,6 +117,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.equal((picks.match(/class="picks-time-tile"/g) || []).length, 3);
     assert.equal((picks.match(/class="product-card picks-card"/g) || []).length, featuredEditions[0].length);
     assert.match(picks, /See shoe ↗/);
+    assert.doesNotMatch(picks, /class="product-meta">Sizes /);
     assert.doesNotMatch(picks, /id="budget-filter"/);
     assert.match(picks, /from=%2Ftoday/);
     const deal = products.find(p => p.deal && p.discountPercent);
@@ -142,6 +143,9 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const sizedDetail = elements.get('#app').innerHTML;
     assert.match(sizedDetail, /aria-label="8, recorded">8<\/li>/);
     assert.match(sizedDetail, /class="size-cell is-unavailable" aria-label="8.5, not recorded">8.5<\/li>/);
+    const relatedCards = sizedDetail.split('<section class="wrap related">')[1];
+    assert.match(relatedCards, /class="product-meta">/);
+    assert.doesNotMatch(relatedCards, /class="product-meta">Sizes /);
     globalThis.location = new URL(`http://localhost/shoe/${picksForDate()[0].slug}?from=%2Ftoday`);
     listeners.get('popstate')();
     assert.match(elements.get('#app').innerHTML, /href="\/today" data-link>← Back to deals/);
