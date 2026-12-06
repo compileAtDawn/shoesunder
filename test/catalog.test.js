@@ -3,9 +3,23 @@ import assert from 'node:assert/strict';
 import { products as sourceProducts } from '../public/catalog-source.js';
 import { productName } from '../public/product-name.js';
 import { parseCard } from '../scripts/collect-amazon.js';
-import { audiences, brands, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
+import { audiences, brands, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, paginateProducts, stateUrl } from '../public/catalog.js';
 
 const state = url => readState(new URL(url, 'http://localhost'));
+
+test('pagination starts after 50 matches and clamps out-of-range pages', () => {
+  const matches = Array.from({ length: 51 }, (_, i) => i + 1);
+  const first = paginateProducts(matches, '1');
+  assert.deepEqual(first.items, matches.slice(0, 50));
+  assert.equal(paginateProducts(first.items, '2').pageCount, 1);
+  assert.deepEqual(paginateProducts(matches, '99'), {
+    page: 2, pageCount: 2, items: [51], total: 51, first: 51, last: 51
+  });
+  for (const value of [null, '0', '-2', '1.5', 'abc']) {
+    assert.deepEqual(paginateProducts(matches, value), first);
+  }
+  assert.deepEqual(paginateProducts([], '2').items, []);
+});
 
 test('catalog preserves source identity and calculates evidence-based discounts', () => {
   assert.ok(sourceProducts.length >= 300);

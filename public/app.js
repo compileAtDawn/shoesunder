@@ -1,4 +1,4 @@
-import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, stateUrl } from './catalog.js';
+import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
@@ -205,9 +205,35 @@ function filterMenu(id, label, options, selected, state, key, neutralLabel = nul
   return `<details class="filter-menu" id="${id}"><summary${summaryLabel}${selectedIcon}>${active.swatch ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${active.swatch}"></span>` : catalogIcon(active.icon)}<span class="filter-label">${label}</span><strong${active.swatch ? ' class="sr-only"' : ''}><span class="filter-full">${escapeHtml(shown)}</span><span class="filter-compact">${escapeHtml(active.compactLabel ?? shown)}</span></strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
 }
 
-function catalog(state, home, animate = false) {
-  const filtered = filterProducts(state);
-  const summary = `${filtered.length} ${filtered.length===1?'deal':'deals'} found`;
+function pageUrl(page) {
+  const params = new URLSearchParams(location.search);
+  if (page === 1) params.delete('page');
+  else params.set('page', page);
+  return location.pathname + (params.size ? '?' + params.toString() : '');
+}
+
+function pagination(page, pageCount) {
+  if (pageCount <= 1) return '';
+  const links = [];
+  let previous = 0;
+  for (let number = 1; number <= pageCount; number++) {
+    if (number !== 1 && number !== pageCount && Math.abs(number - page) > 1) continue;
+    if (number - previous > 1) links.push('<li class="page-gap" aria-hidden="true">…</li>');
+    const current = number === page ? ' aria-current="page"' : '';
+    links.push(`<li><a href="${escapeHtml(pageUrl(number))}" data-link aria-label="Page ${number}"${current}>${number}</a></li>`);
+    previous = number;
+  }
+  return `<nav class="pagination" aria-label="Catalog pages">
+    ${page > 1 ? `<a href="${escapeHtml(pageUrl(page - 1))}" rel="prev" data-link><span aria-hidden="true">←</span> Previous</a>` : ''}
+    <ul>${links.join('')}</ul>
+    ${page < pageCount ? `<a href="${escapeHtml(pageUrl(page + 1))}" rel="next" data-link>Next <span aria-hidden="true">→</span></a>` : ''}
+  </nav>`;
+}
+
+function catalog(state, listing, animate = false) {
+  const { items, total, page, pageCount, first, last } = listing;
+  const returnUrl = pageUrl(page);
+  const summary = pageCount > 1 ? `${first}–${last} of ${total} deals` : `${total} ${total === 1 ? 'deal' : 'deals'} found`;
   const hasSelection = Boolean(state.budget || state.brand || state.category || state.audience || state.size || state.color || state.material || state.lightning || state.query || state.sort !== 'featured');
   const discountActive = state.sort.startsWith('discount-');
   const nextDiscountSort = state.sort === 'discount-desc' ? 'discount-asc' : state.sort === 'discount-asc' ? 'featured' : 'discount-desc';
@@ -223,8 +249,9 @@ function catalog(state, home, animate = false) {
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(state).map(material => ({value:material,label:material}))], state.material, state, 'material')}
   </div></div>
-  <div class="results-line">${todayLink()}<p class="results-summary">${summary}</p><div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
-  ${filtered.length ? `<div class="product-grid">${filtered.map(p=>productCard(p,stateUrl(state), { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><span aria-hidden="true">✳</span><h3>No deals found</h3><p>Try another size, color, material, or category.</p><a href="/" data-link class="button primary-button">Browse all deals ↗</a></div>`}
+  <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p><div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
+  ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><span aria-hidden="true">✳</span><h3>No deals found</h3><p>Try another size, color, material, or category.</p><a href="/" data-link class="button primary-button">Browse all deals ↗</a></div>`}
+  ${pagination(page, pageCount)}
   </section>`;
 }
 
@@ -332,9 +359,14 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     app.innerHTML = picksPage();
   }
   else {
-    document.title = state.path==='/' && !location.search ? 'ShoesUnder — Browse shoes' : 'Shop shoes | ShoesUnder';
-    const home = state.path==='/' && !location.search;
-    app.innerHTML = catalog(state, home, animateCatalog);
+    const requestedPage = new URLSearchParams(location.search).get('page');
+    const listing = paginateProducts(filterProducts(state), requestedPage);
+    if (requestedPage !== null && (listing.page === 1 || requestedPage !== String(listing.page))) {
+      history.replaceState(history.state, '', pageUrl(listing.page) + location.hash);
+    }
+    document.title = listing.page > 1 ? `Page ${listing.page} | ShoesUnder`
+      : state.path === '/' && !location.search ? 'ShoesUnder — Browse shoes' : 'Shop shoes | ShoesUnder';
+    app.innerHTML = catalog(state, listing, animateCatalog);
     const toolbar = app.querySelector?.('.toolbar');
     if (selectedMenu) refreshFilterToolbar(headerControls, toolbar, selectedMenu);
     else if (toolbar) headerControls?.append?.(toolbar);
@@ -491,6 +523,7 @@ document.addEventListener('click', e => {
     highlightFilter,
     revealClear: Boolean(highlightFilter && !document.querySelector('.clear-filters'))
   });
+  if (link.closest('.pagination')) app.querySelector('.results-summary').focus({ preventScroll: true });
   if (filter) {
     const summary = document.getElementById(highlightFilter).querySelector('summary');
     summary.focus({ preventScroll: true });

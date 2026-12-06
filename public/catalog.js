@@ -124,6 +124,16 @@ export function availableSizes(state) {
     .sort((a, b) => Number(a) - Number(b));
 }
 
+export function paginateProducts(matches, requestedPage) {
+  const pageSize = 50;
+  const total = matches.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const page = /^\d+$/.test(requestedPage) ? Math.min(pageCount, Math.max(1, Number(requestedPage))) : 1;
+  const offset = (page - 1) * pageSize;
+  const items = matches.slice(offset, offset + pageSize);
+  return { page, pageCount, items, total, first: total ? offset + 1 : 0, last: offset + items.length };
+}
+
 export function sizeOptions(state) {
   const sizes = filterProducts({ ...state, size: null }).flatMap(product => product.sizes);
   const sortSizes = values => [...new Set(values)].sort((a, b) => Number(a) - Number(b));
