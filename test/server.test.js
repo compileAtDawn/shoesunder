@@ -71,6 +71,14 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const branded = elements.get('#app').innerHTML;
     assert.match(branded, /<h1><img class="title-mark" src="\/assets\/brands\/adidas\.svg" alt=""> adidas<\/h1>/);
     assert.doesNotMatch(branded, /<h3><img class="title-mark"/);
+    globalThis.location = new URL('http://localhost/category/running');
+    listeners.get('popstate')();
+    const category = elements.get('#app').innerHTML;
+    assert.match(category, /<h1 class="sr-only">Running shoes<\/h1>/);
+    for (const listing of [home, branded, category]) {
+      assert.match(listing, /<div class="results-line"><a class="today-link"/);
+      assert.equal((listing.match(/class="today-link"/g) || []).length, 1);
+    }
     assert.match(home, /class="today-link" href="\/today" data-link/);
     assert.ok(home.includes(`<span class="today-link-count">${picksForDate().length} pairs</span>`));
     assert.match(home, /<strong>View today’s picks<\/strong>/);

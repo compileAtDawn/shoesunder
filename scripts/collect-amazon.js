@@ -132,7 +132,12 @@ async function collect() {
     throw new Error(`Snapshot quota failed: ${products.length} unique shoes across ${categories.size} categories; required ${MIN_PRODUCTS} across ${SEARCHES.length}`);
   }
 
-  const content = `// Amazon search observations collected ${observedDate} UTC.\nexport const products = ${JSON.stringify(products, null, 2)};\n`;
+  await writeCatalogSnapshot(products, observedDate);
+  console.log(`Wrote ${products.length} unique shoes to ${OUTPUT} (${observedDate} UTC)`);
+}
+
+export async function writeCatalogSnapshot(products, observedDate) {
+  const content = `// Amazon search observations collected through ${observedDate} UTC.\nexport const products = ${JSON.stringify(products, null, 2)};\n`;
   const temporary = resolve(dirname(OUTPUT), `.catalog-source.${process.pid}.${randomUUID()}.tmp`);
   try {
     await writeFile(temporary, content, { encoding: 'utf8', flag: 'wx' });
@@ -140,7 +145,6 @@ async function collect() {
   } finally {
     await rm(temporary, { force: true });
   }
-  console.log(`Wrote ${products.length} unique shoes to ${OUTPUT} (${observedDate} UTC)`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) await collect();

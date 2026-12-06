@@ -22,8 +22,8 @@ const exactSize = value => widthSize(value) ? value : numericSize(value) && `${n
 
 export function audienceFromTitle(title) {
   const text = title.toLowerCase();
+  if (/\b(kids?|boys?|girls?|toddlers?|youth|child(?:ren)?|infants?|baby)\b/.test(text)) return 'Kids';
   if (/\bunisex\b/.test(text)) return 'Unisex';
-  if (/\b(kids?|boys?|girls?|toddler|little kid|big kid|youth|infant|baby)\b/.test(text)) return 'Kids';
   const men = /\b(men|mens|men's|man|male)\b/.test(text);
   const women = /\b(women|womens|women's|ladies|lady|female)\b/.test(text);
   return men && women ? 'Unisex' : men ? 'Men' : women ? 'Women' : 'Unisex';

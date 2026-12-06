@@ -89,7 +89,7 @@ test('URL state retains brand, audience, search, category and sort', () => {
 test('brand filter includes every listed brand and combines with the other filters', () => {
   const all = filterProducts(state('/deals'));
   assert.deepEqual(new Set(brands), new Set(all.map(p => p.brand)));
-  for (const brand of ['New Balance', 'Unspecified', "Dr.Scholl's SHOES"]) {
+  for (const brand of brands) {
     const chosen = state('/deals?brand=' + encodeURIComponent(brand.toUpperCase()));
     assert.equal(chosen.brand, brand);
     assert.deepEqual(state(stateUrl(chosen)), chosen);

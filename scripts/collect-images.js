@@ -10,7 +10,7 @@ for (const product of products) {
     if ((await stat(`public/assets/products/${product.asin}.jpg`)).size >= 2000) retained.add(product.asin);
   } catch { /* Fetch missing files again. */ }
 }
-const needed = products.filter(product => !retained.has(product.asin));
+const needed = products.filter(product => product.dealType && !retained.has(product.asin));
 const byPage = Map.groupBy(needed, product => product.sourceUrl);
 const images = {};
 await mkdir('public/assets/products', { recursive: true });

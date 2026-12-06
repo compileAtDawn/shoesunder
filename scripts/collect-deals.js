@@ -1,6 +1,6 @@
-import { writeFile } from 'node:fs/promises';
 import { products as existing } from '../public/catalog-source.js';
-import { parseCard } from './collect-amazon.js';
+import { audienceFromTitle } from '../public/catalog.js';
+import { parseCard, writeCatalogSnapshot } from './collect-amazon.js';
 
 const terms = ['shoe', 'crocs', 'boot', 'boots', 'sneaker', 'sneakers'];
 const date = new Date().toISOString().slice(0, 10);
@@ -8,19 +8,6 @@ const headers = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
 const byAsin = new Map(existing.map(p => [p.asin, p]));
 const found = new Map();
 const dollars = text => Number(text.replaceAll(',', ''));
-
-function audience(title) {
-  const t = title.toLowerCase();
-  if (/\bunisex\b/.test(t)) return 'Unisex';
-  const kids = /\b(kids?|boys?|girls?|toddler|little kid|big kid|youth|infant|baby)\b/.test(t);
-  const men = /\b(men|mens|men's|man|male)\b/.test(t);
-  const women = /\b(women|womens|women's|ladies|lady|female)\b/.test(t);
-  if (kids) return 'Kids';
-  if (men && women) return 'Unisex';
-  if (men) return 'Men';
-  if (women) return 'Women';
-  return 'Not specified';
-}
 
 function category(title, brand) {
   const t = `${brand} ${title}`.toLowerCase();
@@ -57,12 +44,8 @@ for (const term of terms) {
       if (/\b(jibbitz|charms?|shoe\s*laces?|shoelaces?|insoles?|socks?|accessor(?:y|ies))\b/i.test(parsed.title)) continue;
       const prior = byAsin.get(asin);
       const product = {
-        ...(prior ?? parsed),
-        ...(prior ? {} : { category: category(parsed.title, parsed.brand) }),
-        price: parsed.price,
-        sourceUrl,
-        observedDate: date,
-        audience: audience(parsed.title),
+        ...parsed,
+        category: prior?.category ?? category(parsed.title, parsed.brand),
         dealType: referencePrice > parsed.price ? 'reference-price' : coupon ? 'coupon' : 'limited-time',
         ...(referencePrice > parsed.price ? { referencePrice } : {}),
         ...(coupon ? { couponPercent: Number(coupon[1]) } : {})
@@ -75,8 +58,14 @@ for (const term of terms) {
 }
 
 if (found.size < 30) throw new Error(`Only ${found.size} offers found; leaving source unchanged`);
-const output = existing.map(p => found.get(p.asin) ?? p);
+const output = existing.map(product => {
+  if (found.has(product.asin)) return found.get(product.asin);
+  if (!product.dealType) return product;
+  // Preserve the dated product observation, but retire its unconfirmed offer.
+  const { dealType, referencePrice, couponPercent, ...observation } = product;
+  return observation;
+});
 for (const [asin, p] of found) if (!byAsin.has(asin)) output.push(p);
-for (const product of output) product.audience = audience(product.title);
-await writeFile(new URL('../public/catalog-source.js', import.meta.url), `// Amazon search observations collected through ${date} UTC.\nexport const products = ${JSON.stringify(output, null, 2)};\n`);
+for (const product of output) product.audience = audienceFromTitle(product.title);
+await writeCatalogSnapshot(output, date);
 console.log(`Saved ${found.size} observed offers; ${output.length} total records`);

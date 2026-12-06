@@ -703,13 +703,13 @@ body, body *, body [contenteditable] {
 }
 
 /* Catalog introduction and the editable ShoesUnder shortlist. */
-.catalog-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; }
+.catalog-intro { padding-top: 24px; }
 .catalog-intro:has(> .sr-only) { padding: 0; }
 .results-line > .today-link { min-height: 36px; padding: 6px 10px; gap: 8px; }
 .results-line > .today-link strong { font-size: 13px; white-space: nowrap; }
-.results-line:has(> .today-link) .results-actions { margin-inline-start: auto; }
+.results-line .results-actions { margin-inline-start: auto; }
 @media (max-width: 740px) {
-  .results-line:has(> .today-link) { flex-wrap: wrap; gap: 8px; }
+  .results-line { flex-wrap: wrap; gap: 8px; }
   .results-line > .today-link .today-link-count { display: none; }
 }
 .catalog-intro h1, .picks-lead h1 { margin: 0; font: 650 clamp(28px,3vw,36px)/1.15 Nunito,"Segoe UI",sans-serif; letter-spacing: -.025em; }
@@ -759,8 +759,7 @@ body, body *, body [contenteditable] {
 }
 @media (max-width: 1050px) { .picks-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 740px) {
-  .catalog-intro { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
-  .catalog-intro .today-link { min-height: 44px; padding-inline: 12px; }
+  .catalog-intro { padding-top: 16px; }
   .catalog-intro + .shop-section { margin-top: 12px; }
   #shop .product-info { padding: 8px 8px 0; }
   .catalog-intro h1 { font-size: 28px; }
