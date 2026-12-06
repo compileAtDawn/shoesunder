@@ -4,7 +4,7 @@ import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
 
 const app = document.querySelector('#app');
-const money = n => `$${n}`;
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const priceText = p => p.price === null ? 'Price unavailable' : `${money(p.price)} · Observed on ${p.observedDate}`;
 const priceMarkup = p => p.price === null ? '<strong>Price unavailable</strong>' : `<strong>${money(p.price)}</strong>${p.referencePrice ? `<s>${money(p.referencePrice)}</s>` : ''}<span>Observed on ${escapeHtml(p.observedDate)}</span>`;
@@ -64,15 +64,13 @@ function productCard(p, returnUrl, featured = false) {
 }
 
 function catalogIntro(state) {
-  const isCategoryRoute = state.path.startsWith('/category/') && Boolean(state.category);
-  const label = isCategoryRoute ? state.category : state.budget ? `Under $${state.budget}` : 'Observed shoe deals';
-  const title = isCategoryRoute ? `${state.category} worth a closer look` : state.budget ? `Shoes under $${state.budget}` : 'We saw the shoe. We wrote the number';
-  const description = isCategoryRoute
-    ? `Explore observed ${state.category.toLowerCase()} offers, then check current prices and options on Amazon.`
-    : state.budget
-      ? `These shoe offers were observed below $${state.budget}. Open a pair for the date and offer details.`
-      : 'Every pair shows the price we observed and the date we saw it.';
-  return `<section class="catalog-intro wrap"><div><span class="catalog-context">${escapeHtml(label)}</span><h1>${escapeHtml(title)}<span class="heading-dot">.</span></h1><p>${escapeHtml(description)}</p></div><a class="today-link" href="/today" data-link aria-label="See today’s eight shoe picks"><span class="today-link-copy"><small>The daily edit</small><strong>Today’s picks</strong><span>Eight shoes selected today</span></span><span class="today-link-arrow" aria-hidden="true">↗</span></a></section>`;
+  const category = ['Running', 'Outdoor', 'Everyday'].includes(state.category) ? `${state.category} shoes` : state.category;
+  const title = state.budget ? `${category ?? 'Shoes'} under $${state.budget}` : category ?? 'Shoe deals';
+  const count = picksForDate().length;
+  return `<section class="catalog-intro wrap"><h1>${escapeHtml(title)}</h1>
+    <a class="today-link" href="/today" data-link><strong>Today’s picks</strong>
+      ${count ? `<span class="today-link-count">${count} ${count === 1 ? 'pair' : 'pairs'}</span>` : ''}
+      <span class="today-link-arrow" aria-hidden="true">→</span></a></section>`;
 }
 
 function timerTiles(now) {
@@ -83,10 +81,13 @@ function picksPage() {
   const returnUrl = '/today';
   const now = Date.now();
   const todaysPicks = picksForDate(now);
-  return `<section class="picks-page wrap"><div class="breadcrumbs"><a href="/" data-link>Home</a><span> / </span><span>Today’s picks</span></div>
-    <div class="picks-panel"><div class="picks-lead"><div><span class="catalog-context">The ShoesUnder shortlist</span><h1>Today’s picks<span class="heading-dot">.</span></h1><p>Eight shoes from the observed deals. Open a pair to see its dated price, sizes, and details.</p></div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/" data-link>All deals <span aria-hidden="true">↗</span></a></div></div>
+  const prices = todaysPicks.map(p => p.price).filter(Number.isFinite);
+  const count = todaysPicks.length;
+  return `<section class="picks-page wrap">
+    <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
+      ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
+      </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
       ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, true)).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
-      <p class="picks-note">The selection changes daily. Prices and availability can change; check the current offer and eligible options on Amazon.</p>
     </div>
   </section>`;
 }

@@ -64,7 +64,9 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const home = elements.get('#app').innerHTML;
     assert.doesNotMatch(home, /class="hero wrap"/);
     assert.match(home, /class="catalog-intro wrap"/);
-    assert.match(home, /class="today-link" href="\/today" data-link aria-label="See today’s eight shoe picks"/);
+    assert.match(home, /<h1>Shoe deals<\/h1>/);
+    assert.match(home, /class="today-link" href="\/today" data-link/);
+    assert.ok(home.includes(`<span class="today-link-count">${picksForDate().length} pairs</span>`));
     assert.match(home, /<strong>Today’s picks<\/strong>/);
     assert.doesNotMatch(home, /class="product-meta">Sizes /);
     assert.doesNotMatch(home, /class="budget-section wrap"|class="categories wrap"|class="listing-budgets wrap"/);
@@ -110,6 +112,9 @@ test('rendered cards and detail show discount basis and audience', async () => {
     globalThis.location = new URL('http://localhost/today');
     listeners.get('popstate')();
     const picks = elements.get('#app').innerHTML;
+    const edition = picksForDate();
+    const lowestPrice = Math.min(...edition.map(p => p.price)).toFixed(2);
+    assert.ok(picks.includes(`<p>${edition.length} pairs from $${lowestPrice}</p>`));
     assert.match(picks, /class="picks-panel"/);
     assert.match(picks, /class="picks-lead"/);
     assert.match(picks, /class="picks-timer"[^>]*>\s*<span>Next picks in<\/span>/);
