@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { categories, products } from '../public/catalog.js';
 import { products as sourceProducts } from '../public/catalog-source.js';
@@ -46,7 +46,7 @@ for (const [index, source] of sourceProducts.entries()) {
   }
   slugs.add(product.slug);
   if (product.brand !== source.brand || product.title !== source.title ||
-      product.name !== `${source.brand} ${source.title}` ||
+      product.name !== (source.brand === 'Unspecified' ? source.title : `${source.brand} ${source.title}`) ||
       product.productUrl !== source.productUrl || product.sourceUrl !== source.sourceUrl ||
       product.observedDate !== source.observedDate) {
     throw new Error(`Mapped product ${index} does not preserve source fields`);
@@ -56,6 +56,19 @@ for (const [index, source] of sourceProducts.entries()) {
   }
   if (product.price !== (source.price ?? null)) {
     throw new Error(`Mapped product ${index} does not preserve source price`);
+  }
+  if (source.dealType) {
+    if (!['reference-price', 'coupon', 'limited-time'].includes(source.dealType) || !Number.isFinite(source.price) || !product.deal) {
+      throw new Error(`Source record ${index} has invalid offer evidence`);
+    }
+    if (source.referencePrice != null && (!(source.referencePrice > source.price) || product.discountPercent !== Math.round((1 - source.price / source.referencePrice) * 100))) {
+      throw new Error(`Source record ${index} has an invalid discount percentage`);
+    }
+  }
+  if (!['Men', 'Women', 'Kids', 'Unisex', 'Not specified'].includes(product.audience)) throw new Error(`Source record ${index} has invalid audience metadata`);
+  if (product.image) {
+    if (product.image !== `/assets/products/${source.asin}.jpg`) throw new Error(`Mapped product ${index} has an invalid image path`);
+    if ((await stat(resolve('public', product.image.slice(1)))).size < 2000) throw new Error(`Mapped product ${index} has an invalid image`);
   }
 }
 const dist = resolve('dist');

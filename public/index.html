@@ -4,27 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fb">
-  <meta name="description" content="ShoesUnder is a shoe catalog organized by category and observed price. Prices shown were observed on the dates listed with each product.">
-  <title>ShoesUnder — Browse Shoes by Observed Price</title>
+  <meta name="description" content="Browse observed shoe deals by price, category, and audience. See percent off when Amazon lists a reference price; confirm current terms on Amazon.">
+  <title>ShoesUnder — Observed Shoe Deals</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=18">
+  <script type="module" src="/app.js?v=2"></script>
 </head>
 <body>
-  <div class="notice">Browse shoes by category and observed price. Prices shown were observed on the dates listed with each product.</div>
+  <div class="notice">Observed shoe deals and coupons. Check current price and offer terms on Amazon.</div>
   <header class="site-header">
     <div class="header-inner wrap">
-      <a class="brand" href="/" data-link aria-label="ShoesUnder home"><span class="brand-mark">s<span>u</span>.</span><span>Shoes<span>Under</span></span></a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="/" data-link>Shop all</a><a href="/deals" data-link>Deals</a><a href="/category/sneakers" data-link>Sneakers</a><a href="/category/running" data-link>Running</a><a href="/category/everyday" data-link>Everyday</a>
-      </nav>
-      <button class="icon-button mobile-menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+      <a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" fill="#f47f6c"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" fill="#fff"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" stroke="#f47f6c" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a>
+      <div class="header-controls" id="header-controls"></div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="/" data-link>Shop all</a><a href="/deals" data-link>Deals</a><a href="/category/sneakers" data-link>Sneakers</a><a href="/category/running" data-link>Running</a><a href="/category/everyday" data-link>Everyday</a><a href="/category/slides" data-link>Slides</a><a href="/category/outdoor" data-link>Outdoor</a>
-    </nav>
   </header>
   <main id="app"></main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link><span class="brand-mark">s<span>u</span>.</span><span>Shoes<span>Under</span></span></a><div><strong>Browse shoes by observed price.</strong><p>Listed prices were observed on the dates shown with each product and may have changed since then.</p></div><span class="footer-note">Made for curious feet.</span></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" fill="#f47f6c"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" fill="#fff"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" stroke="#f47f6c" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a><div><strong>Browse observed shoe deals.</strong><p>Prices and offers were observed on the dates shown. Reference prices are Amazon listing claims. Check the current price, coupon terms, and eligible options before buying.</p></div><span class="footer-note">Made for curious feet.</span></div></footer>
 </body>
 </html>

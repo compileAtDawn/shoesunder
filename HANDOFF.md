@@ -1,19 +1,17 @@
-# ShoesUnder UI handoff
+# ShoesUnder handoff
 
 ## Current status
 
-Catalog integration is complete. The site uses 351 unique Amazon ASIN records. Of these, 347 have observed prices dated **2026-12-05 UTC** and four have unknown prices. Product cards and details link to their Amazon product pages. The dated prices are observations, not live prices or guarantees of availability. No deals or coupons have been verified; the deals view must remain an honest empty state until there is evidence for offers.
+The site now lists observed shoe offers only. The source has 927 unique Amazon ASIN records, with 587 offer records and 533 image-backed offers shown in listings. Search terms include shoe, crocs, boot, boots, sneaker, and sneakers. Cards show percentage off when Amazon provided a higher `List` reference price; coupons and limited time labels are shown without a calculated percentage when no comparable reference price was present. Product detail pages explain the offer basis. Prices and offers are dated observations, not live guarantees.
 
-## Remaining UI work
+The working tree contains UI changes for compact budget navigation, styled filter menus, reduced text selection on clickable controls, and mobile menu behavior. Cards and details use locally saved ASIN-matched Amazon photos where available and a neutral fallback otherwise. Audience filters and metadata distinguish Men, Women, Kids, Unisex, and Not specified. Accessory listings such as shoe trees are excluded.
 
-Use `C:/Source/ui-ux-designs` as the style reference during future implementation. Inspect that repository when doing the UI work. Use the user-provided comparison screenshot as the layout reference for compact budget navigation and the number of product cards visible at once.
+JEV was disabled and uninstalled at the user's request. Its router, skill, credentials, agent profiles, and global AGENTS.md were removed. A backup remains at `C:/Users/Ashwin/JEV-backup-20261205-203702`. Do not run JEV automatically.
 
-1. **Product images:** Replace neutral product image placeholders with appropriate product images for catalog cards and details. Verify that each image matches its linked product, loads at card and detail sizes, and has useful alt text. Keep a neutral fallback for records without a usable image; do not imply an unverified image is the exact product.
-2. **Dropdown styling:** Style the existing navigation, filter, and sort dropdowns to match the design reference. Verify that menus have consistent spacing, typography, colors, and hover/focus states, and that they remain readable and usable with mouse, keyboard, and touch at desktop and mobile widths.
-3. **Clickable controls:** Prevent the text insertion cursor and accidental text selection when users click or drag across non-editable buttons, tabs, and other clickable controls. Verify this with mouse interaction across the controls; real text inputs and other editable fields must still show a text cursor and allow text selection, while all controls retain visible keyboard focus and keyboard activation.
-4. **Compact budget layout:** Use the supplied comparison screenshot to tighten the budget navigation and surrounding spacing so multiple product cards remain visible without excessive vertical scrolling. Verify the layout at desktop and mobile widths while keeping budget labels readable, controls easy to tap, and cards free of overlap or clipping.
-5. **Raised buttons:** Style primary and relevant secondary buttons with the raised, shadowed treatment from the design reference. Verify normal, hover, focus, pressed, and disabled states, with legible text and visible focus indication.
+## Verification completed
 
-## Acceptance
+The earlier browser review covered the original pages. The new deal and audience changes have been checked with Node tests and the production build, but still need fresh visual review. 874 of 927 records have ASIN-matched local images; other cards use a neutral fallback. Browser-visible prices and offer terms should be reconfirmed on Amazon before purchase.
 
-Review the five tasks in a browser at desktop and mobile widths, including keyboard navigation. Keep the completed catalog counts, unknown-price handling, dated price wording, Amazon links, and empty deals state intact while making the UI changes. This handoff is documentation for future work; it does not implement those changes.
+Use `C:/Source/ui-ux-designs` as the style reference. The user-provided side-by-side comparison screenshot is available in this conversation; its temporary local copy is `C:/Users/Ashwin/AppData/Local/Temp/codex-clipboard-Y1gDti.png`. It shows the desired compact listing density on the left and the ShoesUnder page on the right. The temporary path may not survive a restart.
+
+The current UI edits are uncommitted. Check `git status` before changing files and preserve the existing work.

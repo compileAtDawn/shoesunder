@@ -43,10 +43,10 @@ function normalizedPair(brand, title) {
 function isShoe(title) {
   // Many real shoe listings use only a model name (for example, "Women's 327").
   // The shoe search and result card establish context; exclude clear accessories.
-  return !/\b(shoe\s*(?:laces?|racks?|organizers?|boxes?|horns?|cleaners?|polish|bags?|charms?|covers?)|shoelaces?|insoles?|socks?|orthotics?|cleaning|storage|accessories|stickers?|shirts?|pants?|dresses?|gloves?|hats?)\b/i.test(title);
+  return !/\b(shoe\s*(?:laces?|racks?|organizers?|boxes?|horns?|cleaners?|polish|bags?|charms?|covers?|trees?|stretchers?|shapers?|inserts?|dryers?)|boot\s*dryers?|fracture\s*boots?|cam\s*walker|massagers?|compression\s*recovery\s*boots?|shoelaces?|insoles?|socks?|orthotics?|cleaning|storage|accessories|stickers?|shirts?|pants?|dresses?|gloves?|hats?|blu[ -]?ray|dvd|movie|film|soundtrack|video game|book)\b/i.test(title);
 }
 
-function parseCard(card, asin, category, sourceUrl, observedDate) {
+export function parseCard(card, asin, category, sourceUrl, observedDate) {
   const titleStart = card.indexOf('data-cy="title-recipe"');
   if (titleStart < 0) return null;
   const laterBlocks = ['reviews-block', 'price-recipe', 'delivery-recipe']
@@ -56,9 +56,9 @@ function parseCard(card, asin, category, sourceUrl, observedDate) {
   const headings = [...card.slice(titleStart, titleEnd).matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi)];
   const brandHeading = headings.find(match => /\bs-line-clamp-1\b/.test(match[1]));
   const titleHeading = headings.find(match => /\ba-text-normal\b/.test(match[1]));
-  if (!brandHeading || !titleHeading) return null;
+  if (!titleHeading) return null;
 
-  const brand = plainText(brandHeading[2]);
+  const brand = brandHeading ? plainText(brandHeading[2]) : 'Unspecified';
   const title = plainText(titleHeading[2]);
   if (!brand || !title || !isShoe(title)) return null;
 
@@ -77,7 +77,7 @@ function parseCard(card, asin, category, sourceUrl, observedDate) {
   return product;
 }
 
-function parseSearchPage(html, category, sourceUrl, observedDate) {
+export function parseSearchPage(html, category, sourceUrl, observedDate) {
   const tags = [...html.matchAll(/<div\b[^>]*\bdata-component-type="s-search-result"[^>]*>/g)];
   if (tags.length === 0) throw new Error(`No search result cards at ${sourceUrl}`);
   const products = [];
@@ -143,4 +143,4 @@ async function collect() {
   console.log(`Wrote ${products.length} unique shoes to ${OUTPUT} (${observedDate} UTC)`);
 }
 
-await collect();
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) await collect();

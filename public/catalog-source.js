@@ -1,4 +1,4 @@
-// Amazon search observations collected 2026-12-05 UTC.
+// Amazon search observations collected through 2026-12-06 UTC.
 export const products = [
   {
     "asin": "B0C2JZMCPC",
@@ -6,9 +6,12 @@ export const products = [
     "title": "Women's VL Court 3.0 Sneakers",
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B0C2JZMCPC",
-    "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 38.38
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
   },
   {
     "asin": "B07ZLM669B",
@@ -18,7 +21,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07ZLM669B",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CXWP6Y2G",
@@ -28,7 +32,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CXWP6Y2G",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 35.79
+    "price": 35.79,
+    "audience": "Unisex"
   },
   {
     "asin": "B0CKMDLB9R",
@@ -38,7 +43,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CKMDLB9R",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 46
+    "price": 46,
+    "audience": "Men"
   },
   {
     "asin": "B07B3W5F7N",
@@ -48,7 +54,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07B3W5F7N",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Men"
   },
   {
     "asin": "B00D882086",
@@ -58,7 +65,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B00D882086",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 45
+    "price": 45,
+    "audience": "Men"
   },
   {
     "asin": "B0BWSJTLMB",
@@ -68,7 +76,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BWSJTLMB",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 80.84
+    "price": 80.84,
+    "audience": "Women"
   },
   {
     "asin": "B0DPHS9295",
@@ -78,7 +87,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DPHS9295",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 45
+    "price": 45,
+    "audience": "Men"
   },
   {
     "asin": "B07B422G13",
@@ -88,7 +98,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07B422G13",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.95
+    "price": 59.95,
+    "audience": "Women"
   },
   {
     "asin": "B0DCBT5T37",
@@ -98,7 +109,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DCBT5T37",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.48
+    "price": 59.48,
+    "audience": "Women"
   },
   {
     "asin": "B09XBWNXYH",
@@ -108,7 +120,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09XBWNXYH",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 53.92
+    "price": 53.92,
+    "audience": "Men"
   },
   {
     "asin": "B0BRQ1QSD9",
@@ -118,7 +131,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BRQ1QSD9",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 32.19
+    "price": 32.19,
+    "audience": "Men"
   },
   {
     "asin": "B0F2FZCY6B",
@@ -128,7 +142,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F2FZCY6B",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 44.95
+    "price": 44.95,
+    "audience": "Women"
   },
   {
     "asin": "B0BZXNQL7Z",
@@ -138,7 +153,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BZXNQL7Z",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 38.99
+    "price": 38.99,
+    "audience": "Men"
   },
   {
     "asin": "B093QK5657",
@@ -147,7 +163,8 @@ export const products = [
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B093QK5657",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
-    "observedDate": "2026-12-05"
+    "observedDate": "2026-12-05",
+    "audience": "Men"
   },
   {
     "asin": "B08PZ8N7Y8",
@@ -157,7 +174,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08PZ8N7Y8",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B0G5CB168S",
@@ -167,7 +185,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G5CB168S",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 54.17
+    "price": 54.17,
+    "audience": "Men"
   },
   {
     "asin": "B099RPD9X8",
@@ -177,7 +196,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B099RPD9X8",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CJTB17HM",
@@ -187,7 +207,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CJTB17HM",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 63.75
+    "price": 63.75,
+    "audience": "Unisex"
   },
   {
     "asin": "B0D7QC25H7",
@@ -197,7 +218,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D7QC25H7",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 70
+    "price": 70,
+    "audience": "Men"
   },
   {
     "asin": "B0DYL868JG",
@@ -207,7 +229,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DYL868JG",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 40
+    "price": 40,
+    "audience": "Unisex"
   },
   {
     "asin": "B014GNKFZ6",
@@ -217,7 +240,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B014GNKFZ6",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 48.99
+    "price": 48.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FC185MXP",
@@ -227,7 +251,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FC185MXP",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 33.15
+    "price": 33.15,
+    "audience": "Women"
   },
   {
     "asin": "B099TDHQT6",
@@ -235,9 +260,12 @@ export const products = [
     "title": "Men's 237",
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B099TDHQT6",
-    "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 40.06
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 40.06,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
   },
   {
     "asin": "B087BY2WYC",
@@ -247,7 +275,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B087BY2WYC",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B07FBJST2L",
@@ -257,7 +286,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07FBJST2L",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.98
+    "price": 39.98,
+    "audience": "Men"
   },
   {
     "asin": "B0BW8KKPQH",
@@ -267,7 +297,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BW8KKPQH",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 25.99
+    "price": 25.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FGLDF162",
@@ -277,7 +308,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FGLDF162",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 92.67
+    "price": 92.67,
+    "audience": "Men"
   },
   {
     "asin": "B09XRG3SH3",
@@ -287,7 +319,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09XRG3SH3",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 79.99
+    "price": 79.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DPHY6S9Q",
@@ -297,7 +330,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DPHY6S9Q",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 52.5
+    "price": 52.5,
+    "audience": "Women"
   },
   {
     "asin": "B0FQN6NRR2",
@@ -307,7 +341,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FQN6NRR2",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 75
+    "price": 75,
+    "audience": "Men"
   },
   {
     "asin": "B0CLNW6S44",
@@ -317,7 +352,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLNW6S44",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DWFQXYL3",
@@ -327,7 +363,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DWFQXYL3",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 63.75
+    "price": 63.75,
+    "audience": "Women"
   },
   {
     "asin": "B0DM3HK8XM",
@@ -337,7 +374,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM3HK8XM",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 109.95
+    "price": 109.95,
+    "audience": "Men"
   },
   {
     "asin": "B0F1X95V97",
@@ -347,7 +385,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F1X95V97",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 64.95
+    "price": 64.95,
+    "audience": "Women"
   },
   {
     "asin": "B0F12JJ2X5",
@@ -357,7 +396,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F12JJ2X5",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 48.75
+    "price": 48.75,
+    "audience": "Women"
   },
   {
     "asin": "B0CZ95CT1W",
@@ -367,7 +407,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CZ95CT1W",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 38.99
+    "price": 38.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F71GS1CK",
@@ -377,7 +418,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F71GS1CK",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.98
+    "price": 39.98,
+    "audience": "Women"
   },
   {
     "asin": "B0DQX43YZZ",
@@ -387,7 +429,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DQX43YZZ",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.9
+    "price": 39.9,
+    "audience": "Women"
   },
   {
     "asin": "B071XJQ197",
@@ -397,7 +440,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B071XJQ197",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 60.73
+    "price": 60.73,
+    "audience": "Women"
   },
   {
     "asin": "B0DWG62VY4",
@@ -407,7 +451,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DWG62VY4",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 24.99
+    "price": 24.99,
+    "audience": "Men"
   },
   {
     "asin": "B0FXMZDSTK",
@@ -417,7 +462,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FXMZDSTK",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 38.5
+    "price": 38.5,
+    "audience": "Kids"
   },
   {
     "asin": "B0F2FQXNY2",
@@ -427,7 +473,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F2FQXNY2",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 54.95
+    "price": 54.95,
+    "audience": "Men"
   },
   {
     "asin": "B0CKMRGMDB",
@@ -437,7 +484,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CKMRGMDB",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 60
+    "price": 60,
+    "audience": "Women"
   },
   {
     "asin": "B000GMH33O",
@@ -447,7 +495,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B000GMH33O",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 63.75
+    "price": 63.75,
+    "audience": "Men"
   },
   {
     "asin": "B0D31VL5JM",
@@ -457,7 +506,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D31VL5JM",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 160
+    "price": 160,
+    "audience": "Women"
   },
   {
     "asin": "B0FSCDXT4K",
@@ -467,7 +517,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FSCDXT4K",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 26.98
+    "price": 26.98,
+    "audience": "Women"
   },
   {
     "asin": "B0DSCP1L46",
@@ -477,7 +528,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DSCP1L46",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FXMXQTPM",
@@ -487,7 +539,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FXMXQTPM",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 49
+    "price": 49,
+    "audience": "Unisex"
   },
   {
     "asin": "B000AP0THE",
@@ -497,7 +550,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B000AP0THE",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 47.99
+    "price": 47.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FBRZTPR8",
@@ -507,7 +561,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FBRZTPR8",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 63.75
+    "price": 63.75,
+    "audience": "Men"
   },
   {
     "asin": "B0B69VVQ6G",
@@ -517,7 +572,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B69VVQ6G",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 72
+    "price": 72,
+    "audience": "Men"
   },
   {
     "asin": "B0FN7MFC1Y",
@@ -527,7 +583,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FN7MFC1Y",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 59.49
+    "price": 59.49,
+    "audience": "Women"
   },
   {
     "asin": "B0C77CB2X3",
@@ -537,7 +594,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C77CB2X3",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 40.99
+    "price": 40.99,
+    "audience": "Men"
   },
   {
     "asin": "B0HCVQN192",
@@ -547,7 +605,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0HCVQN192",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 24.74
+    "price": 24.74,
+    "audience": "Women"
   },
   {
     "asin": "B083Q227H4",
@@ -557,7 +616,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B083Q227H4",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 43.82
+    "price": 43.82,
+    "audience": "Women"
   },
   {
     "asin": "B0F8YK9F5V",
@@ -565,9 +625,12 @@ export const products = [
     "title": "Women's X_PLR Path Sneakers",
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B0F8YK9F5V",
-    "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
-    "observedDate": "2026-12-05",
-    "price": 49.99
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
   },
   {
     "asin": "B0CYS7Y4KM",
@@ -577,7 +640,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CYS7Y4KM",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 44.97
+    "price": 44.97,
+    "audience": "Men"
   },
   {
     "asin": "B0D5RNWJ9P",
@@ -587,7 +651,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D5RNWJ9P",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 39.9
+    "price": 39.9,
+    "audience": "Women"
   },
   {
     "asin": "B0FCN1D2TN",
@@ -597,7 +662,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FCN1D2TN",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 89.95
+    "price": 89.95,
+    "audience": "Unisex"
   },
   {
     "asin": "B083MQMHBT",
@@ -607,7 +673,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B083MQMHBT",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 46.72
+    "price": 46.72,
+    "audience": "Women"
   },
   {
     "asin": "B0CDZBV18D",
@@ -617,7 +684,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CDZBV18D",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 85
+    "price": 85,
+    "audience": "Men"
   },
   {
     "asin": "B0CZWC62MC",
@@ -627,7 +695,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CZWC62MC",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 64.99
+    "price": 64.99,
+    "audience": "Women"
   },
   {
     "asin": "B0C951KDM1",
@@ -637,7 +706,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C951KDM1",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 63.72
+    "price": 63.72,
+    "audience": "Women"
   },
   {
     "asin": "B000CER6RY",
@@ -647,7 +717,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B000CER6RY",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.98
+    "price": 69.98,
+    "audience": "Men"
   },
   {
     "asin": "B0F4LXP4RQ",
@@ -657,7 +728,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4LXP4RQ",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 55.99
+    "price": 55.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DNYWJGBK",
@@ -667,7 +739,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DNYWJGBK",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 21.72
+    "price": 21.72,
+    "audience": "Women"
   },
   {
     "asin": "B0F4M8CM7Y",
@@ -677,7 +750,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4M8CM7Y",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 45.9
+    "price": 45.9,
+    "audience": "Unisex"
   },
   {
     "asin": "B0DD8H4JWD",
@@ -687,7 +761,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DD8H4JWD",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 54
+    "price": 54,
+    "audience": "Men"
   },
   {
     "asin": "B0C9SXK921",
@@ -697,7 +772,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C9SXK921",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 119.95
+    "price": 119.95,
+    "audience": "Men"
   },
   {
     "asin": "B0FWTHVC1L",
@@ -707,7 +783,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWTHVC1L",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 41.31
+    "price": 41.31,
+    "audience": "Kids"
   },
   {
     "asin": "B0CKMQBKW4",
@@ -715,9 +792,12 @@ export const products = [
     "title": "Men's X_PLR Path Sneakers",
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B0CKMQBKW4",
-    "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
-    "observedDate": "2026-12-05",
-    "price": 44.95
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
   },
   {
     "asin": "B0GMRR1TB8",
@@ -727,7 +807,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GMRR1TB8",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 46.99
+    "price": 46.99,
+    "audience": "Women"
   },
   {
     "asin": "B07NJQKQS1",
@@ -737,7 +818,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07NJQKQS1",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 34.99
+    "price": 34.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DT93MZVP",
@@ -746,7 +828,8 @@ export const products = [
     "category": "Sneakers",
     "productUrl": "https://www.amazon.com/dp/B0DT93MZVP",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
-    "observedDate": "2026-12-05"
+    "observedDate": "2026-12-05",
+    "audience": "Men"
   },
   {
     "asin": "B0F4LXW31X",
@@ -756,7 +839,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4LXW31X",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 59.49
+    "price": 59.49,
+    "audience": "Men"
   },
   {
     "asin": "B0BN6VYTZ8",
@@ -766,7 +850,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BN6VYTZ8",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 27.74
+    "price": 27.74,
+    "audience": "Kids"
   },
   {
     "asin": "B0GH2HR8HF",
@@ -776,7 +861,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GH2HR8HF",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 45.76
+    "price": 45.76,
+    "audience": "Men"
   },
   {
     "asin": "B0DQ1CJ722",
@@ -786,7 +872,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DQ1CJ722",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 95
+    "price": 95,
+    "audience": "Men"
   },
   {
     "asin": "B0CM7TFBQZ",
@@ -796,7 +883,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CM7TFBQZ",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 55.3
+    "price": 55.3,
+    "audience": "Women"
   },
   {
     "asin": "B0BZX7BW5H",
@@ -806,7 +894,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BZX7BW5H",
     "sourceUrl": "https://www.amazon.com/s?k=sneakers%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 51.03
+    "price": 51.03,
+    "audience": "Men"
   },
   {
     "asin": "B0DM36SKZG",
@@ -816,7 +905,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM36SKZG",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 109.95
+    "price": 109.95,
+    "audience": "Women"
   },
   {
     "asin": "B0G2RN89YM",
@@ -826,7 +916,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G2RN89YM",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 79.97
+    "price": 79.97,
+    "audience": "Men"
   },
   {
     "asin": "B0DM3LWN98",
@@ -834,9 +925,12 @@ export const products = [
     "title": "Men’s Ghost Max 3 Running Shoe",
     "category": "Running",
     "productUrl": "https://www.amazon.com/dp/B0DM3LWN98",
-    "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 89.95
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 89.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 159.95
   },
   {
     "asin": "B0F33TLWCX",
@@ -846,7 +940,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F33TLWCX",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 45
+    "price": 45,
+    "audience": "Men"
   },
   {
     "asin": "B0FWBLHH7T",
@@ -856,7 +951,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWBLHH7T",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 56
+    "price": 56,
+    "audience": "Men"
   },
   {
     "asin": "B09H3MZQ4P",
@@ -866,7 +962,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09H3MZQ4P",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 56.24
+    "price": 56.24,
+    "audience": "Women"
   },
   {
     "asin": "B0DPLPGZHF",
@@ -876,7 +973,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DPLPGZHF",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 64.95
+    "price": 64.95,
+    "audience": "Men"
   },
   {
     "asin": "B0BHPSBVY9",
@@ -886,7 +984,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BHPSBVY9",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 53.75
+    "price": 53.75,
+    "audience": "Men"
   },
   {
     "asin": "B0FTSFJPPF",
@@ -896,7 +995,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FTSFJPPF",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Not specified"
   },
   {
     "asin": "B0FW9V73YM",
@@ -904,9 +1004,12 @@ export const products = [
     "title": "Women's Runfalcon 6",
     "category": "Running",
     "productUrl": "https://www.amazon.com/dp/B0FW9V73YM",
-    "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 33
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 33,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
   },
   {
     "asin": "B0F1XJ52LQ",
@@ -916,7 +1019,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F1XJ52LQ",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 38
+    "price": 38,
+    "audience": "Women"
   },
   {
     "asin": "B0FV6LS2WG",
@@ -926,7 +1030,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FV6LS2WG",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.95
+    "price": 59.95,
+    "audience": "Men"
   },
   {
     "asin": "B087T2C99W",
@@ -936,7 +1041,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B087T2C99W",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 44.99
+    "price": 44.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CKMBMCFG",
@@ -946,7 +1052,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CKMBMCFG",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 42
+    "price": 42,
+    "audience": "Men"
   },
   {
     "asin": "B0FQJJ7SYH",
@@ -954,9 +1061,12 @@ export const products = [
     "title": "Women's Winflo 12 Road Running Shoes",
     "category": "Running",
     "productUrl": "https://www.amazon.com/dp/B0FQJJ7SYH",
-    "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 82.5
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 82.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
   },
   {
     "asin": "B0FRNL9D24",
@@ -966,7 +1076,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FRNL9D24",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 54.99
+    "price": 54.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FWTRT4WC",
@@ -976,7 +1087,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWTRT4WC",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 48.99
+    "price": 48.99,
+    "audience": "Men"
   },
   {
     "asin": "B0FG3CCCTT",
@@ -986,7 +1098,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FG3CCCTT",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 115
+    "price": 115,
+    "audience": "Men"
   },
   {
     "asin": "B0F134JLK2",
@@ -996,7 +1109,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F134JLK2",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 42
+    "price": 42,
+    "audience": "Men"
   },
   {
     "asin": "B0DPLQBW9M",
@@ -1006,7 +1120,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DPLQBW9M",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 64.95
+    "price": 64.95,
+    "audience": "Women"
   },
   {
     "asin": "B0GL9NSDS6",
@@ -1016,7 +1131,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GL9NSDS6",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 129.95
+    "price": 129.95,
+    "audience": "Unisex"
   },
   {
     "asin": "B0F9LJYX2J",
@@ -1026,7 +1142,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F9LJYX2J",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 99.95
+    "price": 99.95,
+    "audience": "Men"
   },
   {
     "asin": "B0D2HWHT4Q",
@@ -1036,7 +1153,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D2HWHT4Q",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 66.5
+    "price": 66.5,
+    "audience": "Women"
   },
   {
     "asin": "B0F4GV89CG",
@@ -1046,7 +1164,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4GV89CG",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 63.95
+    "price": 63.95,
+    "audience": "Not specified"
   },
   {
     "asin": "B0F4L5ZYFL",
@@ -1056,7 +1175,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4L5ZYFL",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Men"
   },
   {
     "asin": "B0FSF4ZR67",
@@ -1066,7 +1186,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FSF4ZR67",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 57
+    "price": 57,
+    "audience": "Women"
   },
   {
     "asin": "B0DJGCF33R",
@@ -1076,7 +1197,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJGCF33R",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 69.53
+    "price": 69.53,
+    "audience": "Men"
   },
   {
     "asin": "B0FV6X2BNF",
@@ -1086,7 +1208,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FV6X2BNF",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 129.95
+    "price": 129.95,
+    "audience": "Men"
   },
   {
     "asin": "B0F4M878FR",
@@ -1096,7 +1219,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4M878FR",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.98
+    "price": 59.98,
+    "audience": "Women"
   },
   {
     "asin": "B0F4LHDKBD",
@@ -1106,7 +1230,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4LHDKBD",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 109.95
+    "price": 109.95,
+    "audience": "Women"
   },
   {
     "asin": "B0FT43N6ZV",
@@ -1116,7 +1241,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FT43N6ZV",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 72.99
+    "price": 72.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F4JN2KWK",
@@ -1126,7 +1252,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4JN2KWK",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 89.95
+    "price": 89.95,
+    "audience": "Women"
   },
   {
     "asin": "B0FP7CRMBM",
@@ -1136,7 +1263,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FP7CRMBM",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 149.95
+    "price": 149.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DJTSGJM5",
@@ -1146,7 +1274,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJTSGJM5",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 97.95
+    "price": 97.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DYLK3C4Z",
@@ -1156,7 +1285,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DYLK3C4Z",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 154.65
+    "price": 154.65,
+    "audience": "Men"
   },
   {
     "asin": "B096NLMDC6",
@@ -1166,7 +1296,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B096NLMDC6",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 199.95
+    "price": 199.95,
+    "audience": "Men"
   },
   {
     "asin": "B0C34QGDRM",
@@ -1176,7 +1307,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C34QGDRM",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 119.95
+    "price": 119.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DPLPL6ZY",
@@ -1186,7 +1318,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DPLPL6ZY",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 109.95
+    "price": 109.95,
+    "audience": "Men"
   },
   {
     "asin": "B0FV6NX59L",
@@ -1196,7 +1329,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FV6NX59L",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 109.95
+    "price": 109.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DJV6B9Q8",
@@ -1206,7 +1340,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJV6B9Q8",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 138.95
+    "price": 138.95,
+    "audience": "Men"
   },
   {
     "asin": "B0GLJ4TWVB",
@@ -1216,7 +1351,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GLJ4TWVB",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 154.95
+    "price": 154.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DDF6Z5NR",
@@ -1226,7 +1362,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DDF6Z5NR",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 99.95
+    "price": 99.95,
+    "audience": "Men"
   },
   {
     "asin": "B0F13CYZ21",
@@ -1236,7 +1373,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F13CYZ21",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.97
+    "price": 69.97,
+    "audience": "Men"
   },
   {
     "asin": "B0G6HGWDJJ",
@@ -1246,7 +1384,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G6HGWDJJ",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 99.95
+    "price": 99.95,
+    "audience": "Women"
   },
   {
     "asin": "B0DMBZ7TW5",
@@ -1256,7 +1395,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DMBZ7TW5",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 109.99
+    "price": 109.99,
+    "audience": "Men"
   },
   {
     "asin": "B09BBMHYFS",
@@ -1266,7 +1406,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09BBMHYFS",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 56.99
+    "price": 56.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DP2Y2Q78",
@@ -1276,7 +1417,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DP2Y2Q78",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 84.95
+    "price": 84.95,
+    "audience": "Men"
   },
   {
     "asin": "B0D82FK7H5",
@@ -1286,7 +1428,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D82FK7H5",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.95
+    "price": 69.95,
+    "audience": "Men"
   },
   {
     "asin": "B0D3JDLBLK",
@@ -1296,7 +1439,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D3JDLBLK",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 129.95
+    "price": 129.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DJVBY3NV",
@@ -1306,7 +1450,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJVBY3NV",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.99
+    "price": 69.99,
+    "audience": "Women"
   },
   {
     "asin": "B01M32SLV1",
@@ -1314,9 +1459,12 @@ export const products = [
     "title": "Men's Air Max Torch Shoes",
     "category": "Running",
     "productUrl": "https://www.amazon.com/dp/B01M32SLV1",
-    "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
-    "observedDate": "2026-12-05",
-    "price": 74.99
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 74.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 100
   },
   {
     "asin": "B0DM3G4XDY",
@@ -1326,7 +1474,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM3G4XDY",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 108.95
+    "price": 108.95,
+    "audience": "Men"
   },
   {
     "asin": "B0F4LWGHG7",
@@ -1336,7 +1485,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4LWGHG7",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 121.99
+    "price": 121.99,
+    "audience": "Women"
   },
   {
     "asin": "B0B1DBJYPX",
@@ -1346,7 +1496,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B1DBJYPX",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 330.66
+    "price": 330.66,
+    "audience": "Women"
   },
   {
     "asin": "B0FT36ZMK7",
@@ -1356,7 +1507,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FT36ZMK7",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 49
+    "price": 49,
+    "audience": "Men"
   },
   {
     "asin": "B0FN7M7HY7",
@@ -1366,7 +1518,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FN7M7HY7",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 64.97
+    "price": 64.97,
+    "audience": "Women"
   },
   {
     "asin": "B0FBRFZ5W1",
@@ -1376,7 +1529,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FBRFZ5W1",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 56.25
+    "price": 56.25,
+    "audience": "Men"
   },
   {
     "asin": "B09H3N4NKD",
@@ -1386,7 +1540,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09H3N4NKD",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 56.24
+    "price": 56.24,
+    "audience": "Men"
   },
   {
     "asin": "B0FWYH5KPX",
@@ -1396,7 +1551,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWYH5KPX",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 129.95
+    "price": 129.95,
+    "audience": "Women"
   },
   {
     "asin": "B01B8XOZDU",
@@ -1406,7 +1562,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B01B8XOZDU",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 57.91
+    "price": 57.91,
+    "audience": "Women"
   },
   {
     "asin": "B0GLJJ6H7F",
@@ -1416,7 +1573,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GLJJ6H7F",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 142
+    "price": 142,
+    "audience": "Women"
   },
   {
     "asin": "B0F4LSHPVR",
@@ -1426,7 +1584,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4LSHPVR",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 59.49
+    "price": 59.49,
+    "audience": "Women"
   },
   {
     "asin": "B0DT1HTWY4",
@@ -1436,7 +1595,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DT1HTWY4",
     "sourceUrl": "https://www.amazon.com/s?k=running%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 52.5
+    "price": 52.5,
+    "audience": "Women"
   },
   {
     "asin": "B0CB23HL87",
@@ -1446,7 +1606,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CB23HL87",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 54
+    "price": 54,
+    "audience": "Men"
   },
   {
     "asin": "B0FMJND849",
@@ -1456,7 +1617,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FMJND849",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 29.99
+    "price": 29.99,
+    "audience": "Men"
   },
   {
     "asin": "B00I1JPXE0",
@@ -1466,7 +1628,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B00I1JPXE0",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 56.53
+    "price": 56.53,
+    "audience": "Men"
   },
   {
     "asin": "B0B9BNTN7C",
@@ -1476,7 +1639,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B9BNTN7C",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 56.71
+    "price": 56.71,
+    "audience": "Men"
   },
   {
     "asin": "B0BYBFCJTC",
@@ -1486,7 +1650,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BYBFCJTC",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 65.98
+    "price": 65.98,
+    "audience": "Men"
   },
   {
     "asin": "B086588JWC",
@@ -1496,7 +1661,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B086588JWC",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 45
+    "price": 45,
+    "audience": "Men"
   },
   {
     "asin": "B07GPH5LY2",
@@ -1506,7 +1672,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07GPH5LY2",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 44.99
+    "price": 44.99,
+    "audience": "Men"
   },
   {
     "asin": "B0G9P4WQCH",
@@ -1516,7 +1683,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G9P4WQCH",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 69.95
+    "price": 69.95,
+    "audience": "Not specified"
   },
   {
     "asin": "B0H4H7PJ5X",
@@ -1526,7 +1694,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0H4H7PJ5X",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 14.99
+    "price": 14.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CVSCW661",
@@ -1536,7 +1705,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CVSCW661",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CFN4QH37",
@@ -1544,9 +1714,12 @@ export const products = [
     "title": "Men's Slip-Ins: Go Walk Flex Hands Up",
     "category": "Everyday",
     "productUrl": "https://www.amazon.com/dp/B0CFN4QH37",
-    "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 39.79
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.79,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 84
   },
   {
     "asin": "B09V7SBWCN",
@@ -1556,7 +1729,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09V7SBWCN",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 42.99
+    "price": 42.99,
+    "audience": "Men"
   },
   {
     "asin": "B0G5BNTTXT",
@@ -1566,7 +1740,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G5BNTTXT",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 57
+    "price": 57,
+    "audience": "Men"
   },
   {
     "asin": "B0B9BLZS6G",
@@ -1576,7 +1751,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B9BLZS6G",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 48.99
+    "price": 48.99,
+    "audience": "Men"
   },
   {
     "asin": "B0F4GX81L8",
@@ -1586,7 +1762,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4GX81L8",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 76.95
+    "price": 76.95,
+    "audience": "Men"
   },
   {
     "asin": "B0DCGGHJTZ",
@@ -1596,7 +1773,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DCGGHJTZ",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 74.95
+    "price": 74.95,
+    "audience": "Women"
   },
   {
     "asin": "B0DN6S61C4",
@@ -1606,7 +1784,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DN6S61C4",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Not specified"
   },
   {
     "asin": "B000W93Q1O",
@@ -1616,7 +1795,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B000W93Q1O",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 69.95
+    "price": 69.95,
+    "audience": "Men"
   },
   {
     "asin": "B0BNBJK5CF",
@@ -1626,7 +1806,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BNBJK5CF",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 23.99
+    "price": 23.99,
+    "audience": "Women"
   },
   {
     "asin": "B09NMJ4T89",
@@ -1636,7 +1817,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09NMJ4T89",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 52.49
+    "price": 52.49,
+    "audience": "Women"
   },
   {
     "asin": "B0FZJ4JXWZ",
@@ -1646,7 +1828,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FZJ4JXWZ",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BKK4SLGS",
@@ -1656,7 +1839,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BKK4SLGS",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 43.99
+    "price": 43.99,
+    "audience": "Men"
   },
   {
     "asin": "B0007SZ4OM",
@@ -1666,7 +1850,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0007SZ4OM",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 75.95
+    "price": 75.95,
+    "audience": "Men"
   },
   {
     "asin": "B0BXZ2HTVP",
@@ -1676,7 +1861,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BXZ2HTVP",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 54.56
+    "price": 54.56,
+    "audience": "Women"
   },
   {
     "asin": "B0F3VVTV61",
@@ -1686,7 +1872,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F3VVTV61",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 29.99
+    "price": 29.99,
+    "audience": "Women"
   },
   {
     "asin": "B082Y3PN8G",
@@ -1696,7 +1883,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B082Y3PN8G",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 29.97
+    "price": 29.97,
+    "audience": "Women"
   },
   {
     "asin": "B0B7HGNFYW",
@@ -1706,7 +1894,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B7HGNFYW",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 26.99
+    "price": 26.99,
+    "audience": "Men"
   },
   {
     "asin": "B07DV5J3F4",
@@ -1716,7 +1905,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07DV5J3F4",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 72.99
+    "price": 72.99,
+    "audience": "Men"
   },
   {
     "asin": "B0BNWG242W",
@@ -1726,7 +1916,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BNWG242W",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 48.99
+    "price": 48.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F2B75WSL",
@@ -1736,7 +1927,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F2B75WSL",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.95
+    "price": 69.95,
+    "audience": "Women"
   },
   {
     "asin": "B0D56X3KWQ",
@@ -1746,7 +1938,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D56X3KWQ",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 19.99
+    "price": 19.99,
+    "audience": "Men"
   },
   {
     "asin": "B0C76WR26T",
@@ -1756,7 +1949,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C76WR26T",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 44.98
+    "price": 44.98,
+    "audience": "Women"
   },
   {
     "asin": "B0GRHVM8DR",
@@ -1766,7 +1960,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GRHVM8DR",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 40.41
+    "price": 40.41,
+    "audience": "Men"
   },
   {
     "asin": "B0CB1S4RFK",
@@ -1776,7 +1971,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CB1S4RFK",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 42.33
+    "price": 42.33,
+    "audience": "Women"
   },
   {
     "asin": "B0CR196JH7",
@@ -1786,7 +1982,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CR196JH7",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 36.99
+    "price": 36.99,
+    "audience": "Men"
   },
   {
     "asin": "B0D9PMLZGB",
@@ -1796,7 +1993,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D9PMLZGB",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 48.74
+    "price": 48.74,
+    "audience": "Women"
   },
   {
     "asin": "B0CM8STPNH",
@@ -1806,7 +2004,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CM8STPNH",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 28.99
+    "price": 28.99,
+    "audience": "Women"
   },
   {
     "asin": "B07CBR2LJZ",
@@ -1816,7 +2015,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07CBR2LJZ",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 21.59
+    "price": 21.59,
+    "audience": "Women"
   },
   {
     "asin": "B0BXGWCTTS",
@@ -1826,7 +2026,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BXGWCTTS",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 29.99
+    "price": 29.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CWPVMNJP",
@@ -1836,7 +2037,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CWPVMNJP",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 54.99
+    "price": 54.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CB1RQWQ7",
@@ -1846,7 +2048,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CB1RQWQ7",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 52.08
+    "price": 52.08,
+    "audience": "Women"
   },
   {
     "asin": "B0F4JXZQD8",
@@ -1856,7 +2059,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F4JXZQD8",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 89.95
+    "price": 89.95,
+    "audience": "Men"
   },
   {
     "asin": "B0FTQY2LQ6",
@@ -1866,7 +2070,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FTQY2LQ6",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 49.9
+    "price": 49.9,
+    "audience": "Women"
   },
   {
     "asin": "B0C34V289Q",
@@ -1874,9 +2079,12 @@ export const products = [
     "title": "Men's Fresh Foam X Cruz Artisan V3 Shoes",
     "category": "Everyday",
     "productUrl": "https://www.amazon.com/dp/B0C34V289Q",
-    "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
-    "observedDate": "2026-12-05",
-    "price": 56.99
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 94.99
   },
   {
     "asin": "B0D5NC2KXG",
@@ -1886,7 +2094,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D5NC2KXG",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 34.9
+    "price": 34.9,
+    "audience": "Women"
   },
   {
     "asin": "B0BHQJNS4G",
@@ -1896,7 +2105,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BHQJNS4G",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 50
+    "price": 50,
+    "audience": "Women"
   },
   {
     "asin": "B0BSGKB4WQ",
@@ -1906,7 +2116,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BSGKB4WQ",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 64.99
+    "price": 64.99,
+    "audience": "Women"
   },
   {
     "asin": "B0C2HBRT3F",
@@ -1916,7 +2127,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C2HBRT3F",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 25.17
+    "price": 25.17,
+    "audience": "Men"
   },
   {
     "asin": "B00AZORWOI",
@@ -1926,7 +2138,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B00AZORWOI",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 38
+    "price": 38,
+    "audience": "Women"
   },
   {
     "asin": "B0D7P3YQ41",
@@ -1936,7 +2149,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D7P3YQ41",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 35.18
+    "price": 35.18,
+    "audience": "Men"
   },
   {
     "asin": "B0DJPZSG5R",
@@ -1946,7 +2160,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJPZSG5R",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Women"
   },
   {
     "asin": "B014RHU5XI",
@@ -1956,7 +2171,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B014RHU5XI",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 71.79
+    "price": 71.79,
+    "audience": "Men"
   },
   {
     "asin": "B0DP5RFNT2",
@@ -1966,7 +2182,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DP5RFNT2",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 49.9
+    "price": 49.9,
+    "audience": "Women"
   },
   {
     "asin": "B0HKBMY9XD",
@@ -1976,7 +2193,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0HKBMY9XD",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 24.99
+    "price": 24.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BQ2VTYRH",
@@ -1986,7 +2204,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BQ2VTYRH",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 34.99
+    "price": 34.99,
+    "audience": "Men"
   },
   {
     "asin": "B0F9YDPTDW",
@@ -1996,7 +2215,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F9YDPTDW",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 29.99
+    "price": 29.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CGT7ZC7B",
@@ -2006,7 +2226,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CGT7ZC7B",
     "sourceUrl": "https://www.amazon.com/s?k=casual%20walking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 67.41
+    "price": 67.41,
+    "audience": "Women"
   },
   {
     "asin": "B091ZFYP7F",
@@ -2016,7 +2237,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B091ZFYP7F",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 19.98
+    "price": 19.98,
+    "audience": "Men"
   },
   {
     "asin": "B0F345D3D8",
@@ -2026,7 +2248,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F345D3D8",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 23.96
+    "price": 23.96,
+    "audience": "Men"
   },
   {
     "asin": "B0F1XJ9TM4",
@@ -2036,7 +2259,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F1XJ9TM4",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B092QWYYQ9",
@@ -2046,7 +2270,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B092QWYYQ9",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 20.35
+    "price": 20.35,
+    "audience": "Unisex"
   },
   {
     "asin": "B0C1C45XMJ",
@@ -2056,7 +2281,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C1C45XMJ",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 11.99
+    "price": 11.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F8S69FYC",
@@ -2066,7 +2292,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F8S69FYC",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 41.25
+    "price": 41.25,
+    "audience": "Men"
   },
   {
     "asin": "B09653BWXT",
@@ -2076,7 +2303,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09653BWXT",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 20.35
+    "price": 20.35,
+    "audience": "Unisex"
   },
   {
     "asin": "B00BRC4L14",
@@ -2086,7 +2314,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B00BRC4L14",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.95
+    "price": 59.95,
+    "audience": "Unisex"
   },
   {
     "asin": "B08PKJZR1F",
@@ -2096,7 +2325,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08PKJZR1F",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 30
+    "price": 30,
+    "audience": "Men"
   },
   {
     "asin": "B0CSMN1X4W",
@@ -2106,7 +2336,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CSMN1X4W",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 19.99
+    "price": 19.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0D15YJPHP",
@@ -2116,7 +2347,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D15YJPHP",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 28
+    "price": 28,
+    "audience": "Men"
   },
   {
     "asin": "B07CZHRJ3S",
@@ -2126,7 +2358,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07CZHRJ3S",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 35
+    "price": 35,
+    "audience": "Men"
   },
   {
     "asin": "B07D9YR75V",
@@ -2136,7 +2369,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07D9YR75V",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 24.49
+    "price": 24.49,
+    "audience": "Unisex"
   },
   {
     "asin": "B01LYNR9VM",
@@ -2146,7 +2380,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B01LYNR9VM",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 8.99
+    "price": 8.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0F33N4TM1",
@@ -2156,7 +2391,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F33N4TM1",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 12.75
+    "price": 12.75,
+    "audience": "Unisex"
   },
   {
     "asin": "B0GG1VL4SZ",
@@ -2166,7 +2402,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GG1VL4SZ",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 19.99
+    "price": 19.99,
+    "audience": "Women"
   },
   {
     "asin": "B091ZGSQPJ",
@@ -2176,7 +2413,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B091ZGSQPJ",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 18
+    "price": 18,
+    "audience": "Unisex"
   },
   {
     "asin": "B0F2BN6LK1",
@@ -2186,7 +2424,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F2BN6LK1",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 30
+    "price": 30,
+    "audience": "Not specified"
   },
   {
     "asin": "B0DQH21M77",
@@ -2196,7 +2435,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DQH21M77",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 22.99
+    "price": 22.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CZ75N4PP",
@@ -2206,7 +2446,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CZ75N4PP",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 18.99
+    "price": 18.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BN3GQFKN",
@@ -2216,7 +2457,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BN3GQFKN",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 19.98
+    "price": 19.98,
+    "audience": "Women"
   },
   {
     "asin": "B0BTQ79R5R",
@@ -2226,7 +2468,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BTQ79R5R",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 26.99
+    "price": 26.99,
+    "audience": "Women"
   },
   {
     "asin": "B07CV9YZBB",
@@ -2236,7 +2479,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07CV9YZBB",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 17.99
+    "price": 17.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F32KMZ18",
@@ -2246,7 +2490,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F32KMZ18",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Women"
   },
   {
     "asin": "B0D1RKKCH8",
@@ -2256,7 +2501,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D1RKKCH8",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 36.9
+    "price": 36.9,
+    "audience": "Women"
   },
   {
     "asin": "B08TRFBN2N",
@@ -2266,7 +2512,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08TRFBN2N",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B095WCPTJJ",
@@ -2276,7 +2523,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B095WCPTJJ",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 14.99
+    "price": 14.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0CNQR57HG",
@@ -2286,7 +2534,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CNQR57HG",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 19.99
+    "price": 19.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0CP4K9S8T",
@@ -2296,7 +2545,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CP4K9S8T",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 29.9
+    "price": 29.9,
+    "audience": "Women"
   },
   {
     "asin": "B0CQ716Z3L",
@@ -2306,7 +2556,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CQ716Z3L",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 49.9
+    "price": 49.9,
+    "audience": "Women"
   },
   {
     "asin": "B0F8HYTMXJ",
@@ -2316,7 +2567,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F8HYTMXJ",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B07PFKPY3R",
@@ -2326,7 +2578,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07PFKPY3R",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 95
+    "price": 95,
+    "audience": "Women"
   },
   {
     "asin": "B08T85MV5S",
@@ -2336,7 +2589,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08T85MV5S",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CTDGRBJV",
@@ -2346,7 +2600,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CTDGRBJV",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 23.99
+    "price": 23.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B07XPF69YX",
@@ -2356,7 +2611,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07XPF69YX",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 41.01
+    "price": 41.01,
+    "audience": "Men"
   },
   {
     "asin": "B0D27X9PZP",
@@ -2366,7 +2622,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D27X9PZP",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 29.97
+    "price": 29.97,
+    "audience": "Unisex"
   },
   {
     "asin": "B0F33YVYXW",
@@ -2376,7 +2633,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F33YVYXW",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 22.49
+    "price": 22.49,
+    "audience": "Women"
   },
   {
     "asin": "B0DMV98TMM",
@@ -2386,7 +2644,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DMV98TMM",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 18.99
+    "price": 18.99,
+    "audience": "Women"
   },
   {
     "asin": "B0GXHMR2X7",
@@ -2396,7 +2655,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GXHMR2X7",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 34.99
+    "price": 34.99,
+    "audience": "Women"
   },
   {
     "asin": "B099DTRKSL",
@@ -2406,7 +2666,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B099DTRKSL",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 14.99
+    "price": 14.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0GHJC24FG",
@@ -2416,7 +2677,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GHJC24FG",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 8.99
+    "price": 8.99,
+    "audience": "Women"
   },
   {
     "asin": "B0B7RJCQY8",
@@ -2426,7 +2688,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B7RJCQY8",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B097269RGV",
@@ -2436,7 +2699,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B097269RGV",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 23.98
+    "price": 23.98,
+    "audience": "Unisex"
   },
   {
     "asin": "B07D9PWJ5V",
@@ -2446,7 +2710,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07D9PWJ5V",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 16
+    "price": 16,
+    "audience": "Unisex"
   },
   {
     "asin": "B0C697VW2D",
@@ -2456,7 +2721,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C697VW2D",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 37.99
+    "price": 37.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0CNR2X2JD",
@@ -2466,7 +2732,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CNR2X2JD",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 23.99
+    "price": 23.99,
+    "audience": "Women"
   },
   {
     "asin": "B0B5WDHVS8",
@@ -2476,7 +2743,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B5WDHVS8",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 19.99
+    "price": 19.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0FWTDPDJH",
@@ -2486,7 +2754,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWTDPDJH",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 43.96
+    "price": 43.96,
+    "audience": "Men"
   },
   {
     "asin": "B0DZ6MG247",
@@ -2496,7 +2765,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DZ6MG247",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 21.99
+    "price": 21.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B084KRBGB7",
@@ -2506,7 +2776,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B084KRBGB7",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 21
+    "price": 21,
+    "audience": "Men"
   },
   {
     "asin": "B07LCQV6KM",
@@ -2516,7 +2787,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07LCQV6KM",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 79.95
+    "price": 79.95,
+    "audience": "Unisex"
   },
   {
     "asin": "B09CKKVX9H",
@@ -2526,7 +2798,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09CKKVX9H",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 26.99
+    "price": 26.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DLKTMBYS",
@@ -2536,7 +2809,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DLKTMBYS",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 9.99
+    "price": 9.99,
+    "audience": "Women"
   },
   {
     "asin": "B0G7Y2KYJ9",
@@ -2546,7 +2820,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G7Y2KYJ9",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 22.99
+    "price": 22.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BYDCSXJV",
@@ -2556,7 +2831,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BYDCSXJV",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 12.99
+    "price": 12.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F9X9V5BB",
@@ -2566,7 +2842,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F9X9V5BB",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 22.49
+    "price": 22.49,
+    "audience": "Women"
   },
   {
     "asin": "B0D162WSX2",
@@ -2576,7 +2853,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D162WSX2",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 28
+    "price": 28,
+    "audience": "Women"
   },
   {
     "asin": "B0BWTJJ65B",
@@ -2586,7 +2864,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BWTJJ65B",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 29.99
+    "price": 29.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BN5NM8DL",
@@ -2596,7 +2875,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BN5NM8DL",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 18.99
+    "price": 18.99,
+    "audience": "Women"
   },
   {
     "asin": "B0D228DC7G",
@@ -2606,7 +2886,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D228DC7G",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 44.99
+    "price": 44.99,
+    "audience": "Men"
   },
   {
     "asin": "B08FF3YG7M",
@@ -2616,7 +2897,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08FF3YG7M",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 35.69
+    "price": 35.69,
+    "audience": "Women"
   },
   {
     "asin": "B075P915WN",
@@ -2626,7 +2908,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B075P915WN",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 34.99
+    "price": 34.99,
+    "audience": "Women"
   },
   {
     "asin": "B0C5ZZ51RT",
@@ -2636,7 +2919,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0C5ZZ51RT",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 13.99
+    "price": 13.99,
+    "audience": "Women"
   },
   {
     "asin": "B09DYJMZ3L",
@@ -2646,7 +2930,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09DYJMZ3L",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 17.99
+    "price": 17.99,
+    "audience": "Women"
   },
   {
     "asin": "B08BFZ1DK9",
@@ -2656,7 +2941,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08BFZ1DK9",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B08XMDF2XH",
@@ -2666,7 +2952,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08XMDF2XH",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 28.99
+    "price": 28.99,
+    "audience": "Men"
   },
   {
     "asin": "B0D2HP4618",
@@ -2676,7 +2963,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D2HP4618",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 24.99
+    "price": 24.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BRV4HG8B",
@@ -2686,7 +2974,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BRV4HG8B",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 32.99
+    "price": 32.99,
+    "audience": "Women"
   },
   {
     "asin": "B0BNTSDXYG",
@@ -2696,7 +2985,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BNTSDXYG",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 25.99
+    "price": 25.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CXHJFL9Q",
@@ -2706,7 +2996,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CXHJFL9Q",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 12.99
+    "price": 12.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B0BWS1JY5B",
@@ -2716,7 +3007,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BWS1JY5B",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 33.6
+    "price": 33.6,
+    "audience": "Men"
   },
   {
     "asin": "B07F8G6358",
@@ -2726,7 +3018,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07F8G6358",
     "sourceUrl": "https://www.amazon.com/s?k=slide%20sandals%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 11.99
+    "price": 11.99,
+    "audience": "Unisex"
   },
   {
     "asin": "B098KHW1V7",
@@ -2736,7 +3029,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B098KHW1V7",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 105.63
+    "price": 105.63,
+    "audience": "Men"
   },
   {
     "asin": "B0CLW4QVB5",
@@ -2746,7 +3040,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW4QVB5",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 110
+    "price": 110,
+    "audience": "Men"
   },
   {
     "asin": "B07L58Z27Z",
@@ -2756,7 +3051,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07L58Z27Z",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CLW8JXNJ",
@@ -2766,7 +3062,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW8JXNJ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.49
+    "price": 59.49,
+    "audience": "Men"
   },
   {
     "asin": "B093W8K1XS",
@@ -2776,7 +3073,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B093W8K1XS",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 57.99
+    "price": 57.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CLVYTR67",
@@ -2786,7 +3084,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLVYTR67",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 106.99
+    "price": 106.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FWRYYDKJ",
@@ -2796,7 +3095,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWRYYDKJ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 64.84
+    "price": 64.84,
+    "audience": "Men"
   },
   {
     "asin": "B073RNK5V3",
@@ -2806,7 +3106,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B073RNK5V3",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 80
+    "price": 80,
+    "audience": "Men"
   },
   {
     "asin": "B098KK6TSR",
@@ -2816,7 +3117,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B098KK6TSR",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 101.49
+    "price": 101.49,
+    "audience": "Women"
   },
   {
     "asin": "B0CLWCS1S9",
@@ -2826,7 +3128,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLWCS1S9",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 90
+    "price": 90,
+    "audience": "Men"
   },
   {
     "asin": "B0CKM7MWH9",
@@ -2836,7 +3139,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CKM7MWH9",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 75
+    "price": 75,
+    "audience": "Men"
   },
   {
     "asin": "B0FWRXMDJ8",
@@ -2846,7 +3150,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWRXMDJ8",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 55.97
+    "price": 55.97,
+    "audience": "Men"
   },
   {
     "asin": "B0CLVYV1QV",
@@ -2856,7 +3161,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLVYV1QV",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 90
+    "price": 90,
+    "audience": "Men"
   },
   {
     "asin": "B0G6KQVM48",
@@ -2866,7 +3172,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G6KQVM48",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FB178PMY",
@@ -2876,7 +3183,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FB178PMY",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 70
+    "price": 70,
+    "audience": "Men"
   },
   {
     "asin": "B091KY5FSR",
@@ -2886,7 +3194,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B091KY5FSR",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 40.49
+    "price": 40.49,
+    "audience": "Men"
   },
   {
     "asin": "B0CLWH1PP1",
@@ -2896,7 +3205,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLWH1PP1",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 90
+    "price": 90,
+    "audience": "Women"
   },
   {
     "asin": "B0CLW5QRFP",
@@ -2906,7 +3216,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW5QRFP",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 90
+    "price": 90,
+    "audience": "Men"
   },
   {
     "asin": "B0CB226LY4",
@@ -2916,7 +3227,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CB226LY4",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CLW585WD",
@@ -2926,7 +3238,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW585WD",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 65.93
+    "price": 65.93,
+    "audience": "Women"
   },
   {
     "asin": "B0DM3BGQRS",
@@ -2936,7 +3249,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM3BGQRS",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 135.38
+    "price": 135.38,
+    "audience": "Men"
   },
   {
     "asin": "B08WWKFSZY",
@@ -2946,7 +3260,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B08WWKFSZY",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 97.95
+    "price": 97.95,
+    "audience": "Men"
   },
   {
     "asin": "B0D1LH22RT",
@@ -2956,7 +3271,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D1LH22RT",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 74.98
+    "price": 74.98,
+    "audience": "Men"
   },
   {
     "asin": "B0FWVJ4QMF",
@@ -2966,7 +3282,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWVJ4QMF",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 84.99
+    "price": 84.99,
+    "audience": "Men"
   },
   {
     "asin": "B0D51MCBYZ",
@@ -2976,7 +3293,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D51MCBYZ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 100.95
+    "price": 100.95,
+    "audience": "Men"
   },
   {
     "asin": "B0CQMZ1MS6",
@@ -2986,7 +3304,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CQMZ1MS6",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 84.97
+    "price": 84.97,
+    "audience": "Men"
   },
   {
     "asin": "B0CNHNYC2J",
@@ -2996,7 +3315,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CNHNYC2J",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 125.99
+    "price": 125.99,
+    "audience": "Men"
   },
   {
     "asin": "B07PBDWX61",
@@ -3006,7 +3326,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07PBDWX61",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CHVXFCDZ",
@@ -3016,7 +3337,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CHVXFCDZ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 59.34
+    "price": 59.34,
+    "audience": "Women"
   },
   {
     "asin": "B0F5NR4J85",
@@ -3024,9 +3346,12 @@ export const products = [
     "title": "Women's Ghost Trail Running Shoe",
     "category": "Outdoor",
     "productUrl": "https://www.amazon.com/dp/B0F5NR4J85",
-    "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
-    "observedDate": "2026-12-05",
-    "price": 119.95
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 119.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 149.95
   },
   {
     "asin": "B0B3XCVP98",
@@ -3036,7 +3361,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B3XCVP98",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 40.99
+    "price": 40.99,
+    "audience": "Women"
   },
   {
     "asin": "B0F2GLG6KX",
@@ -3046,7 +3372,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F2GLG6KX",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 32
+    "price": 32,
+    "audience": "Women"
   },
   {
     "asin": "B09PZBSDJG",
@@ -3056,7 +3383,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B09PZBSDJG",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 44.99
+    "price": 44.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CLW7T6GT",
@@ -3066,7 +3394,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW7T6GT",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 85
+    "price": 85,
+    "audience": "Women"
   },
   {
     "asin": "B093PFQRWS",
@@ -3076,7 +3405,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B093PFQRWS",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 100.99
+    "price": 100.99,
+    "audience": "Men"
   },
   {
     "asin": "B0987YC8K7",
@@ -3086,7 +3416,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0987YC8K7",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 120
+    "price": 120,
+    "audience": "Men"
   },
   {
     "asin": "B0DM3LTWS5",
@@ -3096,7 +3427,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM3LTWS5",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 104.95
+    "price": 104.95,
+    "audience": "Women"
   },
   {
     "asin": "B0CLWK7Z3Y",
@@ -3106,7 +3438,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLWK7Z3Y",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 79.99
+    "price": 79.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FDF3ND25",
@@ -3116,7 +3449,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FDF3ND25",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 87.1
+    "price": 87.1,
+    "audience": "Men"
   },
   {
     "asin": "B07FTGXX8Z",
@@ -3126,7 +3460,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07FTGXX8Z",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=1",
     "observedDate": "2026-12-05",
-    "price": 65.99
+    "price": 65.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DJGVWD4H",
@@ -3136,7 +3471,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DJGVWD4H",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 69.95
+    "price": 69.95,
+    "audience": "Unisex"
   },
   {
     "asin": "B0BMJMGSC3",
@@ -3146,7 +3482,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BMJMGSC3",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 128.72
+    "price": 128.72,
+    "audience": "Men"
   },
   {
     "asin": "B0987WP48X",
@@ -3156,7 +3493,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0987WP48X",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 110.68
+    "price": 110.68,
+    "audience": "Women"
   },
   {
     "asin": "B07KQNHF5J",
@@ -3166,7 +3504,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B07KQNHF5J",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 170
+    "price": 170,
+    "audience": "Men"
   },
   {
     "asin": "B0CLW1PYJ3",
@@ -3176,7 +3515,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLW1PYJ3",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 100
+    "price": 100,
+    "audience": "Men"
   },
   {
     "asin": "B000BXWE3W",
@@ -3186,7 +3526,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B000BXWE3W",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 49.99
+    "price": 49.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DTP37WVB",
@@ -3196,7 +3537,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DTP37WVB",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 86.95
+    "price": 86.95,
+    "audience": "Men"
   },
   {
     "asin": "B0D972VFFT",
@@ -3206,7 +3548,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D972VFFT",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 164.94
+    "price": 164.94,
+    "audience": "Women"
   },
   {
     "asin": "B0DM3748ZM",
@@ -3216,7 +3559,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DM3748ZM",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 95.95
+    "price": 95.95,
+    "audience": "Men"
   },
   {
     "asin": "B0CN33F977",
@@ -3226,7 +3570,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CN33F977",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 35.99
+    "price": 35.99,
+    "audience": "Kids"
   },
   {
     "asin": "B06ZYK6471",
@@ -3235,7 +3580,8 @@ export const products = [
     "category": "Outdoor",
     "productUrl": "https://www.amazon.com/dp/B06ZYK6471",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
-    "observedDate": "2026-12-05"
+    "observedDate": "2026-12-05",
+    "audience": "Men"
   },
   {
     "asin": "B0BFPTSSQW",
@@ -3245,7 +3591,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BFPTSSQW",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 47.99
+    "price": 47.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DB2N2GKB",
@@ -3255,7 +3602,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DB2N2GKB",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 104.99
+    "price": 104.99,
+    "audience": "Men"
   },
   {
     "asin": "B0GD1B231X",
@@ -3265,7 +3613,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GD1B231X",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 59.99
+    "price": 59.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DS9CFM55",
@@ -3275,7 +3624,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DS9CFM55",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 79.95
+    "price": 79.95,
+    "audience": "Men"
   },
   {
     "asin": "B0BWX2JRSZ",
@@ -3285,7 +3635,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BWX2JRSZ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 57
+    "price": 57,
+    "audience": "Men"
   },
   {
     "asin": "B0G21TJSY2",
@@ -3295,7 +3646,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G21TJSY2",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 89.95
+    "price": 89.95,
+    "audience": "Men"
   },
   {
     "asin": "B0FY3LN56G",
@@ -3305,7 +3657,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FY3LN56G",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 127.99
+    "price": 127.99,
+    "audience": "Men"
   },
   {
     "asin": "B01N6QXDIL",
@@ -3315,7 +3668,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B01N6QXDIL",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 79.99
+    "price": 79.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CNHTHCGQ",
@@ -3325,7 +3679,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CNHTHCGQ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 142.49
+    "price": 142.49,
+    "audience": "Women"
   },
   {
     "asin": "B0FWB4R3L7",
@@ -3335,7 +3690,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FWB4R3L7",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 44.9
+    "price": 44.9,
+    "audience": "Women"
   },
   {
     "asin": "B008J5G88G",
@@ -3344,7 +3700,8 @@ export const products = [
     "category": "Outdoor",
     "productUrl": "https://www.amazon.com/dp/B008J5G88G",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
-    "observedDate": "2026-12-05"
+    "observedDate": "2026-12-05",
+    "audience": "Men"
   },
   {
     "asin": "B0D2FWTX3K",
@@ -3354,7 +3711,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D2FWTX3K",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 96
+    "price": 96,
+    "audience": "Men"
   },
   {
     "asin": "B0FCYMDHWZ",
@@ -3364,7 +3722,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FCYMDHWZ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 94.65
+    "price": 94.65,
+    "audience": "Women"
   },
   {
     "asin": "B0D4B76BWK",
@@ -3374,7 +3733,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D4B76BWK",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 90
+    "price": 90,
+    "audience": "Not specified"
   },
   {
     "asin": "B0GDDNLS16",
@@ -3384,7 +3744,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0GDDNLS16",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 70.99
+    "price": 70.99,
+    "audience": "Women"
   },
   {
     "asin": "B0FN754H87",
@@ -3394,7 +3755,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0FN754H87",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 145
+    "price": 145,
+    "audience": "Men"
   },
   {
     "asin": "B0F9ZTS8G1",
@@ -3404,7 +3766,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0F9ZTS8G1",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 51.98
+    "price": 51.98,
+    "audience": "Women"
   },
   {
     "asin": "B0CKM8X6VJ",
@@ -3414,7 +3777,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CKM8X6VJ",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 54.95
+    "price": 54.95,
+    "audience": "Women"
   },
   {
     "asin": "B0G6MF1ZV2",
@@ -3424,7 +3788,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0G6MF1ZV2",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 74.99
+    "price": 74.99,
+    "audience": "Men"
   },
   {
     "asin": "B0D1LJKQJV",
@@ -3434,7 +3799,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0D1LJKQJV",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 64.98
+    "price": 64.98,
+    "audience": "Women"
   },
   {
     "asin": "B0BPCQ52NW",
@@ -3444,7 +3810,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0BPCQ52NW",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 46.49
+    "price": 46.49,
+    "audience": "Women"
   },
   {
     "asin": "B0B49KVMGF",
@@ -3454,7 +3821,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0B49KVMGF",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 56.99
+    "price": 56.99,
+    "audience": "Men"
   },
   {
     "asin": "B0DZNSZBVH",
@@ -3464,7 +3832,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DZNSZBVH",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Women"
   },
   {
     "asin": "B0DKLR7QNL",
@@ -3474,7 +3843,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0DKLR7QNL",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 109.99
+    "price": 109.99,
+    "audience": "Men"
   },
   {
     "asin": "B0CNHXLB44",
@@ -3484,7 +3854,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CNHXLB44",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 134.99
+    "price": 134.99,
+    "audience": "Women"
   },
   {
     "asin": "B0CLYRLNMC",
@@ -3494,7 +3865,8 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B0CLYRLNMC",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 63.69
+    "price": 63.69,
+    "audience": "Unisex"
   },
   {
     "asin": "B087428N5K",
@@ -3504,6 +3876,7486 @@ export const products = [
     "productUrl": "https://www.amazon.com/dp/B087428N5K",
     "sourceUrl": "https://www.amazon.com/s?k=hiking%20shoes&page=2",
     "observedDate": "2026-12-05",
-    "price": 39.99
+    "price": 39.99,
+    "audience": "Men"
+  },
+  {
+    "asin": "B0C2JY169J",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JY169J",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B09XBVM335",
+    "brand": "Under Armour",
+    "title": "Men's Charged Assert 10 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09XBVM335",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B07FBJ494Z",
+    "brand": "Skechers",
+    "title": "Men's Cessnock Bungee Slip On",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B07FBJ494Z",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.98,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 43.9
+  },
+  {
+    "asin": "B0DM37H7G6",
+    "brand": "Brooks",
+    "title": "Men's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM37H7G6",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B0G2RLTS9C",
+    "brand": "Nike",
+    "title": "Men's Winflo 12 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0G2RLTS9C",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 79.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B079FFDS4Y",
+    "brand": "New Balance",
+    "title": "Men's 608 V5 Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B079FFDS4Y",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B00UKCYBXA",
+    "brand": "Skechers",
+    "title": "Men's Cankton Steel Toe Lace Up",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B00UKCYBXA",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 89
+  },
+  {
+    "asin": "B0CKMDQNGN",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMDQNGN",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 51.79,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0DM3K52CF",
+    "brand": "Brooks",
+    "title": "Women's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3K52CF",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B07B3TNZXJ",
+    "brand": "New Balance",
+    "title": "Women's 608 V5 Casual Comfort Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B3TNZXJ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DYL4GLPH",
+    "brand": "Nike",
+    "title": "Men's Run Defy Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DYL4GLPH",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0FN7ML1NH",
+    "brand": "Nike",
+    "title": "Women's Court Vision Low Next Nature Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FN7ML1NH",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B004LBKDY2",
+    "brand": "Nike",
+    "title": "Men's Air Monarch IV Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B004LBKDY2",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B09XRDYJ2Q",
+    "brand": "New Balance",
+    "title": "Men's 515",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09XRDYJ2Q",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 71.47,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DPHTWLTQ",
+    "brand": "Nike",
+    "title": "Men's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DPHTWLTQ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B00SMJO8WM",
+    "brand": "Clarks",
+    "title": "Mens Tilden",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B00SMJO8WM",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 69.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 105
+  },
+  {
+    "asin": "B0B6G9X3G1",
+    "brand": "Nike",
+    "title": "Women's Air Max Excee Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B6G9X3G1",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 80,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B098F49YQ7",
+    "brand": "Nike",
+    "title": "mens Court Vision Lo Nn Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B098F49YQ7",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 68,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0G2RVF6LN",
+    "brand": "Nike",
+    "title": "Men's Air Max Alpha Trainer 6 Workout Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0G2RVF6LN",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0BHPPPRW7",
+    "brand": "adidas",
+    "title": "Men's Swift Run 1.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BHPPPRW7",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 54.85,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0FWBLWY1G",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 8.0",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWBLWY1G",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 58.44,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0BZXN54FD",
+    "brand": "Under Armour",
+    "title": "Men's Charged Surge 4 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BZXN54FD",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B07PDBN8KM",
+    "brand": "DC SHOES",
+    "title": "DC Womens Dc Women's Court Graffik Casual Skate Shoe",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07PDBN8KM",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.96,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B000BY0OK6",
+    "brand": "Merrell",
+    "title": "Men's Jungle Leather Slip-On Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B000BY0OK6",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 43,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0DH5C6S14",
+    "brand": "Under Armour",
+    "title": "Unisex-Adult Lockdown 7 Basketball Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DH5C6S14",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.02,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0DT1HBSRV",
+    "brand": "Under Armour",
+    "title": "Men's Charged+ Assert 11",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DT1HBSRV",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0DJV4GNV1",
+    "brand": "adidas",
+    "title": "Women's Streettalk Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DJV4GNV1",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FBM6CRNV",
+    "brand": "Nike",
+    "title": "Kids' Court Borough Mid 2 Shoes - Boys Girls Toddler & Baby Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FBM6CRNV",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 79
+  },
+  {
+    "asin": "B078G81MB9",
+    "brand": "Clarks",
+    "title": "Women's Juliet Monte Pump",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B078G81MB9",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0GPWLTT46",
+    "brand": "Nike",
+    "title": "Women's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0GPWLTT46",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FXDNDVDV",
+    "brand": "HOKA",
+    "title": "Women's Clifton 11",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FXDNDVDV",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 137,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 155
+  },
+  {
+    "asin": "B01I467VRG",
+    "brand": "Nike",
+    "title": "Men's Air Max LTD 3 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B01I467VRG",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 108,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 135
+  },
+  {
+    "asin": "B09NMJKNDS",
+    "brand": "Nike",
+    "title": "Women's Court Legacy Next Nature Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09NMJKNDS",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B09YBJQ5DS",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09YBJQ5DS",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 69.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0CM7S21DD",
+    "brand": "adidas",
+    "title": "Women's Run 70s 2.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CM7S21DD",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0BNJM66WP",
+    "brand": "Nike",
+    "title": "Men's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BNJM66WP",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0CKMCD1T4",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 7.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCD1T4",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 35,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0FXN4LH32",
+    "brand": "Under Armour",
+    "title": "Women's Charged+ Surge 5 Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FXN4LH32",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36.55,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0B2J9479V",
+    "brand": "Bruno Marc",
+    "title": "Men's Casual Dress Sneaker Oxford Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0B2J9479V",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 32.19,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0F165D6SG",
+    "brand": "Nike",
+    "title": "Unisex Kids' Flex Runner 4 Running Shoes - Boys Girls Toddlers & Baby Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F165D6SG",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.6,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 52
+  },
+  {
+    "asin": "B000GMH2W6",
+    "brand": "Nike",
+    "title": "Men's Air Monarch IV Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B000GMH2W6",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0DM3RJ5HY",
+    "brand": "Brooks",
+    "title": "Men’s Revel 8 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3RJ5HY",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 60.74,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 99.95
+  },
+  {
+    "asin": "B0DM3LB462",
+    "brand": "Brooks",
+    "title": "Men’s Ghost Max 3 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3LB462",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 89.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 159.95
+  },
+  {
+    "asin": "B0B6FSDJP7",
+    "brand": "Nike",
+    "title": "Women's Court Legacy Lift Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0B6FSDJP7",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 71.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B098F471JC",
+    "brand": "Nike",
+    "title": "mens Court Vision Lo Nn Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B098F471JC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 68,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0DVYZSBNX",
+    "brand": "Nike",
+    "title": "Women's Bella 7 Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DVYZSBNX",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B09H3NRF4K",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Arishi V4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09H3NRF4K",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0FV6XLT9S",
+    "brand": "ASICS",
+    "title": "Men's Gel-Venture 11 Trail Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FV6XLT9S",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0CJ8ZLQW6",
+    "brand": "Bruno Marc",
+    "title": "Men's Non Slip Work Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CJ8ZLQW6",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0B2KQRHNW",
+    "brand": "Peloton",
+    "title": "unisex-adult Peloton Cycling Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B2KQRHNW",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 75,
+    "audience": "Unisex",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0DYLJFLPY",
+    "brand": "Nike",
+    "title": "Women's Run Defy Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DYLJFLPY",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.8,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B014GNKL96",
+    "brand": "Skechers",
+    "title": "Women's D'Lites Fresh Start Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B014GNKL96",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 78
+  },
+  {
+    "asin": "B0DJGBSVTG",
+    "brand": "Nike",
+    "title": "Men's Journey Run Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DJGBSVTG",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 71.25,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0F2FC87NC",
+    "brand": "adidas",
+    "title": "Men's Grand Court 3.0",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F2FC87NC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B013IBO23I",
+    "brand": "Nike",
+    "title": "Air Max Torch 4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B013IBO23I",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 74.97,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B09YBC5XVV",
+    "brand": "New Balance",
+    "title": "Men's 515",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09YBC5XVV",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0BHPS8B12",
+    "brand": "adidas",
+    "title": "Women's Swift Run 1.0 Trail Runners",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BHPS8B12",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 50,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0CLNWKB2W",
+    "brand": "Bruno Marc",
+    "title": "Men's Dress Oxfords Casual Derby Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CLNWKB2W",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 56.99
+  },
+  {
+    "asin": "B073RNZ75S",
+    "brand": "Columbia",
+    "title": "Men’s Crestwood Hiking Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B073RNZ75S",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 43.18,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0F138FZB8",
+    "brand": "Nike",
+    "title": "Men's Flex Train Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F138FZB8",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 57.55,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B09H3NKN4C",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam Arishi V4 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B09H3NKN4C",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0G2RJ6NJ9",
+    "brand": "Nike",
+    "title": "Unisex Adult Giannis Immortality 5 Basketball Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0G2RJ6NJ9",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 68.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0F14KVMRC",
+    "brand": "Nike",
+    "title": "Unisex Kids' Team Hustle D 12 Basketball Shoes - Boys Girls Toddlers & Baby Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F14KVMRC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 67
+  },
+  {
+    "asin": "B0CN2RDT4Y",
+    "brand": "adidas",
+    "title": "Unisex-Kids VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CN2RDT4Y",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 55
+  },
+  {
+    "asin": "B0CJXHP1FC",
+    "brand": "HEYDUDE",
+    "title": "Men's Paul Classic Slip On Loafer | Faux Nubuck Easy On Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CJXHP1FC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DJVD51B5",
+    "brand": "adidas",
+    "title": "Men’s Own The Game 3.0 Basketball Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DJVD51B5",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0FXMZ9LQT",
+    "brand": "Under Armour",
+    "title": "Adult Unisex Lockdown 8 Basketball Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FXMZ9LQT",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0FBRFXLVD",
+    "brand": "Nike",
+    "title": "Men's Revolution 8 Easy On Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FBRFXLVD",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.55,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B001AXPJZC",
+    "brand": "Reebok",
+    "title": "Women's Freestyle Hi High Top Sneakers for Women",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B001AXPJZC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B083FQWJ2S",
+    "brand": "Clarks",
+    "title": "Men's Whiddon Cap",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B083FQWJ2S",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 105
+  },
+  {
+    "asin": "B00UWVY1ES",
+    "brand": "Clarks",
+    "title": "Mens Derby Lace-up",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B00UWVY1ES",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.4,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 105
+  },
+  {
+    "asin": "B0D1LL44K6",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam 520 v9 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0D1LL44K6",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FQN5GLCD",
+    "brand": "Nike",
+    "title": "Men's Reax 8 SL Lifestyle Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FQN5GLCD",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 71.25,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B07RM7VCQK",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Roav Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B07RM7VCQK",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0CKMNN1VG",
+    "brand": "adidas",
+    "title": "Men's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMNN1VG",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0BNJMCY5N",
+    "brand": "Nike",
+    "title": "Women's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BNJMCY5N",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.01,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0014C0LUC",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0014C0LUC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B001526RFO",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B001526RFO",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 43.31,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0728CNXWK",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0728CNXWK",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0CQR8CB42",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0CQR8CB42",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 23.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.95
+  },
+  {
+    "asin": "B01A6LTSUK",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B01A6LTSUK",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.98,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B01011RMIA",
+    "brand": "Crocs",
+    "title": "Unisex Adult Offroad Sport Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B01011RMIA",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 24.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B09NMD4QDR",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09NMD4QDR",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0017U7CIK",
+    "brand": "Crocs",
+    "title": "Men's Santa Cruz Loafer",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0017U7CIK",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B01011QVSM",
+    "brand": "Crocs",
+    "title": "Unisex Adult Offroad Sport Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B01011QVSM",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B072FK63MW",
+    "brand": "Crocs",
+    "title": "Unisex Adult Specialist II Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B072FK63MW",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B09773JSLZ",
+    "brand": "Crocs",
+    "title": "mens Yukon Vista II Lr Clog M",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09773JSLZ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.95
+  },
+  {
+    "asin": "B0DG6NW3KT",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic Lined Realtree Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DG6NW3KT",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 24.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B09643WCGM",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09643WCGM",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B071Z9QNDC",
+    "brand": "Crocs",
+    "title": "Unisex Adult On The Clock Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B071Z9QNDC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0BFNMMK7T",
+    "brand": "Crocs",
+    "title": "Unisex Adult Mellow Recovery Slides",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0BFNMMK7T",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0014JGDUC",
+    "brand": "Crocs",
+    "title": "Unisex Adult Bistro Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0014JGDUC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36.01,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0D61GHN9H",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D61GHN9H",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.98,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0GD8XMH2R",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GD8XMH2R",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 26.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0D2NVGPRV",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D2NVGPRV",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0GXCL8PBB",
+    "brand": "Crocs",
+    "title": "Classic Fleece Lined Metallic Snowflakes Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GXCL8PBB",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.87,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0FDDVB792",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Crafted Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDVB792",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FPSPHSL3",
+    "brand": "Crocs",
+    "title": "Unisex Adult Crocband Runner Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FPSPHSL3",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0DND6BDG3",
+    "brand": "Crocs",
+    "title": "Unisex Child Crocband Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DND6BDG3",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B07CN32X3T",
+    "brand": "Crocs",
+    "title": "Adult Bistro Pro LiteRide Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B07CN32X3T",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36.01,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0DK2FW4D5",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic Low Profile Lightweight Slip-On Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DK2FW4D5",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0BQXDT4F3",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic All Terrain Lined Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0BQXDT4F3",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.74,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B002KAODBU",
+    "brand": "Crocs",
+    "title": "Unisex Adult Crocband Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B002KAODBU",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0C7K1SYGB",
+    "brand": "Crocs",
+    "title": "Classic Clogs - Glitter",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0C7K1SYGB",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 35.74,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0G2STZ7RC",
+    "brand": "Crocs",
+    "title": "Women's Dylan Platform Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0G2STZ7RC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0FRMDJ8QF",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Fleece Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FRMDJ8QF",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B071FBKTRC",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B071FBKTRC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0G2SY55PH",
+    "brand": "Crocs",
+    "title": "Kids Classic Glitter Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0G2SY55PH",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 23.97,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0C2TLYTSR",
+    "brand": "Crocs",
+    "title": "Men's On the Clock Work Sneakers",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0C2TLYTSR",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FHHT3WLR",
+    "brand": "Crocs",
+    "title": "Men's Classic Saturday Slide",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FHHT3WLR",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 19.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B0DQWWPPVJ",
+    "brand": "Crocs",
+    "title": "Unisex Adult Bistro Graphic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DQWWPPVJ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 27.5,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B09NMCNJVC",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09NMCNJVC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B010123EV8",
+    "brand": "Crocs",
+    "title": "Women's Kadee II Flip Flop",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B010123EV8",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 18.74,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 24.99
+  },
+  {
+    "asin": "B0DZ1NDC3X",
+    "brand": "Crocs",
+    "title": "Women's Classic Lined Shorty Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DZ1NDC3X",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B001V7X6SY",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Men's and Women's Baya Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B001V7X6SY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0GJ5D61G7",
+    "brand": "WHITIN",
+    "title": "Lightweight Garden Clogs with Arch Support for Women and Men Y71",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0GJ5D61G7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 25.99
+  },
+  {
+    "asin": "B0979H48BY",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Watercolor Marbled Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0979H48BY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.69,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B088RMGXPD",
+    "brand": "Crocs",
+    "title": "Unisex Adult Work On The Clock Literide Slip-On Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B088RMGXPD",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0963ZTWRJ",
+    "brand": "Crocs",
+    "title": "Kids' Classic Lined Kids Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0963ZTWRJ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B08PSSTV7D",
+    "brand": "Crocs",
+    "title": "Women's Work Neria Pro II Literide Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B08PSSTV7D",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0B4SF8RFT",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic Marbled Tie-dye Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0B4SF8RFT",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.3,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0F8H6PVG7",
+    "brand": "Nike",
+    "title": "Men's Calm Mule",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F8H6PVG7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B09GH3Q5SZ",
+    "brand": "Crocs",
+    "title": "Women's Classic Platform Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09GH3Q5SZ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.9,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0DPYB543V",
+    "brand": "Crocs",
+    "title": "Men's Inmotion Pacer Sneakers",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DPYB543V",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 54.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0D81GVHM9",
+    "brand": "Crocs",
+    "title": "Unisex Adult Inmotion Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D81GVHM9",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 29.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B001V7X6RA",
+    "brand": "Crocs",
+    "title": "Men's and Women's Baya Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B001V7X6RA",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 29.9,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0F9XB7XVB",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic LEGO System Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0F9XB7XVB",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FBRKLVRV",
+    "brand": "Crocs",
+    "title": "Men's Bistro No Hands Work Sneaker",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FBRKLVRV",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0DND8MDF7",
+    "brand": "Crocs",
+    "title": "Women's Getaway Toe Loop Platform Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DND8MDF7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 33.74,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B0FDDV6XT9",
+    "brand": "Crocs",
+    "title": "Women's Classic Saturday Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDV6XT9",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 31.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0GDJ42FPR",
+    "brand": "Crocs",
+    "title": "Women’s Classic Bae Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GDJ42FPR",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 41.6,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0FPSBFV2W",
+    "brand": "Crocs",
+    "title": "HKF Pastel Classic Clog Mlt",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FPSBFV2W",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0F5BQLVDF",
+    "brand": "Crocs",
+    "title": "Adult Echo Wave Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0F5BQLVDF",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.95,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0DWZZLPB1",
+    "brand": "Crocs",
+    "title": "Adult Classic Crafted Canvas Clogs Milk Chocolate",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DWZZLPB1",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0DG15T13Z",
+    "brand": "Crocs",
+    "title": "Women's Brooklyn Buckle Low Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DG15T13Z",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 24.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0888TJNH1",
+    "brand": "Crocs",
+    "title": "Women's Capri V Sporty Flip Flop",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0888TJNH1",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0FBV65JY7",
+    "brand": "Crocs",
+    "title": "Women's Dylan Platform Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FBV65JY7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B07YQRHTG4",
+    "brand": "Crocs",
+    "title": "Women's Brooklyn Low Wedge Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B07YQRHTG4",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B096413Y5K",
+    "brand": "Crocs",
+    "title": "Kids' Classic Lined Kids Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B096413Y5K",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 28.12,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 44.95
+  },
+  {
+    "asin": "B0FPSS1X8C",
+    "brand": "Crocs",
+    "title": "Unisex Adult Crocband Runner Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FPSS1X8C",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B08PSSYRTC",
+    "brand": "Crocs",
+    "title": "Women's Work Neria Pro II Literide Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B08PSSYRTC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0CT1ZDZM7",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Realtree Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0CT1ZDZM7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0D7VJ731S",
+    "brand": "Crocs",
+    "title": "Women's Kadee Ballet Flat",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D7VJ731S",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 22.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B0D5YVD873",
+    "brand": "Crocs",
+    "title": "Kids Classic Glitter Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D5YVD873",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 21.91,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 44.95
+  },
+  {
+    "asin": "B09GH45HQB",
+    "brand": "Crocs",
+    "title": "Unisex Adult Crush Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09GH45HQB",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.89,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0F99ZPNHN",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic All Terrain Lined Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0F99ZPNHN",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0FDDTZ2Z6",
+    "brand": "Crocs",
+    "title": "Men's Classic Saturday Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDTZ2Z6",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 23.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0DR3KXRJF",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Crafted Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DR3KXRJF",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0CYQ7QFV8",
+    "brand": "Crocs",
+    "title": "Classic Clogs White Men's 4, Women's 6 Medium",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0CYQ7QFV8",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0FDDQL89B",
+    "brand": "Crocs",
+    "title": "Women's Classic Ballet",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDQL89B",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0DG191FFL",
+    "brand": "Crocs",
+    "title": "Women's Bae Slide Platform Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DG191FFL",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0GDJJ6B77",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Seasonal Graphic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GDJJ6B77",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 41.24,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0D7GWCPRY",
+    "brand": "Crocs",
+    "title": "Unisex Adult Floral Classic Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D7GWCPRY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0DWZHC6S4",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Star Wars R2D2 Classic Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DWZHC6S4",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0787GJ2YD",
+    "brand": "Crocs",
+    "title": "Women's Neria Pro II Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0787GJ2YD",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0C2R8G99P",
+    "brand": "Crocs",
+    "title": "Men's Yukon Vista II Flip Flops Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0C2R8G99P",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 23.65,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B0FTVVBPB7",
+    "brand": "Crocs",
+    "title": "Unisex Adult Star Wars Hyperspace Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FTVVBPB7",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0GD99Q7SN",
+    "brand": "Crocs",
+    "title": "Unisex-Child Classic Evo Gum Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GD99Q7SN",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 32.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0FPSJXZ7L",
+    "brand": "Crocs",
+    "title": "Women's Classic Saturday Platform Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FPSJXZ7L",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.73,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B0DG6CG68K",
+    "brand": "Crocs",
+    "title": "GetawayPfmHStrp",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DG6CG68K",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 31.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B0C2JXSHSK",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JXSHSK",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0B8B6DL4P",
+    "brand": "New Balance",
+    "title": "Women's 327",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B8B6DL4P",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 80.84,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 104.99
+  },
+  {
+    "asin": "B0FQMSG22W",
+    "brand": "Nike",
+    "title": "Men's Air Monarch IV Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FQMSG22W",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 61.22,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B07B421VFJ",
+    "brand": "New Balance",
+    "title": "Women's 608 V5 Casual Comfort Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B421VFJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DCW1GVS7",
+    "brand": "Nike",
+    "title": "Women's AL8 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DCW1GVS7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 76,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0CKMCCC4Y",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCCC4Y",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0CKMN9VPN",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMN9VPN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B07B41G645",
+    "brand": "New Balance",
+    "title": "Men's 608 V5 Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B41G645",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0FWB9QSX5",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 8.0",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWB9QSX5",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B09YBJYNWR",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09YBJYNWR",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 69.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DS6M53QP",
+    "brand": "Nike",
+    "title": "Men's Air Max SC Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DS6M53QP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 72.4,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B01DCR7FSC",
+    "brand": "Nike",
+    "title": "Men's Big Low Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B01DCR7FSC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0F4GDTQ1Z",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F4GDTQ1Z",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DB26HHD7",
+    "brand": "Nike",
+    "title": "Women's Court Vision Low Next Nature Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DB26HHD7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B07ZLLSPXQ",
+    "brand": "Bruno Marc",
+    "title": "Men's KnitFlex Breeze Casual Dress Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07ZLLSPXQ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 52.99
+  },
+  {
+    "asin": "B0D31TTNN9",
+    "brand": "On",
+    "title": "Womens Cloud 6",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0D31TTNN9",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 136.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 160
+  },
+  {
+    "asin": "B0BZXQJS6Z",
+    "brand": "Under Armour",
+    "title": "Men's Charged Surge 4 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BZXQJS6Z",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0DM3LXPNP",
+    "brand": "Brooks",
+    "title": "Women's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3LXPNP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B09XBW4F8M",
+    "brand": "Under Armour",
+    "title": "Men's Charged Assert 10 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09XBW4F8M",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B014GNJS22",
+    "brand": "Skechers",
+    "title": "Women's D'Lites Fresh Start Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B014GNJS22",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B004LBMDEA",
+    "brand": "Nike",
+    "title": "Men's Air Monarch IV Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B004LBMDEA",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B094C62WFQ",
+    "brand": "Dr.Scholl's SHOES",
+    "title": "Dr. Scholl's Shoes Women's Time Off Sneaker, Comfortable Walking Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B094C62WFQ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 64.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0F3359XZD",
+    "brand": "adidas",
+    "title": "Women's Cloudfoam Flex Slounge Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F3359XZD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B09XBVT8Y1",
+    "brand": "Under Armour",
+    "title": "Women's Charged Assert 10 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09XBVT8Y1",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0DPHWFWR9",
+    "brand": "Nike",
+    "title": "Men's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DPHWFWR9",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B09YBM76RP",
+    "brand": "New Balance",
+    "title": "Men's 515",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09YBM76RP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0BHPT7V8J",
+    "brand": "adidas",
+    "title": "Men's Swift Run 1.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BHPT7V8J",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.84,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0CKMCCSN2",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCCSN2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4LXQQ38",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam 680 v9 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4LXQQ38",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
+  },
+  {
+    "asin": "B0GPVVZXPW",
+    "brand": "Nike",
+    "title": "Women's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0GPVVZXPW",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B08DXQ363K",
+    "brand": "GUESS",
+    "title": "Women's Loven Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B08DXQ363K",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36.62,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0CZHQBVT4",
+    "brand": "Nike",
+    "title": "Women's AL8 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CZHQBVT4",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 69.09,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0F33692GC",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F33692GC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0FX5HLQ5Y",
+    "brand": "New Balance",
+    "title": "Women's 408",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FX5HLQ5Y",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 79.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0DJTSC3F2",
+    "brand": "adidas",
+    "title": "Women's Streettalk Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DJTSC3F2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0CT62J7ZV",
+    "brand": "Nike",
+    "title": "Women's Initiator Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CT62J7ZV",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 68,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0FBRCZ7CG",
+    "brand": "Nike",
+    "title": "Men's Revolution 8 Easy On Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FBRCZ7CG",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.25,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0F4MB2JRC",
+    "brand": "New Balance",
+    "title": "Unisex Adult 408",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4MB2JRC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 33.86,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0FRNJZLDD",
+    "brand": "Nike",
+    "title": "Women's Reax 8 NSW Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FRNJZLDD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 54.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0DK7Q65YZ",
+    "brand": "adidas",
+    "title": "Women's Grand Court Lo Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DK7Q65YZ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 57,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0F8YML7LC",
+    "brand": "adidas",
+    "title": "Men's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F8YML7LC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B09H3NSP5F",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Arishi V4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09H3NSP5F",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B099TJWPXJ",
+    "brand": "New Balance",
+    "title": "Men's 237",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B099TJWPXJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.94,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
+  },
+  {
+    "asin": "B0F8Z2ZZP9",
+    "brand": "adidas",
+    "title": "Men's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F8Z2ZZP9",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.98,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4WVYZP3",
+    "brand": "adidas",
+    "title": "Women's Swift Run 1.0 Trail Runners",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4WVYZP3",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.21,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0DVZQNPLD",
+    "brand": "Nike",
+    "title": "Women's Bella 7 Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DVZQNPLD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0DQ8K2XH5",
+    "brand": "PUMA",
+    "title": "Women's Carina 3.0 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DQ8K2XH5",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 46.73,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 73
+  },
+  {
+    "asin": "B09H3P9FXS",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Arishi V4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09H3P9FXS",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0C2JRT4X4",
+    "brand": "adidas",
+    "title": "Men's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JRT4X4",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0FY3QN6JW",
+    "brand": "New Balance",
+    "title": "Womens 515v3 Slip Resistant Outsole",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FY3QN6JW",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 69.92,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
+  },
+  {
+    "asin": "B01ESD6G4I",
+    "brand": "Skechers",
+    "title": "womens D'lites-play on",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B01ESD6G4I",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FWBJPSKG",
+    "brand": "adidas",
+    "title": "Women's Barreda Low",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWBJPSKG",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 58.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0C2K11B71",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2K11B71",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 64,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0C2JY6GCT",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JY6GCT",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0F8YQBB2B",
+    "brand": "adidas",
+    "title": "Women's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F8YQBB2B",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4WVG9QC",
+    "brand": "adidas",
+    "title": "Men's Grand Court Alpha Shoe",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F4WVG9QC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 25.14,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B077ZG2Q7N",
+    "brand": "Reebok",
+    "title": "Royal BB4500 Hi2 High Top Shoes for Men, Athletic Men’s Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B077ZG2Q7N",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 66.22,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0C2JZX32H",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JZX32H",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0CCQ9W6ML",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CCQ9W6ML",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 72,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0BNJP2M2Z",
+    "brand": "Nike",
+    "title": "Women's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BNJP2M2Z",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.01,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0F3396YRN",
+    "brand": "adidas",
+    "title": "Women's Cloudfoam Flex Slounge Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F3396YRN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.46,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B09ZG5W6XD",
+    "brand": "Reebok",
+    "title": "Court Advance Womens Sneakers - Casual Fashion White Sneakers for Women",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09ZG5W6XD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.92,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 60
+  },
+  {
+    "asin": "B0CKMMBWKY",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMMBWKY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 61.36,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B07RHXPT3Q",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Roav Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B07RHXPT3Q",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0F33G3SBC",
+    "brand": "adidas",
+    "title": "Womens Hoops Classic Sneakers Shoes Casual - White",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F33G3SBC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4WK654Y",
+    "brand": "adidas",
+    "title": "Women's Response Pace Running",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4WK654Y",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F8XX2SH1",
+    "brand": "adidas",
+    "title": "Men's Cloudfoam Cuxxion Leather Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F8XX2SH1",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.04,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B01C3LLF5C",
+    "brand": "PUMA",
+    "title": "Women's Tazon 6 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B01C3LLF5C",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 46.72,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 73
+  },
+  {
+    "asin": "B0FZ7XDHYH",
+    "brand": "adidas",
+    "title": "Unisex-Adult Daily 4.0",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FZ7XDHYH",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B07HJLRM6N",
+    "brand": "PUMA",
+    "title": "Women's Carina L Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07HJLRM6N",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 61.61,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B08VBVBTHF",
+    "brand": "Reebok",
+    "title": "Womens Club C Double Revenge Platform Tennis Shoes for Women, Fashion Womens Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B08VBVBTHF",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 75.99,
+    "audience": "Women",
+    "dealType": "coupon",
+    "couponPercent": 15
+  },
+  {
+    "asin": "B0F2B79VPQ",
+    "brand": "adidas",
+    "title": "Women's Barreda Mary Jane Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F2B79VPQ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0DJVC7MM6",
+    "brand": "adidas",
+    "title": "Women's Lightblaze Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DJVC7MM6",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.36,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0FT3ZB5P8",
+    "brand": "adidas",
+    "title": "Women's Breaknet Sleek Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FT3ZB5P8",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F337GKTN",
+    "brand": "adidas",
+    "title": "Mens Spiritain 2000 Sneakers Shoes Casual - Brown",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F337GKTN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 64.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0DJV89RKD",
+    "brand": "adidas",
+    "title": "Women's Kaptir Flow 2.0 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DJV89RKD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.39,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0CNS21QKM",
+    "brand": "REEF",
+    "title": "Women’s Shoes, Reef Neptune",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CNS21QKM",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 71.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0D2JDRLY8",
+    "brand": "adidas",
+    "title": "Women's Grand Court Alpha 00s",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0D2JDRLY8",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.96,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0DJV9WNT9",
+    "brand": "adidas",
+    "title": "Womens Astrastar",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DJV9WNT9",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B01A8HOGI6",
+    "brand": "Cole Haan",
+    "title": "Women's Grandpro Tennis Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B01A8HOGI6",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 140
+  },
+  {
+    "asin": "B0D2JLCB4G",
+    "brand": "adidas",
+    "title": "Bravada 2.0 Platform",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0D2JLCB4G",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0CKMQ4D7D",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMQ4D7D",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0B6G4MFPW",
+    "brand": "Nike",
+    "title": "Women's Air Max Excee Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B6G4MFPW",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 80,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0FWBLYG8L",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 8.0",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWBLYG8L",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0D22SS7VY",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0D22SS7VY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B09H3PP78Q",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam Arishi V4 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B09H3PP78Q",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0G2RW798C",
+    "brand": "Nike",
+    "title": "Women's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0G2RW798C",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0DJTTDDHR",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DJTTDDHR",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B07B41TY5D",
+    "brand": "New Balance",
+    "title": "Women's 608 V5 Casual Comfort Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B41TY5D",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DT1MBXCT",
+    "brand": "Under Armour",
+    "title": "Men's Charged+ Assert 11",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DT1MBXCT",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 64.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FQMW76ZW",
+    "brand": "Nike",
+    "title": "Men's Court Vision Mid Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FQMW76ZW",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 71.25,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0FT33G1JC",
+    "brand": "adidas",
+    "title": "Men's Runfalcon 6",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FT33G1JC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4LZ4ZBB",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam 410 V9",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4LZ4ZBB",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 43.7,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0D6DFY15Y",
+    "brand": "Reebok",
+    "title": "Women's Classic AZ Legacy Sneakers for Women, Casual Athletic Womens Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0D6DFY15Y",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0DDFNWHCX",
+    "brand": "Brooks",
+    "title": "Women’s Ghost 17 Neutral Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DDFNWHCX",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 89.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 149.95
+  },
+  {
+    "asin": "B0DJTX995Q",
+    "brand": "adidas",
+    "title": "Men's Streettalk Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DJTX995Q",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.36,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B09NMJPZXG",
+    "brand": "Nike",
+    "title": "Women's Court Legacy Next Nature Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09NMJPZXG",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.25,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0DQ2GV9ZK",
+    "brand": "New Balance",
+    "title": "Unisex Adult 370 V1",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DQ2GV9ZK",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.85,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 104.99
+  },
+  {
+    "asin": "B0FXMRPBCY",
+    "brand": "Brooks",
+    "title": "Women’s Glycerin 23 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FXMRPBCY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 129.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 174.95
+  },
+  {
+    "asin": "B0F5NQZZZN",
+    "brand": "Brooks",
+    "title": "Women's Ghost Trail Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F5NQZZZN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 119.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 149.95
+  },
+  {
+    "asin": "B07B41YSPT",
+    "brand": "New Balance",
+    "title": "Women's 608 V5 Casual Comfort Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B41YSPT",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0DM3LZ4LS",
+    "brand": "Brooks",
+    "title": "Women's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3LZ4LS",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B0FRVCC772",
+    "brand": "Steve Madden",
+    "title": "Women's Mavis Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FRVCC772",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 159.95
+  },
+  {
+    "asin": "B0FQN3KRJ1",
+    "brand": "Nike",
+    "title": "Men's Air Max Excee Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FQN3KRJ1",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0CM7ZKL3N",
+    "brand": "adidas",
+    "title": "Women's Run 70s 2.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CM7ZKL3N",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0C34V289S",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam X Cruz Artisan V3 Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0C34V289S",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 94.99
+  },
+  {
+    "asin": "B094CFLQTZ",
+    "brand": "Dr.Scholl's SHOES",
+    "title": "Dr. Scholl's Shoes Women's Time Off Sneaker, Comfortable Walking Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B094CFLQTZ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 64.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B08KLKWSHZ",
+    "brand": "PUMA",
+    "title": "mens Rebound Layup Mid",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B08KLKWSHZ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 54.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 73
+  },
+  {
+    "asin": "B0CTQHH5J4",
+    "brand": "NORTIV 8",
+    "title": "Women's Walking Shoes Running Tennis Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0CTQHH5J4",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0F3359BR5",
+    "brand": "adidas",
+    "title": "Mens Spiritain 2000 Sneakers Shoes Casual - Brown",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F3359BR5",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0FPYQ2J1F",
+    "brand": "Rocket Dog",
+    "title": "Cheery Women's Platform Sneakers - Plush Foam Comfort Low-Top",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FPYQ2J1F",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 29.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.95
+  },
+  {
+    "asin": "B0B6FXC17B",
+    "brand": "Nike",
+    "title": "Women's Waffle Debut Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B6FXC17B",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B08FPCL8R4",
+    "brand": "Saucony",
+    "title": "Women's Cohesion 14 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B08FPCL8R4",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 50.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0DSCM7VN2",
+    "brand": "CUSHIONAIRE",
+    "title": "Belinda Dressy Sneakers for Women, Lace Ballet Fashion Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DSCM7VN2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0CRVG1SY3",
+    "brand": "Cole Haan",
+    "title": "Men's Grand Remix Oxford",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CRVG1SY3",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 83.19,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B0FV7FHF78",
+    "brand": "ASICS",
+    "title": "Men's Gel-Venture 11 Trail Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FV7FHF78",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0BHPVRNJP",
+    "brand": "adidas",
+    "title": "Women's Swift Run 1.0 Trail Runners",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BHPVRNJP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 50,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0DSRB5BD7",
+    "brand": "New Balance",
+    "title": "Men's 408 V1 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DSRB5BD7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.37,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B07P2THD87",
+    "brand": "Skechers",
+    "title": "Women's Summits Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07P2THD87",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 46.06,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0FQMV95YH",
+    "brand": "Nike",
+    "title": "Men's Air Max Fire Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FQMV95YH",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 83.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 105
+  },
+  {
+    "asin": "B0CN2T9FKJ",
+    "brand": "adidas",
+    "title": "Unisex-Kids VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CN2T9FKJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 55
+  },
+  {
+    "asin": "B0DZWHMW2F",
+    "brand": "Nike",
+    "title": "Men's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DZWHMW2F",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0DPHVLQLB",
+    "brand": "Nike",
+    "title": "Men's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DPHVLQLB",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FWY39XTS",
+    "brand": "adidas",
+    "title": "Women's Breaknet Sleek Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FWY39XTS",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 57.02,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0G5SL2RG7",
+    "brand": "Reebok",
+    "title": "Swiftstrike Running Shoes for Women",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0G5SL2RG7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.43,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.95
+  },
+  {
+    "asin": "B0CKJNHVHH",
+    "brand": "CUSHIONAIRE",
+    "title": "Kicks Fashion Sneakers for Women, Lightweight Non-Slip Lace Up Shoes with Memory Foam",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKJNHVHH",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FWB42MKY",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FWB42MKY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0F2H1NJH2",
+    "brand": "Nike",
+    "title": "Men's Initiator Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F2H1NJH2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0F4LHDCPK",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam 410 V9",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4LHDCPK",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.98,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0F4LLMW2M",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam 680 V9 Running Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4LLMW2M",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56.94,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
+  },
+  {
+    "asin": "B0FT37B1CT",
+    "brand": "adidas",
+    "title": "Men's Runfalcon 6",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FT37B1CT",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0BHPSHTR8",
+    "brand": "adidas",
+    "title": "Men's Swift Run 1.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BHPSHTR8",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.08,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0DM3RJ5MW",
+    "brand": "Brooks",
+    "title": "Women's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3RJ5MW",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B0CKMCTT55",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCTT55",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0CKMD44R8",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMD44R8",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0CRVHBVRH",
+    "brand": "Cole Haan",
+    "title": "Men's Grand Remix Oxford",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CRVHBVRH",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 78,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B000B2HXPC",
+    "brand": "Merrell",
+    "title": "Men's Jungle Leather Slip-On Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B000B2HXPC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 74.9,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0DVZS5341",
+    "brand": "Nike",
+    "title": "Women's Bella 7 Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DVZS5341",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 67.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0CKMD7CVR",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMD7CVR",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 45.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0CKMC6CR9",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMC6CR9",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4LWCQSR",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam 410v9 Trail Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4LWCQSR",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42.84,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FXN2MBLY",
+    "brand": "Under Armour",
+    "title": "Adult Unisex Lockdown 8 Basketball Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FXN2MBLY",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0F168P5CF",
+    "brand": "Nike",
+    "title": "Unisex Kids' Flex Runner 4 Running Shoes - Boys Girls Toddlers & Baby Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F168P5CF",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.6,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 52
+  },
+  {
+    "asin": "B0BZXLZHH5",
+    "brand": "Under Armour",
+    "title": "Men's Charged Surge 4 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BZXLZHH5",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4JD4BKJ",
+    "brand": "Brooks",
+    "title": "Men's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4JD4BKJ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B0BNJP7R8G",
+    "brand": "Nike",
+    "title": "Men's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BNJP7R8G",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0HH97T7DY",
+    "brand": "Unspecified",
+    "title": "Men's Waterproof Snow Boots Warm Non-Slip Winter Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HH97T7DY",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FJDV2GJB",
+    "brand": "Unspecified",
+    "title": "Men's Insulated Winter Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FJDV2GJB",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.58,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 66.99
+  },
+  {
+    "asin": "B0H153G6V3",
+    "brand": "mysoft",
+    "title": "Men's Snow Boots Winter Waterproof Insulated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0H153G6V3",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FBRT4J1W",
+    "brand": "Nike",
+    "title": "Men's Air Max Fire Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FBRT4J1W",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 78.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 105
+  },
+  {
+    "asin": "B0CKM9DNGD",
+    "brand": "adidas",
+    "title": "Kids' Own the Game 3.0 Basketball Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CKM9DNGD",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 38.49,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 55
+  },
+  {
+    "asin": "B0HFZCWJ7S",
+    "brand": "Unspecified",
+    "title": "Men's Wide Toe Box Hiking Winter Insulated Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HFZCWJ7S",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.98,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0CK1VH5JJ",
+    "brand": "SVNKE",
+    "title": "Men's Fashion Dress Shoes Casual Oxfords Sneakers Business Breeze Tennis Comfortable Lightweight Walking",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CK1VH5JJ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.9,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 48.9
+  },
+  {
+    "asin": "B0GLZ4M3JK",
+    "brand": "Furuian",
+    "title": "Steel Toe Shoes for Men & Women Work Shoes Women Safety Toe Sneakers Unisex",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0GLZ4M3JK",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 19.79,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 21.99
+  },
+  {
+    "asin": "B09VP6XV75",
+    "brand": "Unspecified",
+    "title": "Mens Dress Shoes Wingtip Formal Oxford Shoes For Business Wedding",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09VP6XV75",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 30.58,
+    "audience": "Men",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0F9RXBK57",
+    "brand": "adidas",
+    "title": "Unisex-Adult Anthony Edwards 2",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F9RXBK57",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 50,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 130
+  },
+  {
+    "asin": "B0GZNCF6X7",
+    "brand": "Jousen",
+    "title": "Mens Boots High Top Motorcycle Combat Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0GZNCF6X7",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B0HGQBR5CZ",
+    "brand": "ASITVO",
+    "title": "Mens Snow Boots Winter Wide Ankle Warm Fur-Lined Outdoor Walking",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HGQBR5CZ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0BZBYW8LM",
+    "brand": "Bruno Marc",
+    "title": "Men's Dress Oxfords Casual Derby Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BZBYW8LM",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 56.99
+  },
+  {
+    "asin": "B0CNXCHL14",
+    "brand": "WHITIN",
+    "title": "Men's Canvas Slip On Barefoot Shoes Wide Toe Box W863",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CNXCHL14",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 41.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 54.58
+  },
+  {
+    "asin": "B0DJTXC2DZ",
+    "brand": "adidas",
+    "title": "Men's Streettalk Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DJTXC2DZ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0FWBBRZCB",
+    "brand": "adidas",
+    "title": "Men's Runfalcon 6",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWBBRZCB",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.74,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0FXN1DLPC",
+    "brand": "Under Armour",
+    "title": "Women's Charged Assert 11 Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FXN1DLPC",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B013IBO206",
+    "brand": "Nike",
+    "title": "Air Max Torch 4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B013IBO206",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 74.97,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B01DDY0SFG",
+    "brand": "Nike",
+    "title": "Men's Big Low Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B01DDY0SFG",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 72.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0FXN1GHJM",
+    "brand": "Under Armour",
+    "title": "Men's UA Surge 5 Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FXN1GHJM",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B06XC13ZR9",
+    "brand": "Bruno Marc",
+    "title": "Men's Business Shoes Derby Lace-Up Shoes Suit Shoes Leather with Oxford Lining",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B06XC13ZR9",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0FY4F5SSW",
+    "brand": "adidas",
+    "title": "Women's Barreda Mary Jane Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FY4F5SSW",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0DPLQY89W",
+    "brand": "ASICS",
+    "title": "Men's Gel-Excite 11 Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DPLQY89W",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 64.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B000F5V47I",
+    "brand": "Easy Spirit",
+    "title": "Women's Traveltime Clogs",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B000F5V47I",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 38.64,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69
+  },
+  {
+    "asin": "B0CSLVX6YZ",
+    "brand": "adidas",
+    "title": "Mens Runfalcon 5 Wide Running Sneakers Shoes - Black",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0CSLVX6YZ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 30,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F8YTX48L",
+    "brand": "adidas",
+    "title": "Men's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F8YTX48L",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0GPS78XS1",
+    "brand": "Nike",
+    "title": "mens Court Vision Lo Nn Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0GPS78XS1",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0F13BTP68",
+    "brand": "Nike",
+    "title": "Men's Flex Train Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F13BTP68",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0DHVWSTLK",
+    "brand": "adidas",
+    "title": "Men's Terrex Anylander Hiking Shoes",
+    "category": "Outdoor",
+    "productUrl": "https://www.amazon.com/dp/B0DHVWSTLK",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 38,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0GZRVHBZM",
+    "brand": "ASICS",
+    "title": "Men’s Matflex 8 Wrestling Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0GZRVHBZM",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 64.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0F9XKM12V",
+    "brand": "Nike",
+    "title": "Women's V5 RNR Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F9XKM12V",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 71.55,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0F6VV6SD7",
+    "brand": "Nike",
+    "title": "Kids' Lebron Witness IX Basketball Shoes - Boys and Girls Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F6VV6SD7",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.52,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 92
+  },
+  {
+    "asin": "B06XWHVRG2",
+    "brand": "Reebok",
+    "title": "Princess Sneakers for Women, Comfortable Walking or Tennis Womens Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B06XWHVRG2",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 60
+  },
+  {
+    "asin": "B0DLKWFTRQ",
+    "brand": "NORTIV 8",
+    "title": "Women's Walking Shoes Running Tennis Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DLKWFTRQ",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0FXMW7V2Z",
+    "brand": "Brooks",
+    "title": "Women’s Glycerin Max 2 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0FXMW7V2Z",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 129.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 199.95
+  },
+  {
+    "asin": "B0GH2HPFCL",
+    "brand": "PUMA",
+    "title": "Men's Seeker Speckle Lace Up Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0GH2HPFCL",
+    "sourceUrl": "https://www.amazon.com/s?k=shoe&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 43.8,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 73
+  },
+  {
+    "asin": "B071HXB8GZ",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B071HXB8GZ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B00QEMS5KA",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B00QEMS5KA",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0F5GFSK89",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Fleece Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0F5GFSK89",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0GD8W2YRL",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GD8W2YRL",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 26.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0728CNXZD",
+    "brand": "Crocs",
+    "title": "Unisex Adult On The Clock Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0728CNXZD",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B002JCSSQA",
+    "brand": "Crocs",
+    "title": "Unisex Adult Crocband Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B002JCSSQA",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0017U5CPU",
+    "brand": "Crocs",
+    "title": "Men's Santa Cruz Loafer",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0017U5CPU",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0CCXFRY8M",
+    "brand": "Crocs",
+    "title": "Classic Clogs - Glitter",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0CCXFRY8M",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.24,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B071S92X7W",
+    "brand": "Crocs",
+    "title": "Unisex Adult Specialist II Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B071S92X7W",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B097741PN9",
+    "brand": "Crocs",
+    "title": "mens Yukon Vista II Lr Clog M",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B097741PN9",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0C8CQWHGM",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic Marbled Tie-dye Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0C8CQWHGM",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 27.47,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0DQX3QQQX",
+    "brand": "Crocs",
+    "title": "Unisex Adult Bistro Graphic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DQX3QQQX",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 27.5,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0D2NWR49R",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D2NWR49R",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0GDK6CNXG",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Seasonal Graphic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GDK6CNXG",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.44,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0DHWMJ523",
+    "brand": "adidas",
+    "title": "Unisex Adult Adilette Clog 2.0 Clogs",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DHWMJ523",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 55
+  },
+  {
+    "asin": "B0DWZX939Q",
+    "brand": "Crocs",
+    "title": "Unisex Adult Marvel Superhero Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DWZX939Q",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0BFNQF814",
+    "brand": "Crocs",
+    "title": "Unisex Adult Mellow Recovery Slides",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0BFNQF814",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0G2SV4MX9",
+    "brand": "Crocs",
+    "title": "Women's Dylan Platform Lined Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0G2SV4MX9",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B007B9MFHO",
+    "brand": "Crocs",
+    "title": "Athens Thong Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B007B9MFHO",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0979H42WY",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Watercolor Marbled Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0979H42WY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 17.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0GR1S1F63",
+    "brand": "Crocs",
+    "title": "Classic Fuzz Scuff",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GR1S1F63",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0DR3LN1JY",
+    "brand": "Crocs",
+    "title": "Unisex Adult Echo RO Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DR3LN1JY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.4,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0D7H5H7Y1",
+    "brand": "Crocs",
+    "title": "Unisex Adult Floral Classic Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D7H5H7Y1",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B000ZPBPX6",
+    "brand": "Crocs",
+    "title": "Unisex Adult Bistro Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B000ZPBPX6",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B001V7TFUC",
+    "brand": "Crocs",
+    "title": "Men's and Women's Baya Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B001V7TFUC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.9,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0888T7YL6",
+    "brand": "Crocs",
+    "title": "Women's Swiftwater Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0888T7YL6",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 22.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B0963YRFFB",
+    "brand": "Crocs",
+    "title": "Unisex Child Crocband Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0963YRFFB",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B0BWH81P1R",
+    "brand": "Crocs",
+    "title": "Unisex Child Classic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0BWH81P1R",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 23.97,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0888TMBQ6",
+    "brand": "Crocs",
+    "title": "Women's Swiftwater Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0888TMBQ6",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 22.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B08HLG7KML",
+    "brand": "Unspecified",
+    "title": "Fur Lined Clogs for Women & Men Fuzzy Slippers with Memory Foam",
+    "category": "Slides",
+    "productUrl": "https://www.amazon.com/dp/B08HLG7KML",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 29.99,
+    "couponPercent": 10
+  },
+  {
+    "asin": "B0GDJR2NLJ",
+    "brand": "Crocs",
+    "title": "Women’s Classic Bae Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0GDJR2NLJ",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 41.6,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0DK4K7VQF",
+    "brand": "adidas",
+    "title": "Unisex Adult Adilette Clog 2.0 Clogs",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DK4K7VQF",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 29.03,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 55
+  },
+  {
+    "asin": "B0FDDJDK59",
+    "brand": "Crocs",
+    "title": "Classic Coca-cola Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDJDK59",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 62.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0DSGCYMX6",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Turbo Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DSGCYMX6",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0D7GWB39T",
+    "brand": "Crocs",
+    "title": "Unisex Adult Floral Classic Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D7GWB39T",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0D7VGX25P",
+    "brand": "Crocs",
+    "title": "Women's Kadee Ballet Flat",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0D7VGX25P",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 22.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B0787JKMPG",
+    "brand": "Crocs",
+    "title": "Women's Neria Pro II Work Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0787JKMPG",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 37.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0FDDTW8G2",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic Marbled Tie-dye Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDTW8G2",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 33.36,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0DCK87HBY",
+    "brand": "Crocs",
+    "title": "Men's Swiftwater Mesh Deck Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DCK87HBY",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 34.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0DR3N9M8L",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Disney Mickey Mouse Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DR3N9M8L",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 43.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0BLMC1QHN",
+    "brand": "Crocs",
+    "title": "Men's Yukon Vista II Flip Flops Sandals",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0BLMC1QHN",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 22.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 44.99
+  },
+  {
+    "asin": "B09KCQQM1L",
+    "brand": "Crocs",
+    "title": "Unisex Adult Classic Clog Seasonal Graphic",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B09KCQQM1L",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 29.9,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B0DS5N958L",
+    "brand": "KEMISANT",
+    "title": "Clogs for Women Men Arch Support Mules Garden Beach Lightweight",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DS5N958L",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 19.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 24.99
+  },
+  {
+    "asin": "B0FDDGNDRC",
+    "brand": "Crocs",
+    "title": "Women's Disney Mickey & Minnie Mouse Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDDGNDRC",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0DWZYWS9Q",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Star Wars R2D2 Classic Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DWZYWS9Q",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0CX5GRNVL",
+    "brand": "Crocs",
+    "title": "Kids' Classic Cozzzy Slippers",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0CX5GRNVL",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 27.99,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 39.95
+  },
+  {
+    "asin": "B0DT7P8RJL",
+    "brand": "Crocs",
+    "title": "Unisex-Adult Classic All Terrain Clogs",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0DT7P8RJL",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 64.99
+  },
+  {
+    "asin": "B0FDF5HDWM",
+    "brand": "Crocs",
+    "title": "Women's Soho Two Strap Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0FDF5HDWM",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0F8J6NZ7R",
+    "brand": "Crocs",
+    "title": "Men's Classic Saturday Sandal",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B0F8J6NZ7R",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 25.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B001V7X6W0",
+    "brand": "Crocs",
+    "title": "Work Bistro Graphic Clog",
+    "category": "Crocs",
+    "productUrl": "https://www.amazon.com/dp/B001V7X6W0",
+    "sourceUrl": "https://www.amazon.com/s?k=crocs&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 24.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B0FS1H465D",
+    "brand": "Unspecified",
+    "title": "Genuine Suede Mini Boots for Women Faux Fur Lined Winter Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FS1H465D",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 61.99,
+    "couponPercent": 5
+  },
+  {
+    "asin": "B0CCJ61HL8",
+    "brand": "Unspecified",
+    "title": "HOBIBEAR Women's Waterproof Winter Snow Boots Lightweight Warm Faux Fur Lined Mid-Calf Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CCJ61HL8",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 50.39,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B07T84FT3Y",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Stretchy Fashion Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07T84FT3Y",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B07TNYTS85",
+    "brand": "Unspecified",
+    "title": "ALEADER Men's Winter Waterproof Insulated Shell Warm Inner Comfortable Outdoor Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07TNYTS85",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 51.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 80.99
+  },
+  {
+    "asin": "B0DWGFLTM3",
+    "brand": "Unspecified",
+    "title": "Lee Men's Waylon Chukka Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWGFLTM3",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0CLWLFG3V",
+    "brand": "Unspecified",
+    "title": "Columbia Women's Ice Maiden II Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CLWLFG3V",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 82.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0DFCLDQDS",
+    "brand": "Unspecified",
+    "title": "Winter Snow Boots for Women: Waterproof Ankle Warm Fur Lined Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DFCLDQDS",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 32.29,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 37.99
+  },
+  {
+    "asin": "B00DZTUE5O",
+    "brand": "Unspecified",
+    "title": "Lugz mens Convoy Classic 6-inch Chukka Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B00DZTUE5O",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0CLW9VYL7",
+    "brand": "Unspecified",
+    "title": "Columbia Men's Newton Ridge Plus II Waterproof",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CLW9VYL7",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 90.19,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B082VYWWBN",
+    "brand": "Unspecified",
+    "title": "Dr. Martens unisex-adult Embury Leather Chelsea Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B082VYWWBN",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 84,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 140
+  },
+  {
+    "asin": "B0H38578FD",
+    "brand": "Unspecified",
+    "title": "PROJECT CLOUD 100% Genuine Leather Heeled Chelsea Boots Women -Womens Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0H38578FD",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.91,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0012FJV1Q",
+    "brand": "Unspecified",
+    "title": "Georgia Boot Men's Wedge Industrial Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0012FJV1Q",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 135,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 190
+  },
+  {
+    "asin": "B07G372NH2",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Chelsea Ankle Boots Fall Booties Shoes",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07G372NH2",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 42.99
+  },
+  {
+    "asin": "B0CLW517XJ",
+    "brand": "Unspecified",
+    "title": "Columbia Men's Transverse Hike Waterproof",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CLW517XJ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B08GHV7QCP",
+    "brand": "Unspecified",
+    "title": "Hsyooes Snow Boots for Women Winter Boots Waterproof",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08GHV7QCP",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B072Y6VHTZ",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Chunky Heel Knee High Fall Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B072Y6VHTZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 56.99
+  },
+  {
+    "asin": "B07Y3YJFC7",
+    "brand": "Unspecified",
+    "title": "Men's Winter Snow Boots Outdoor Warm Mid Calf Waterproof Durable Boot Non-Slip Warm Climbing Shoes",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07Y3YJFC7",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.99,
+    "audience": "Men",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B07T5D8ZZQ",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Unisex Snow Waterproof Winter Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07T5D8ZZQ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.19,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0BZWXQY21",
+    "brand": "Unspecified",
+    "title": "Under Armour Charged Valsetz Zip",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0BZWXQY21",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 97.56,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 165
+  },
+  {
+    "asin": "B08221MY8C",
+    "brand": "Unspecified",
+    "title": "Sorel Men's Madson ll Chukka Waterproof Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08221MY8C",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 119.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 190
+  },
+  {
+    "asin": "B000NXYYIS",
+    "brand": "Unspecified",
+    "title": "Dr. Martens Women's 1460 W Leather 8 Eye Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B000NXYYIS",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 143.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 180
+  },
+  {
+    "asin": "B01GAHP5BA",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GAHP5BA",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 43.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FCX31YV2",
+    "brand": "Unspecified",
+    "title": "Men's Winter Snow Boots Water Resistant Non Slip Faux Fur Lined",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FCX31YV2",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 56.99
+  },
+  {
+    "asin": "B09Z4MMRBX",
+    "brand": "Unspecified",
+    "title": "Carter's unisex-child New",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B09Z4MMRBX",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 23.98,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 46
+  },
+  {
+    "asin": "B01B5HH4C8",
+    "brand": "Unspecified",
+    "title": "Dr.Scholl's Shoes Women's Brilliance Wide Calf Knee High Boot, Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01B5HH4C8",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 160
+  },
+  {
+    "asin": "B0DWSXRD6Q",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Square Toe Platform Chunky Block Heel Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWSXRD6Q",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 68.99
+  },
+  {
+    "asin": "B0FY4H7C4X",
+    "brand": "Unspecified",
+    "title": "Columbia Men's Newton Ridge Plus II Waterproof Hiking Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FY4H7C4X",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 63.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B01GF1CMEO",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Low Hidden Wedge Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GF1CMEO",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 58.99
+  },
+  {
+    "asin": "B08BC7HHGC",
+    "brand": "Unspecified",
+    "title": "ALEADER Mens Duck Boot | Waterproof Shell | Fur Lined Insulated Winter Snow Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08BC7HHGC",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.98,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0C9Z7XYMS",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Zip Winter Snow Boots Slip on",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0C9Z7XYMS",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 65.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B079RLPD9Q",
+    "brand": "Unspecified",
+    "title": "Dr. Martens Unisex-Adult 1460 Slip Resistant Service Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B079RLPD9Q",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 141.63,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 180
+  },
+  {
+    "asin": "B010LUBJ1C",
+    "brand": "Unspecified",
+    "title": "MUCK Men's Arctic Excursion Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B010LUBJ1C",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 96.51,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 130
+  },
+  {
+    "asin": "B08BCBQVC3",
+    "brand": "Unspecified",
+    "title": "ALEADER Mens Duck Boot | Waterproof Shell | Fur Lined Insulated Winter Snow Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08BCBQVC3",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55.98,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B00CX7TNQA",
+    "brand": "Unspecified",
+    "title": "Carhartt Men's CMF6366 6 Inch Composite Toe Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B00CX7TNQA",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 112.49,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 149.99
+  },
+  {
+    "asin": "B072R32CY5",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Mid Calf Built-in Wallet Pocket Lace up Military Combat Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B072R32CY5",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 35.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 48.99
+  },
+  {
+    "asin": "B0CFCYD1NT",
+    "brand": "Unspecified",
+    "title": "PROJECT CLOUD 100% Genuine Leather Ankle Boots for Women Platform Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CFCYD1NT",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 69.9,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 109.99
+  },
+  {
+    "asin": "B000WG5WR8",
+    "brand": "Unspecified",
+    "title": "MUCK Chore Classic Men's Steel Toe Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B000WG5WR8",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 97.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 145
+  },
+  {
+    "asin": "B0CNJ3ZQQK",
+    "brand": "Unspecified",
+    "title": "KEEN Men's Targhee 4 Mid Height Waterproof Hiking Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CNJ3ZQQK",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 135,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 180
+  },
+  {
+    "asin": "B072N65LSZ",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Wide Calf Flat Tall Knee High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B072N65LSZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 50.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B07VRPP8HV",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Winter Snow Boots Avenue",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07VRPP8HV",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 51.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0CLWSTB16",
+    "brand": "Unspecified",
+    "title": "Columbia Women's Minx Shorty IV",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CLWSTB16",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 90,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B06XTX1S4N",
+    "brand": "Unspecified",
+    "title": "Bruno Marc Men's Classic Chelsea Ankle Dress Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B06XTX1S4N",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B07V5LFBWN",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Waterproof Winter Snow Boots Insulated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07V5LFBWN",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.59,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B08BCCYYJZ",
+    "brand": "Unspecified",
+    "title": "STQ Womens Winter Duck Boots Waterproof Cold Weather Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08BCCYYJZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 48.37,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65.99
+  },
+  {
+    "asin": "B07FTG3GSG",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07FTG3GSG",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "coupon",
+    "couponPercent": 20
+  },
+  {
+    "asin": "B0CCJ6272R",
+    "brand": "Unspecified",
+    "title": "HOBIBEAR Kids Winter Snow Boots Waterproof Outdoor Warm Faux Fur Lined Shoes",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CCJ6272R",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 37.79,
+    "audience": "Kids",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0CLW368ZG",
+    "brand": "Unspecified",
+    "title": "Columbia Women’s Newton Ridge Plus Waterproof Amped",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CLW368ZG",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 82.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B09G2KL5X5",
+    "brand": "Unspecified",
+    "title": "Men's Waterproof Winter Snow Boots Insulated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B09G2KL5X5",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 63.99
+  },
+  {
+    "asin": "B06Y1LH4FM",
+    "brand": "Unspecified",
+    "title": "ARIAT Men's Groundbreaker Wide Square Toe Steel Toe Work Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B06Y1LH4FM",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 149.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 174.95
+  },
+  {
+    "asin": "B0964FX6WZ",
+    "brand": "Unspecified",
+    "title": "ARIAT Men's Hybrid VentTEK Western Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0964FX6WZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 173.64,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 209.95
+  },
+  {
+    "asin": "B0DC52LRT6",
+    "brand": "Unspecified",
+    "title": "Mens Winter Snow Boots Water Resistant Non Slip Faux Fur Lined",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DC52LRT6",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 71.99
+  },
+  {
+    "asin": "B09ZTXXP4G",
+    "brand": "Unspecified",
+    "title": "MORENDL Kids Waterproof Snow Boots Toddler Winter Boots Girl Boy Fur Lined",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B09ZTXXP4G",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 33.99,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 43.99
+  },
+  {
+    "asin": "B07FTHNVGM",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07FTHNVGM",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 65.99,
+    "audience": "Men",
+    "dealType": "coupon",
+    "couponPercent": 20
+  },
+  {
+    "asin": "B0HFB3X2K8",
+    "brand": "Unspecified",
+    "title": "Project Cloud 100% Genuine Leather Snow boots for Women Duck Boots Women",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HFB3X2K8",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.91,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B010LU481U",
+    "brand": "Unspecified",
+    "title": "MUCK Men's Arctic Excursion Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B010LU481U",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 97.5,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 130
+  },
+  {
+    "asin": "B00JLZ83M2",
+    "brand": "Unspecified",
+    "title": "Lucky Brand Women's Basel Ankle Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B00JLZ83M2",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 77.4,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 129
+  },
+  {
+    "asin": "B0H3CRPK7H",
+    "brand": "Unspecified",
+    "title": "Project Cloud 100% Genuine Leather Boots for Women Stylish Womens Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0H3CRPK7H",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.4,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B01GAHPFZG",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Boots Wide Calf Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GAHPFZG",
+    "sourceUrl": "https://www.amazon.com/s?k=boot&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B082VYPMM3",
+    "brand": "Unspecified",
+    "title": "Dr. Martens unisex-adult Embury Leather Chelsea Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B082VYPMM3",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 88.95,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 140
+  },
+  {
+    "asin": "B09D76Q7YG",
+    "brand": "Unspecified",
+    "title": "FamilyFairy Women's Slipper Boots Winter Warm Gift Bootie Indoor Outdoor",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B09D76Q7YG",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 23.74,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 32.95
+  },
+  {
+    "asin": "B0G5BM992S",
+    "brand": "Unspecified",
+    "title": "HEYDUDE Men's Bradley II Classic Pull On Boot | Water Repellent Shoe",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0G5BM992S",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 57,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 94.99
+  },
+  {
+    "asin": "B0D9NZXHYZ",
+    "brand": "Unspecified",
+    "title": "Genuine Suede Mini Boots for Women with Warm Comfort Fur Lining",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0D9NZXHYZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B0B2XTPNWS",
+    "brand": "Unspecified",
+    "title": "Women's Slip on Chelsea Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0B2XTPNWS",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 41.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0GSR8Z9W4",
+    "brand": "Unspecified",
+    "title": "Knee High Boots Women Chunky Fold Over Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0GSR8Z9W4",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75.99
+  },
+  {
+    "asin": "B07N7ML56N",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07N7ML56N",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B00DZTUC60",
+    "brand": "Unspecified",
+    "title": "Lugz mens Convoy Classic 6-inch Chukka Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B00DZTUC60",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0DWSXX7PT",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Square Toe Platform Chunky Block Heel Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWSXX7PT",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 68.99
+  },
+  {
+    "asin": "B08221HD45",
+    "brand": "Unspecified",
+    "title": "Sorel Men's Madson ll Chukka Waterproof Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08221HD45",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 119.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 190
+  },
+  {
+    "asin": "B0964C62TR",
+    "brand": "Unspecified",
+    "title": "ARIAT Men's Hybrid VentTEK Western Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0964C62TR",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 190.47,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 209.95
+  },
+  {
+    "asin": "B08Z4HHLKH",
+    "brand": "Unspecified",
+    "title": "Thorogood Men's American Heritage 6\" Moc Toe, MAXwear Wedge Non-Safety Toe Work Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08Z4HHLKH",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 211.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 278.95
+  },
+  {
+    "asin": "B0B3LZXBJ2",
+    "brand": "Unspecified",
+    "title": "Women's Chunky Platform Chelsea Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0B3LZXBJ2",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B07FTDBN81",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07FTDBN81",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "coupon",
+    "couponPercent": 20
+  },
+  {
+    "asin": "B0CLWSYPNT",
+    "brand": "Unspecified",
+    "title": "Columbia Women's Ice Maiden II Snow Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CLWSYPNT",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 82.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0D78TNGNC",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Chelsea Ankle Boots Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0D78TNGNC",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 36.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B07V9G8YZG",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Military Tactical Work Boots Hiking Side Zip",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07V9G8YZG",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B01AVLBFW4",
+    "brand": "Unspecified",
+    "title": "Carhartt Men's 6” Moc Toe Waterproof Work Boots - Oil-Tanned Leather Boots with FastDry Lining, Dual-Density Rubber Wedge Traction Outsole, EH Rated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01AVLBFW4",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 134.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 179.99
+  },
+  {
+    "asin": "B07G36WFPN",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Chelsea Ankle Boots Fall Booties Shoes",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07G36WFPN",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.19,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 42.99
+  },
+  {
+    "asin": "B081TPSVQZ",
+    "brand": "Unspecified",
+    "title": "Dunes Kobe Lace Up Combat Boots for Women with Block Heel",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B081TPSVQZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FB8N9P33",
+    "brand": "Unspecified",
+    "title": "Vipost Knee High Boots Women Square Toe Chunky Heel Fashion Fall Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FB8N9P33",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B09577BH7Z",
+    "brand": "Unspecified",
+    "title": "Hunter Women's Play Short Rain Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B09577BH7Z",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 93.75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 124.95
+  },
+  {
+    "asin": "B0CCJPNHTL",
+    "brand": "Unspecified",
+    "title": "Erocalli Suede Knee High Boots Fall Tall Slouch Boot for Women Chunky Heel",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CCJPNHTL",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 51.29,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.88
+  },
+  {
+    "asin": "B08X1X3VDJ",
+    "brand": "Unspecified",
+    "title": "ROCKY Code Blue 8\" Public Service Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08X1X3VDJ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 109.5,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 136
+  },
+  {
+    "asin": "B0D5LWX7YF",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Men's Tactical Military Work Boots Side Zipper",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0D5LWX7YF",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 46.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 53.99
+  },
+  {
+    "asin": "B0FC2HHN2P",
+    "brand": "Unspecified",
+    "title": "Vipost 3.35-inch Pointed Toe Chunky Block Knee High Boots for Women Heel",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FC2HHN2P",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 53.99
+  },
+  {
+    "asin": "B0DWT1KVZD",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Square Toe Platform Chunky Block Heel Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWT1KVZD",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 68.99
+  },
+  {
+    "asin": "B07QXSVKKS",
+    "brand": "Unspecified",
+    "title": "Ariat Circuit Patriot Western Boots - Men’s Leather Western Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07QXSVKKS",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 199.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 209.95
+  },
+  {
+    "asin": "B0BDBW71ZJ",
+    "brand": "Unspecified",
+    "title": "MUK LUKS Women's Laurel Short Ankle Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0BDBW71ZJ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 31.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0CLWD9DL1",
+    "brand": "Unspecified",
+    "title": "Columbia Men's Newton Ridge Plus II Waterproof",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CLWD9DL1",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 86.76,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0DWGLDWBQ",
+    "brand": "Unspecified",
+    "title": "Lee Men's Waylon Chukka Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWGLDWBQ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0B84HNMPY",
+    "brand": "Unspecified",
+    "title": "HUK mens Rogue Wave Shoe, High-performance Fishing & Deck Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0B84HNMPY",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 77.4,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B01MU2R2VY",
+    "brand": "Unspecified",
+    "title": "Thorogood American Heritage 8” Moc Toe Work Boots for Men Made with Full-Grain Leather, Soft Toe, Slip-Resistant Wedge Outsole and Comfort Footbed; EH Rated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01MU2R2VY",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 219.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 288.95
+  },
+  {
+    "asin": "B07G27JMNC",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Over The Knee Thigh High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07G27JMNC",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0B8486RL1",
+    "brand": "Unspecified",
+    "title": "HUK mens Rogue Wave Shoe, High-performance Fishing & Deck Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0B8486RL1",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 77,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 110
+  },
+  {
+    "asin": "B0CMC1YG2F",
+    "brand": "Unspecified",
+    "title": "Timberland PRO Men's Gridworks Wedge 6 Inch Moc Soft Toe Waterproof Industrial Work Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CMC1YG2F",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 118.83,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 180
+  },
+  {
+    "asin": "B07QZZGZ7S",
+    "brand": "Unspecified",
+    "title": "ARIAT Rambler Patriot",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B07QZZGZ7S",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 179,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 189.95
+  },
+  {
+    "asin": "B07G5X3DMQ",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Lace Up Combat boots Ankle Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07G5X3DMQ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 37.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 45.99
+  },
+  {
+    "asin": "B08BKM3PZC",
+    "brand": "Unspecified",
+    "title": "Irish Setter Ashby 6\" Mens Soft Toe Work Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08BKM3PZC",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 174.99
+  },
+  {
+    "asin": "B0HBB3WB4D",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Kids Winter Snow Boots Faux Fur Lined",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HBB3WB4D",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 32.99,
+    "audience": "Kids",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B071GRV5H1",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Boots Wide Calf Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B071GRV5H1",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0C8NHD69S",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Womens Comfortable Knee High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0C8NHD69S",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B08KHV4W96",
+    "brand": "Unspecified",
+    "title": "Soda Pilot ~ Women Lug Sole Low Heel Chelsea Fashion Ankle Bootie w/Double Elastic Gore",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B08KHV4W96",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 26,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 39.99
+  },
+  {
+    "asin": "B0DNPHMNKK",
+    "brand": "Unspecified",
+    "title": "SOREL Women's Out N About lV Classic Waterproof Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DNPHMNKK",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 61.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 130
+  },
+  {
+    "asin": "B0BNW77H6L",
+    "brand": "Unspecified",
+    "title": "CUSHIONAIRE Hip 100% Genuine Leather Suede Cozy Ankle Boots for Women",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0BNW77H6L",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 49.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.98
+  },
+  {
+    "asin": "B01LB2TNCQ",
+    "brand": "Unspecified",
+    "title": "Ariat Men's Groundbreaker Wide Square Toe Work Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01LB2TNCQ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 156.61,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 164.95
+  },
+  {
+    "asin": "B0CBTFR5P6",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Waterproof Winter Snow Boots for Women",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CBTFR5P6",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 56.99
+  },
+  {
+    "asin": "B0DWSYZL5K",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Square Toe Platform Chunky Block Heel Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DWSYZL5K",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 68.99
+  },
+  {
+    "asin": "B01GAHPLB4",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GAHPLB4",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 43.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0C9ZR7JTM",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Ankle Boots Lace Up Combat Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0C9ZR7JTM",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 36.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 42.99
+  },
+  {
+    "asin": "B0HC7Y9C6K",
+    "brand": "Unspecified",
+    "title": "The Children's Place unisex-child And Toddler Tall Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0HC7Y9C6K",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 23.48,
+    "audience": "Unisex",
+    "dealType": "reference-price",
+    "referencePrice": 46.95
+  },
+  {
+    "asin": "B0CCJ5PYYZ",
+    "brand": "Unspecified",
+    "title": "HOBIBEAR Women's Waterproof Winter Snow Boots Lightweight Warm Faux Fur Lined Mid-Calf Booties",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CCJ5PYYZ",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 52.19,
+    "audience": "Women",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0D4LXKQM2",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's High Stiletto Knee High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0D4LXKQM2",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FBGF9XKL",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women Platform Round Toe Knee High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0FBGF9XKL",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 41.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B07QYWFLJ7",
+    "brand": "Unspecified",
+    "title": "Ariat Circuit Patriot Western Boots - Men’s Leather Western Boot",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B07QYWFLJ7",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 129.83,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 209.95
+  },
+  {
+    "asin": "B082Z18K2H",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Over the Knee High Riding Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B082Z18K2H",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B01GAIF4SI",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Riding Combat Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GAIF4SI",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 54.99
+  },
+  {
+    "asin": "B00TEFBB0K",
+    "brand": "Unspecified",
+    "title": "Thorogood American Heritage 6\" Steel Safety Moc Toe Work Boot for Men, Durable Leather, Slip-Resistant Outsole, ASTM Rated",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B00TEFBB0K",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 219.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 288.95
+  },
+  {
+    "asin": "B0GT1TNTKF",
+    "brand": "Unspecified",
+    "title": "Blowfish Malibu Women's Venice 2 Boot, Moto Boots for Women",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0GT1TNTKF",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 69.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 99.99
+  },
+  {
+    "asin": "B0DNMXGQZ9",
+    "brand": "Unspecified",
+    "title": "NORTIV 8 Waterproof Steel Toe Work Boots for Men",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DNMXGQZ9",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "limited-time"
+  },
+  {
+    "asin": "B0DX2LZSDN",
+    "brand": "Unspecified",
+    "title": "Clarks Women's Adalynn Hope Knee-High Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0DX2LZSDN",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 91.08,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 180
+  },
+  {
+    "asin": "B0GHTXCST7",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Mid Calf Riding Banana Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0GHTXCST7",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 27.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 49.99
+  },
+  {
+    "asin": "B01GAHPGC8",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Knee High Boots Wide Calf Tall Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B01GAHPGC8",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 47.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0895DMX76",
+    "brand": "Unspecified",
+    "title": "Bruno Marc Men's Chukka Dress Boots Casual Shoes",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0895DMX76",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 39.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 52.99
+  },
+  {
+    "asin": "B06XTW21W5",
+    "brand": "Unspecified",
+    "title": "Bruno Marc Men's Classic Chelsea Ankle Dress Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B06XTW21W5",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 42.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 55.99
+  },
+  {
+    "asin": "B0CLWKHSC5",
+    "brand": "Unspecified",
+    "title": "Columbia Men's Fairbanks Mid Hiking Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CLWKHSC5",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 90,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B0D78NVRHV",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Women's Thigh High Low Block Heel Knee Boots",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0D78NVRHV",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 44.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0CHS8S7JL",
+    "brand": "Unspecified",
+    "title": "DREAM PAIRS Womens Knee High Combat Boots Platform Heels",
+    "category": "Boots",
+    "productUrl": "https://www.amazon.com/dp/B0CHS8S7JL",
+    "sourceUrl": "https://www.amazon.com/s?k=boots&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 46.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B09YBJ6DTN",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09YBJ6DTN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B07B41S34Q",
+    "brand": "New Balance",
+    "title": "Men's 608 V5 Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B41S34Q",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0CT61WPXY",
+    "brand": "Nike",
+    "title": "Women's Initiator Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CT61WPXY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0CKMNMKX7",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMNMKX7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B014GNKBZ0",
+    "brand": "Skechers",
+    "title": "Women's D'Lites Fresh Start Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B014GNKBZ0",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 48.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 78
+  },
+  {
+    "asin": "B0FWB33H2N",
+    "brand": "adidas",
+    "title": "Men's Daily 4.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FWB33H2N",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 43.81,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B098F462JJ",
+    "brand": "Nike",
+    "title": "mens Court Vision Lo Nn Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B098F462JJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 68,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0CCPYK6XY",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CCPYK6XY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0F336GD4B",
+    "brand": "adidas",
+    "title": "Women's Cloudfoam Flex Slounge Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F336GD4B",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 45.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F33BZHRY",
+    "brand": "adidas",
+    "title": "Women's Barreda Low",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F33BZHRY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 53,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B093QLRXBQ",
+    "brand": "New Balance",
+    "title": "Women's 574 Core Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B093QLRXBQ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 74.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 99.99
+  },
+  {
+    "asin": "B0CM82TL5D",
+    "brand": "adidas",
+    "title": "Women's Run 70s 2.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CM82TL5D",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0CKMC9372",
+    "brand": "adidas",
+    "title": "Men's Advantage 2.0 Casual Tennis Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CKMC9372",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0F2FTSJXC",
+    "brand": "adidas",
+    "title": "Women's Streettalk Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F2FTSJXC",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 44.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0CKMC1J3H",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 7.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMC1J3H",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 35,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0F2FC4HX8",
+    "brand": "adidas",
+    "title": "Men's Grand Court 3.0",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F2FC4HX8",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 39,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0F4XCK198",
+    "brand": "adidas",
+    "title": "Women's Cloudfoam Cuxxion Lounge Shoe",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4XCK198",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 29.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 60
+  },
+  {
+    "asin": "B0F4MB3LMP",
+    "brand": "Brooks",
+    "title": "Women’s Hyperion 3 Neutral Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F4MB3LMP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 74.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 139.95
+  },
+  {
+    "asin": "B09H3P735J",
+    "brand": "New Balance",
+    "title": "Men's Fresh Foam Arishi V4 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B09H3P735J",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 56.24,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 74.99
+  },
+  {
+    "asin": "B0F1WSSZV2",
+    "brand": "adidas",
+    "title": "Women's Response 2 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F1WSSZV2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0058MJR4A",
+    "brand": "Nike",
+    "title": "Air Max Torch 4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0058MJR4A",
+    "sourceUrl": "https://www.amazon.com/s?k=sneaker&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 69.06,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0C2JYLPBW",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0C2JYLPBW",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.38,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B09YBQK6ZB",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09YBQK6ZB",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0B89H61L5",
+    "brand": "New Balance",
+    "title": "Women's 327",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0B89H61L5",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 79.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 104.99
+  },
+  {
+    "asin": "B07B3SDXXL",
+    "brand": "New Balance",
+    "title": "Men's 608 V5 Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B3SDXXL",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B09XRCT74L",
+    "brand": "New Balance",
+    "title": "Women's 515 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B09XRCT74L",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0CKMQZLDP",
+    "brand": "adidas",
+    "title": "Women's VL Court 3.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMQZLDP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 59.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B07B3W5F7J",
+    "brand": "New Balance",
+    "title": "Men's 608 V5 Cross Trainer",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B07B3W5F7J",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B08DXQ1RVZ",
+    "brand": "GUESS",
+    "title": "Women's Loven Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B08DXQ1RVZ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 34.97,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4H2HYYP",
+    "brand": "New Balance",
+    "title": "Men's 515",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4H2HYYP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 55.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0BZXBDSP2",
+    "brand": "Under Armour",
+    "title": "Men's Charged Surge 4 Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BZXBDSP2",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 38.99,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B07TJ9TQP1",
+    "brand": "Nike",
+    "title": "Women's Air Max Excee Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B07TJ9TQP1",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 75,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0BWTDFGBF",
+    "brand": "Nike",
+    "title": "Women's Court Legacy Lift Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0BWTDFGBF",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 76,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 95
+  },
+  {
+    "asin": "B0CKMP2SDN",
+    "brand": "adidas",
+    "title": "Women's VL Court Bold Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMP2SDN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 60,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 80
+  },
+  {
+    "asin": "B0CM882J7B",
+    "brand": "adidas",
+    "title": "Women's Run 70s 2.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CM882J7B",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 42,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0FWBH5YDD",
+    "brand": "adidas",
+    "title": "Women's Runfalcon 6",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWBH5YDD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 33,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0DPLPRY5C",
+    "brand": "ASICS",
+    "title": "Men's Gel-Excite 11 Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DPLPRY5C",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 64.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0DZWHZ8FN",
+    "brand": "Nike",
+    "title": "Men's Run Defy Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DZWHZ8FN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 49.97,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B0F4G7VY3V",
+    "brand": "New Balance",
+    "title": "Men's 080 Court",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F4G7VY3V",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 61.08,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 79.99
+  },
+  {
+    "asin": "B0F12MKNPD",
+    "brand": "Nike",
+    "title": "Women's Revolution 8 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0F12MKNPD",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=1",
+    "observedDate": "2026-12-06",
+    "price": 52.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 75
+  },
+  {
+    "asin": "B0BX4CMJY7",
+    "brand": "Nike",
+    "title": "Men's Run Swift 3 Road Running Shoes",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0BX4CMJY7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 63.75,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 85
+  },
+  {
+    "asin": "B0CPRZPB7Y",
+    "brand": "adidas",
+    "title": "Men's X_PLR Path Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CPRZPB7Y",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 36,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 65
+  },
+  {
+    "asin": "B06XSMJNPY",
+    "brand": "Nike",
+    "title": "Air Max Torch 4",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B06XSMJNPY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 74.99,
+    "audience": "Not specified",
+    "dealType": "reference-price",
+    "referencePrice": 100
+  },
+  {
+    "asin": "B0DVZSDTW7",
+    "brand": "Nike",
+    "title": "Women's Bella 7 Training/Workout Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0DVZSDTW7",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 67.5,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 90
+  },
+  {
+    "asin": "B0F4LLHXWJ",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam 410 V9",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0F4LLHXWJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 59.98,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 69.99
+  },
+  {
+    "asin": "B095YW4BCB",
+    "brand": "New Balance",
+    "title": "Men's 574 V3 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B095YW4BCB",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 74.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 99.99
+  },
+  {
+    "asin": "B0DM3DBGHZ",
+    "brand": "Brooks",
+    "title": "Women's Adrenaline GTS 25 Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DM3DBGHZ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 109.95,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 154.95
+  },
+  {
+    "asin": "B000OCT68Q",
+    "brand": "Reebok",
+    "title": "Princess Sneakers for Women, Comfortable Walking or Tennis Womens Shoes",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B000OCT68Q",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 45,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 60
+  },
+  {
+    "asin": "B0CKMCCYSJ",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 7.0 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCCYSJ",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 35,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0F4WJCJCN",
+    "brand": "adidas",
+    "title": "Mens Dropset 4 Training Sneakers Shoes - Black",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0F4WJCJCN",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 115.95,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 145
+  },
+  {
+    "asin": "B0B69J4HFY",
+    "brand": "Cole Haan",
+    "title": "Men's Grand Crosscourt Traveler Sneaker",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0B69J4HFY",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 91.62,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 120
+  },
+  {
+    "asin": "B0DYJNYP79",
+    "brand": "ALLSWIFIT",
+    "title": "Women's Slip On Walking Shoes Running Sneakers",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B0DYJNYP79",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 53.99,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 59.99
+  },
+  {
+    "asin": "B0FJRVMXTK",
+    "brand": "Unspecified",
+    "title": "Barefoot Shoes Women Casual Sneakers,Wide Toe Box Shoe Women Zero Drop Shoe",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0FJRVMXTK",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 28.49,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 29.99
+  },
+  {
+    "asin": "B07RM7VCRT",
+    "brand": "New Balance",
+    "title": "Women's Fresh Foam Roav Running Shoe",
+    "category": "Running",
+    "productUrl": "https://www.amazon.com/dp/B07RM7VCRT",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 72,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 89.99
+  },
+  {
+    "asin": "B0CKMCYL9M",
+    "brand": "adidas",
+    "title": "Men's Advantage 2.0 Casual Tennis Shoes",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0CKMCYL9M",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 55,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0FWB9VWVP",
+    "brand": "adidas",
+    "title": "Men's Lite Racer Adapt 8.0",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FWB9VWVP",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 56,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 70
+  },
+  {
+    "asin": "B0DDTVQ11R",
+    "brand": "PUMA",
+    "title": "Men's Club 5v5 Sneakers",
+    "category": "Sneakers",
+    "productUrl": "https://www.amazon.com/dp/B0DDTVQ11R",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 75.84,
+    "audience": "Men",
+    "dealType": "reference-price",
+    "referencePrice": 83
+  },
+  {
+    "asin": "B0FY3MZZQF",
+    "brand": "New Balance",
+    "title": "Womens 515v3 Slip Resistant Outsole",
+    "category": "Everyday",
+    "productUrl": "https://www.amazon.com/dp/B0FY3MZZQF",
+    "sourceUrl": "https://www.amazon.com/s?k=sneakers&rh=p_n_deal_type%3A23566065011&page=2",
+    "observedDate": "2026-12-06",
+    "price": 69.63,
+    "audience": "Women",
+    "dealType": "reference-price",
+    "referencePrice": 84.99
   }
 ];
