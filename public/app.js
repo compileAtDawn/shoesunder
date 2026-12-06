@@ -97,16 +97,19 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   </a>`;
 }
 
+function todayLink() {
+  const count = picksForDate().length;
+  return `<a class="today-link" href="/today" data-link><strong>View today’s picks</strong>
+    ${count ? `<span class="today-link-count">${count} ${count === 1 ? 'pair' : 'pairs'}</span>` : ''}</a>`;
+}
+
 function catalogIntro(state) {
   const category = ['Running', 'Outdoor', 'Everyday'].includes(state.category) ? `${state.category} shoes` : state.category;
   const brand = state.brand === 'Unspecified' ? null : state.brand;
-  const scope = brand && brand !== category ? [brand, category?.toLowerCase() ?? 'shoes'].join(' ') : category;
+  const scope = brand && category && brand !== category ? `${brand} ${category.toLowerCase()}` : brand ?? category;
   const title = state.budget ? `${scope ?? 'Shoes'} under $${state.budget}` : scope ?? 'Shoe deals';
-  const count = picksForDate().length;
-  return `<section class="catalog-intro wrap"><h1>${brand ? brandIcon(brand) + ' ' : ''}${escapeHtml(title)}</h1>
-    <a class="today-link" href="/today" data-link><strong>Today’s picks</strong>
-      ${count ? `<span class="today-link-count">${count} ${count === 1 ? 'pair' : 'pairs'}</span>` : ''}
-      <span class="today-link-arrow" aria-hidden="true">→</span></a></section>`;
+  return `<section class="catalog-intro wrap"><h1${scope || state.budget ? '' : ' class="sr-only"'}>${brand ? brandIcon(brand) + ' ' : ''}${escapeHtml(title)}</h1>
+    ${scope || state.budget ? todayLink() : ''}</section>`;
 }
 
 function timerTiles(now) {
@@ -215,7 +218,7 @@ function catalog(state, home, animate = false) {
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(state).map(material => ({value:material,label:material}))], state.material, state, 'material')}
   </div></div>
-  <div class="results-line"><p class="results-summary">${summary}</p><div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
+  <div class="results-line">${state.brand && state.brand !== 'Unspecified' || state.category || state.budget ? '' : todayLink()}<p class="results-summary">${summary}</p><div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
   ${filtered.length ? `<div class="product-grid">${filtered.map(p=>productCard(p,stateUrl(state), { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><span aria-hidden="true">✳</span><h3>No deals found</h3><p>Try another size, color, material, or category.</p><a href="/" data-link class="button primary-button">Browse all deals ↗</a></div>`}
   </section>`;
 }
