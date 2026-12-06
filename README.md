@@ -48,7 +48,15 @@ Tests cover combined filters, budget thresholds, route and query state, direct p
 
 The catalog has a short introduction for each budget or category. Its Today’s Picks link opens `/today`, a curated shortlist of eight observed shoe offers. Four curated editions rotate at 00:00 UTC, and the page shows a countdown to the next selection. Edit the ASIN editions in `public/todays-picks.js` to change the featured shoes; keep valid deals with images. The rotation changes the selection, not the observed prices or offer dates. Filters are encoded in the URL, so results can be bookmarked or shared. All listed products have an observed offer; `/deals` is an alias for the full listing. Product pages display the offer basis and link to Amazon to confirm current terms. Listing cards show color, while product pages show recorded sizes as compact cells. Gray cells are gaps within the recorded size range, not a live stock check. Opening a product briefly slides the shoe into place with a faint trail, without changing its size. Holding a shoe image enlarges its image tile in place; releasing or scrolling restores it.
 
+### Brands
+
+The Brand filter uses the brands recorded on listed deals and supports shareable URLs such as `/?brand=new+balance`. Products without a recorded brand are grouped under “Brand not listed.” The catalog heading shows the selected brand and its monochrome logo when available.
+
+The adidas, Nike, New Balance, Under Armour, PUMA, and Reebok marks come from [Simple Icons 16.0.0](https://www.npmjs.com/package/simple-icons/v/16.0.0). The remaining artwork comes from [Skechers](https://www.skechers.com/on/demandware.static/Sites-USSkechers-Site/-/default/dw8753ae16/images/logo.svg) and the Wikimedia Commons files for [Crocs](https://commons.wikimedia.org/wiki/File:Crocs_wordmark.svg), [Brooks](https://commons.wikimedia.org/wiki/File:Brooks_Sports_201x_logo.svg), and [ASICS](https://commons.wikimedia.org/wiki/File:Asics_Logo.svg).
+
 ### Themes
+
+Additional marks come from [Simple Icons for Peloton](https://www.npmjs.com/package/simple-icons/v/16.0.0) and Wikimedia Commons for [Columbia](https://commons.wikimedia.org/wiki/File:Columbia_Sportswear_Co_logo.svg), [GUESS](https://commons.wikimedia.org/wiki/File:Guess_logo.svg), and [On](https://commons.wikimedia.org/wiki/File:On-cloud-logo-white-background.svg).
 
 Use the Theme control in the header to choose Coral, Blue, Teal, Forest, or Violet. The choice applies to the catalog, Today's Picks, and product pages, and is saved for later visits. Catalog and product surfaces stay white and cool gray so the photographed shoes sit naturally on the page. The Today's Picks callout and panel use a soft tint of the selected accent. Coral is the default.
 

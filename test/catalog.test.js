@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { products as sourceProducts } from '../public/catalog-source.js';
 import { productName } from '../public/product-name.js';
 import { parseCard } from '../scripts/collect-amazon.js';
-import { audiences, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
+import { audiences, brands, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
 
 const state = url => readState(new URL(url, 'http://localhost'));
 
@@ -72,10 +72,10 @@ test('every listing contains deals and filters combine', () => {
   assert.ok(filtered.every(p => p.category === 'Boots' && p.audience === 'Women' && p.price < 50));
 });
 
-test('URL state retains audience, search, category and sort', () => {
-  const original = { budget: 100, category: 'Crocs', audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
+test('URL state retains brand, audience, search, category and sort', () => {
+  const original = { budget: 100, category: 'Crocs', brand: 'Crocs', audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
   const url = stateUrl(original);
-  assert.equal(url, '/100?category=crocs&audience=kids&q=clog&sort=price-desc');
+  assert.equal(url, '/100?category=crocs&brand=crocs&audience=kids&q=clog&sort=price-desc');
   assert.deepEqual(state(url), { path: '/100', ...original });
   const found = filterProducts(state(url));
   assert.ok(found.every(p => p.deal && p.category === 'Crocs' && p.audience === 'Kids' && p.name.toLowerCase().includes('clog')));
@@ -84,6 +84,22 @@ test('URL state retains audience, search, category and sort', () => {
   const lightning = filterProducts(state('/?lightning=1'));
   assert.ok(lightning.length > 0);
   assert.ok(lightning.every(p => p.discountPercent > 40));
+});
+
+test('brand filter includes every listed brand and combines with the other filters', () => {
+  const all = filterProducts(state('/deals'));
+  assert.deepEqual(new Set(brands), new Set(all.map(p => p.brand)));
+  for (const brand of ['New Balance', 'Unspecified', "Dr.Scholl's SHOES"]) {
+    const chosen = state('/deals?brand=' + encodeURIComponent(brand.toUpperCase()));
+    assert.equal(chosen.brand, brand);
+    assert.deepEqual(state(stateUrl(chosen)), chosen);
+    assert.deepEqual(filterProducts(chosen), all.filter(p => p.brand === brand));
+  }
+  const baseline = state('/50?category=sneakers&audience=women&sort=price-asc');
+  const expected = filterProducts(baseline).filter(p => p.brand === 'adidas');
+  assert.ok(expected.length);
+  assert.deepEqual(filterProducts({ ...baseline, brand: 'adidas' }), expected);
+  assert.equal(state('/?brand=unknown-test-brand').brand, null);
 });
 
 test('size, color and material filters retain URL state and combine', () => {

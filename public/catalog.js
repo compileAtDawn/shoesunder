@@ -56,6 +56,8 @@ export const products = sourceProducts.map(source => ({
   deal: Boolean(source.dealType)
 }));
 const displayed = products.filter(product => product.deal && product.image);
+const brandByKey = new Map(displayed.map(p => [p.brand.trim().toLowerCase(), p.brand.trim()]));
+export const brands = [...brandByKey.values()].sort((a, b) => a.localeCompare(b, 'en'));
 export const shoeSizes = [...new Set(displayed.flatMap(product => product.sizes.map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
 export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
 export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
@@ -69,6 +71,7 @@ export function readState(location) {
   const state = {
     path,
     budget,
+    brand: brandByKey.get(params.get('brand')?.trim().toLowerCase()) ?? null,
     category: categories.find(c => c.toLowerCase() === requestedCategory?.toLowerCase()) || null,
     audience: params.get('audience')?.toLowerCase() === 'not specified'
       ? 'Unisex'
@@ -91,6 +94,7 @@ export function filterProducts(state) {
   let result = products.filter(p =>
     (!state.budget || (p.price !== null && p.price < state.budget)) &&
     (!state.category || p.category === state.category) &&
+    (!state.brand || p.brand.trim().toLowerCase() === state.brand.toLowerCase()) &&
     p.deal && Boolean(p.image) &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
@@ -129,6 +133,7 @@ export function stateUrl(state) {
   else if (state.deals) path = '/deals';
   const params = new URLSearchParams();
   if (state.budget && state.category) params.set('category', state.category.toLowerCase());
+  if (state.brand) params.set('brand', state.brand.toLowerCase());
   if (state.audience) params.set('audience', state.audience.toLowerCase());
   if (state.size) params.set('size', state.size);
   if (state.color) params.set('color', state.color.toLowerCase());

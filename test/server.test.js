@@ -65,6 +65,12 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.doesNotMatch(home, /class="hero wrap"/);
     assert.match(home, /class="catalog-intro wrap"/);
     assert.match(home, /<h1>Shoe deals<\/h1>/);
+    assert.doesNotMatch(home, /<h1><img class="title-mark"/);
+    globalThis.location = new URL('http://localhost/?brand=adidas');
+    listeners.get('popstate')();
+    const branded = elements.get('#app').innerHTML;
+    assert.match(branded, /<h1><img class="title-mark" src="\/assets\/brands\/adidas\.svg" alt=""> adidas shoes<\/h1>/);
+    assert.doesNotMatch(branded, /<h3><img class="title-mark"/);
     assert.match(home, /class="today-link" href="\/today" data-link/);
     assert.ok(home.includes(`<span class="today-link-count">${picksForDate().length} pairs</span>`));
     assert.match(home, /<strong>Today’s picks<\/strong>/);
@@ -73,6 +79,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.doesNotMatch(home, /id="lightning-filter"|Lightning deals|Over 40% off/);
     assert.match(home, /% off list price/);
     assert.match(home, /id="audience-filter"/);
+    assert.match(home, /<details class="filter-menu" id="brand-filter">/);
     assert.match(home, /id="size-filter"/);
     assert.match(home, /id="color-filter"/);
     assert.match(home, /id="material-filter"/);
