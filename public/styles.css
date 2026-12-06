@@ -469,13 +469,13 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
   --fold-time: 140ms;
   --fold-ease: cubic-bezier(.2, .75, .25, 1);
   z-index: 0;
-  filter: drop-shadow(0 1px 2px rgb(24 32 47 / 11%));
+  filter: none;
   transition: z-index 0s linear var(--fold-time);
 }
 .header-controls .filter-menu summary {
   position: relative;
-  border: 0;
-  transition: transform 130ms ease, box-shadow 130ms ease, background-color 130ms ease;
+  border: 1px solid var(--su-control-border);
+  transition: border-color 130ms ease, background-color 130ms ease;
 }
 .header-controls .filter-menu summary:active {
   box-shadow: inset 0 1px 5px rgb(24 32 47 / 15%);
@@ -568,10 +568,10 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
-.results-line .results-summary { margin: 0; }
+.results-line .results-summary { margin: 0; font-variant-numeric: tabular-nums; }
 .results-actions { display: flex; align-items: center; gap: 8px; }
 #price-sort .filter-label { display: none; }
 #price-sort summary { min-height: 36px; padding-inline: 12px; }
@@ -599,6 +599,7 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
   text-underline-offset: 3px;
   white-space: nowrap;
 }
+.clear-filters-placeholder { visibility: hidden; }
 .clear-filters:hover { color: var(--su-tone-d45c46); }
 .clear-filters:focus-visible { outline: 2px solid var(--su-accent); outline-offset: 3px; }
 .shop-section.is-entering .empty-state { animation: results-enter 180ms ease-out both; }
@@ -631,7 +632,7 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
   to { transform: none; }
 }
 @keyframes clear-link-enter {
-  from { opacity: 0; transform: translateY(-3px); }
+  from { opacity: 0; }
   to { opacity: 1; transform: none; }
 }
 .detail-facts div > span {
@@ -759,6 +760,8 @@ body, body *, body [contenteditable] {
 .results-line .results-actions { margin-inline-start: auto; }
 @media (max-width: 740px) {
   .results-line { flex-wrap: wrap; gap: 8px; }
+}
+@media (max-width: 900px) {
   .results-line > .today-link .today-link-count { display: none; }
 }
 .catalog-intro h1, .picks-lead h1 { margin: 0; font: 650 clamp(28px,3vw,36px)/1.15 Nunito,"Segoe UI",sans-serif; letter-spacing: -.025em; }
@@ -1029,10 +1032,34 @@ body, body *, body [contenteditable] {
   .results-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .results-line > .today-link { justify-self: start; }
   .results-line .results-summary { justify-self: end; }
-  .catalog-search { width: 100%; max-width: 12rem; margin-inline-start: 0; }
+  .catalog-search { grid-column: 1 / -1; width: 100%; max-width: none; margin-inline-start: 0; }
   .catalog-search input { font-size: 16px; }
   .results-line .results-actions { justify-self: end; }
 }
-@media (max-width: 390px) {
-  .results-line .results-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 10rem; }
+
+.coupon-filter input { margin: 0; accent-color: var(--su-accent-ink); }
+
+.shop-section:has(> .results-reset) { padding-top: 0; margin-top: 0; }
+/* Align search, filters, and sort controls to the same height. */
+.header-controls .filter-menu summary,
+#price-sort summary,
+.results-actions .discount-sort-button,
+.results-line > .today-link,
+.catalog-search { min-height: 36px; }
+.header-controls .filter-menu summary strong,
+.results-actions .discount-sort-button { font-weight: 650; }
+
+.results-reset {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 24px;
+}
+@media (max-width: 740px) {
+  .results-line .results-actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: none;
+  }
 }

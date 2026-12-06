@@ -300,7 +300,9 @@ function catalog(state, listing, animate = false) {
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(filterScope).map(material => ({value:material,label:material}))], state.material, state, 'material')}
   </div></div>
-  <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p>${catalogSearch(state.query, filtered)}<div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button><button type="button" class="discount-sort-button${state.includeCoupons ? ' active' : ''}" data-link data-href="${escapeHtml(stateUrl({ ...state, includeCoupons: !state.includeCoupons }))}" aria-pressed="${state.includeCoupons}" aria-label="Include coupon-only offers">Include coupons</button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
+  <div class="results-reset">${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}</div>
+  <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p>${catalogSearch(state.query, filtered)}<div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button><label class="discount-sort-button coupon-filter"><input type="checkbox" name="include-coupons"${state.includeCoupons ? ' checked' : ''}> Include coupons</label></div></div>
+
   ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
   ${pagination(page, pageCount)}
   </section>`;
@@ -486,6 +488,10 @@ document.addEventListener('input', event => {
 });
 document.addEventListener('change', event => {
   if (event.target.matches?.('.brand-choice input')) applyBrandChoices(event.target.closest('#brand-filter'));
+  if (event.target.matches?.('.coupon-filter input')) {
+    navigate(stateUrl({ ...readState(location), includeCoupons: event.target.checked }));
+    document.querySelector('.coupon-filter input')?.focus({ preventScroll: true });
+  }
 });
 document.addEventListener('submit', event => {
   if (!event.target.matches('.catalog-search')) return;
