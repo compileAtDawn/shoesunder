@@ -339,7 +339,40 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
 .header-controls .filter-menu summary { min-height: 40px; padding-inline: 8px; }
 .header-controls .filter-menu summary strong { font-size: 11px; }
 #brand-filter .filter-options { max-height: min(315px, 45vh); }
-#size-filter .filter-options a { gap: 8px; }
+#size-filter .filter-options {
+  display: grid;
+  width: min(232px, calc(100vw - 32px));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+#size-filter .filter-options > a:first-child { grid-column: 1 / -1; }
+.size-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--su-text-subtle);
+  font-size: 12px;
+  line-height: 1.35;
+}
+#size-filter .size-choice a {
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#size-filter .size-choice a > span,
+#size-filter .size-choice a[hidden],
+#size-filter .size-choice:not(.is-expanded) .size-fits { display: none; }
+#size-filter .size-choice.is-expanded {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+}
+#size-filter [aria-expanded="true"], #size-filter .size-fits { background: var(--su-surface-hover); border-radius: 7px; }
+#size-filter .size-fits { display: flex; flex-wrap: wrap; padding: 2px; }
+#size-filter .size-fits a { min-height: 30px; padding-inline: 6px; font-size: 11px; }
 #brand-filter summary .catalog-icon { width: 20px; }
 #brand-filter summary .title-mark { display: block; }
 @media (max-width: 740px) {

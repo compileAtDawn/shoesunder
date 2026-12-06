@@ -16,6 +16,9 @@ const colorFamily = value => {
   return match ? colorAliases[match[1].toLowerCase()] ?? match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() : 'Other';
 };
 const numericSize = value => /^(\d{1,2}(?:\.\d)?)(?:\s|$)/.exec(value)?.[1] ?? null;
+const sizeWidths = ['Narrow', 'Wide', 'X-Wide', 'XX-Wide'];
+const widthSize = value => /^(\d{1,2}(?:\.\d)?) (Narrow|Wide|X-Wide|XX-Wide)$/.exec(value);
+const exactSize = value => widthSize(value) ? value : numericSize(value) && `${numericSize(value)} Standard`;
 
 export function audienceFromTitle(title) {
   const text = title.toLowerCase();
@@ -76,7 +79,7 @@ export function readState(location) {
     audience: params.get('audience')?.toLowerCase() === 'not specified'
       ? 'Unisex'
       : audiences.find(a => a.toLowerCase() === params.get('audience')?.toLowerCase()) || null,
-    size: shoeSizes.find(size => size === params.get('size')) || null,
+    size: params.get('size') || null,
     color: colors.find(color => color.toLowerCase() === params.get('color')?.toLowerCase()) || null,
     material: materials.find(material => material.toLowerCase() === params.get('material')?.toLowerCase()) || null,
     lightning: params.get('lightning') === '1',
@@ -84,7 +87,7 @@ export function readState(location) {
     deals: path === '/deals' || params.get('deals') === '1',
     sort: ['featured','price-asc','price-desc','discount-asc','discount-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
   };
-  if (state.size && !availableSizes(state).includes(state.size)) state.size = null;
+  if (state.size && !sizeOptions(state).some(option => option.value === state.size)) state.size = null;
   if (state.material && !availableMaterials(state).includes(state.material)) state.material = null;
   return state;
 }
@@ -98,7 +101,7 @@ export function filterProducts(state) {
     p.deal && Boolean(p.image) &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
-    (!state.size || p.sizes.some(size => numericSize(size) === state.size)) &&
+    (!state.size || p.sizes.some(size => exactSize(size) === state.size || numericSize(size) === state.size)) &&
     (!state.color || p.colorGroup === state.color) &&
     (!state.material || p.materials.includes(state.material)) &&
     (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q) ||
@@ -119,6 +122,23 @@ export function availableSizes(state) {
   return [...new Set(filterProducts({ ...state, size: null })
     .flatMap(product => product.sizes.map(numericSize).filter(Boolean)))]
     .sort((a, b) => Number(a) - Number(b));
+}
+
+export function sizeOptions(state) {
+  const sizes = filterProducts({ ...state, size: null }).flatMap(product => product.sizes);
+  const sortSizes = values => [...new Set(values)].sort((a, b) => Number(a) - Number(b));
+  const options = sortSizes(sizes.map(numericSize).filter(Boolean))
+    .map(size => ({ value: size, label: size }));
+  const variants = new Set(sizes.map(exactSize).filter(Boolean));
+  for (const width of ['Standard', ...sizeWidths]) {
+    const label = { 'X-Wide': 'Extra wide', 'XX-Wide': 'Double extra wide' }[width] ?? width;
+    const fitShort = { Standard: 'S', Narrow: 'N', Wide: 'W', 'X-Wide': 'XW', 'XX-Wide': 'XXW' }[width];
+    const numbers = options.filter(option => variants.has(`${option.value} ${width}`)).map(option => option.value);
+    options.push(...numbers.map(size => ({
+      value: `${size} ${width}`, label: `${size} ${label.toLowerCase()}`, fitSize: size, fitShort
+    })));
+  }
+  return options;
 }
 
 export function availableMaterials(state) {

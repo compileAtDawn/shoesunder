@@ -1,4 +1,4 @@
-import { budgets, brands, categories, audiences, availableSizes, availableMaterials, colors, products, readState, filterProducts, stateUrl } from './catalog.js';
+import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
@@ -187,15 +187,22 @@ function filterMenu(id, label, options, selected, state, key, neutralLabel = nul
   const active = options.find(option => option.value === selected) ?? options[0];
   const shown = neutralLabel && active === options[0] ? neutralLabel : active.label;
   const summaryLabel = neutralLabel ? ` aria-label="${escapeHtml(label)} sort: ${escapeHtml(active.label)}"` : '';
-  const links = options.map(option => {
+  const renderOption = option => {
     const current = option.value === selected;
     const href = escapeHtml(stateUrl({ ...state, [key]: option.value }));
     const section = option.section ? `<p class="filter-section">${escapeHtml(option.section)}</p>` : '';
+    const sizeStep = option.fitSize ? ` data-fit-size="${option.fitSize}" aria-label="${escapeHtml(option.label)}" title="${escapeHtml(option.label)}" hidden` :
+      key === 'size' && option.value ? ` data-size-number="${option.value}" aria-expanded="false"` : '';
     const content = option.swatch
       ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${option.swatch}"></span><span class="sr-only">${escapeHtml(option.label)}</span>`
-      : `${catalogIcon(option.icon)}${escapeHtml(option.label)}<span aria-hidden="true">${current ? '✓' : ''}</span>`;
-    return `${section}<a href="${href}" data-link${option.swatch ? ` class="color-choice" title="${escapeHtml(option.label)}"` : ''}${current ? ' aria-current="true"' : ''}>${content}</a>`;
-  }).join('');
+      : `${catalogIcon(option.icon)}${escapeHtml(option.fitShort ?? option.label)}<span aria-hidden="true">${current ? '✓' : ''}</span>`;
+    return `${section}<a href="${href}" data-link${sizeStep}${option.swatch ? ` class="color-choice" title="${escapeHtml(option.label)}"` : ''}${current ? ' aria-current="true"' : ''}>${content}</a>`;
+  };
+  const links = key === 'size' ? options.filter(option => !option.fitSize).map(option => {
+    if (!option.value) return renderOption(option) + '<p class="size-hint">Tap a size for all widths. Hold to choose a width.</p>';
+    const fits = options.filter(fit => fit.fitSize === option.value).map(renderOption).join('');
+    return `<div class="size-choice">${renderOption(option)}<div class="size-fits">${fits}</div></div>`;
+  }).join('') : options.map(renderOption).join('');
   const selectedIcon = active.icon && (active.value !== null || key === 'audience') ? ' data-selected' : '';
   return `<details class="filter-menu" id="${id}"><summary${summaryLabel}${selectedIcon}>${active.swatch ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${active.swatch}"></span>` : catalogIcon(active.icon)}<span class="filter-label">${label}</span><strong${active.swatch ? ' class="sr-only"' : ''}><span class="filter-full">${escapeHtml(shown)}</span><span class="filter-compact">${escapeHtml(active.compactLabel ?? shown)}</span></strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
 }
@@ -214,7 +221,7 @@ function catalog(state, home, animate = false) {
     ${filterMenu('category-filter', 'Category', categoryOptions, state.category, state, 'category')}
     ${filterMenu('audience-filter', 'For', audienceOptions, state.audience, state, 'audience')}
     ${filterMenu('brand-filter', 'Brand', brandOptions, state.brand, state, 'brand')}
-    ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size'}, ...availableSizes(state).map(size => ({value:size,label:size}))], state.size, state, 'size')}
+    ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size'}, ...sizeOptions(state)], state.size, state, 'size')}
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(state).map(material => ({value:material,label:material}))], state.material, state, 'material')}
   </div></div>
@@ -391,6 +398,7 @@ document.addEventListener('touchend', e => {
 });
 document.addEventListener('touchcancel', clearPress, { passive: true });
 document.addEventListener('pointerdown', e => {
+  startSizeHold(e);
   if (e.pointerType === 'touch' || e.button !== 0 || e.isPrimary === false) return;
   const target = holdTarget(e.target);
   if (target) startPress('pointer', e.pointerId, e.clientX, e.clientY, target);
@@ -400,6 +408,8 @@ document.addEventListener('pointermove', e => {
   if (!activePress.zoomed && Math.hypot(e.clientX - activePress.x, e.clientY - activePress.y) > 12) clearPress();
 });
 document.addEventListener('pointerout', e => {
+  const size = e.target.closest?.('[data-size-number]');
+  if (size && !size.contains(e.relatedTarget)) cancelSizeHold();
   if (photoTooltip) {
     const icon = e.target.closest?.('.photo-attributes [data-help]');
     if (icon && !icon.contains(e.relatedTarget)) hidePhotoTooltip();
@@ -407,19 +417,50 @@ document.addEventListener('pointerout', e => {
   if (activePress?.source === 'pointer' && !activePress.zoomed && e.pointerId === activePress.id && e.target === activePress.target) clearPress();
 });
 window.addEventListener('pointerup', e => {
+  cancelSizeHold();
   if (activePress?.source === 'pointer' && e.pointerId === activePress.id) clearPress();
 });
 window.addEventListener('pointercancel', e => {
+  cancelSizeHold();
   if (activePress?.source === 'pointer' && e.pointerId === activePress.id) clearPress();
 });
-window.addEventListener('blur', clearPress);
+window.addEventListener('blur', () => { cancelSizeHold(); clearPress(); });
 window.addEventListener('scroll', clearPress, { passive: true });
 document.addEventListener('contextmenu', e => {
+  if (e.target.closest?.('[data-size-number]') && window.matchMedia?.('(pointer: coarse)').matches) e.preventDefault();
   if (holdTarget(e.target) && (activePress?.source === 'touch' || window.matchMedia?.('(pointer: coarse)').matches)) e.preventDefault();
 });
 document.addEventListener('dragstart', e => {
   if (holdTarget(e.target)) e.preventDefault();
 });
+
+function showSizeStep(menu, number = '', focus = false) {
+  const panel = menu.querySelector('.filter-options');
+  for (const choice of panel.querySelectorAll('.size-choice')) {
+    const open = choice.firstElementChild.dataset.sizeNumber === number;
+    choice.classList.toggle('is-expanded', open);
+    choice.firstElementChild.setAttribute('aria-expanded', String(open));
+    for (const fit of choice.querySelectorAll('[data-fit-size]')) fit.hidden = !open;
+    if (open && focus) choice.querySelector('[data-fit-size]')?.focus({ preventScroll: true });
+  }
+}
+
+let sizeHoldTimer;
+let heldSize;
+function cancelSizeHold() {
+  clearTimeout(sizeHoldTimer);
+}
+
+function startSizeHold(e) {
+  heldSize = null;
+  const size = e.target.closest?.('[data-size-number]');
+  if (!size || e.button !== 0) return;
+  sizeHoldTimer = setTimeout(() => {
+    if (!size.isConnected || !size.closest('.filter-menu').open) return;
+    heldSize = size;
+    showSizeStep(size.closest('.filter-menu'), size.dataset.sizeNumber);
+  }, 400);
+}
 
 document.addEventListener('click', e => {
   if (blockedCardClick) {
@@ -429,6 +470,11 @@ document.addEventListener('click', e => {
       e.preventDefault();
       return;
     }
+  }
+  if (heldSize && e.detail > 0) {
+    heldSize = null;
+    e.preventDefault();
+    return;
   }
   for (const menu of document.querySelectorAll?.('.filter-menu[open]') ?? []) {
     if (!menu.contains(e.target)) menu.open = false;
@@ -460,6 +506,7 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('toggle', e => {
+  if (e.target.id === 'size-filter' && !e.target.open) showSizeStep(e.target);
   if (!e.target.matches?.('.filter-menu[open]')) return;
   for (const menu of document.querySelectorAll('.filter-menu[open]')) {
     if (menu !== e.target) menu.open = false;
@@ -474,10 +521,16 @@ document.addEventListener('error', e => {
 }, true);
 document.addEventListener('load', e => settleDetailImage(e.target), true);
 document.addEventListener('keydown', e => {
+  const size = e.target.closest?.('[data-size-number]');
+  if (size && e.key === 'ArrowRight') {
+    showSizeStep(size.closest('.filter-menu'), size.dataset.sizeNumber, true);
+    e.preventDefault();
+    return;
+  }
   if (e.key === 'Escape') hidePhotoTooltip();
   const menu = e.target?.closest?.('.filter-menu[open]');
   if (menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
-    const options = [...menu.querySelectorAll('.filter-options a')];
+    const options = [...menu.querySelectorAll('.filter-options a:not([hidden])')];
     const index = options.indexOf(document.activeElement);
     const next = e.key === 'Home' ? 0 : e.key === 'End' ? options.length - 1 : (index + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
     options[next]?.focus();
