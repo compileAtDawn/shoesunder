@@ -19,7 +19,7 @@
       "ink": "#18202f",
       "canvas": "#f7f8fb",
       "surface": "#ffffff",
-      "coral": "#ef7a65"
+      "coral": "#b44735"
     },
     "typography": {
       "body": "DM Sans",
@@ -64,12 +64,26 @@
     },
     {
       "area": "catalog introduction and featured picks",
-      "choice": "Keep the catalog introduction compact and put the curated picks on a pale coral panel with white cards. Show a restrained three-tile flip countdown to a real daily selection rotation. Use a small animated callout in the catalog to make the picks easy to find, while respecting reduced motion.",
+      "choice": "Keep the catalog introduction compact and put the curated picks on a soft accent-tinted panel with white cards. Show a restrained three-tile flip countdown to a real daily selection rotation. Use a small animated callout in the catalog to make the picks easy to find, while respecting reduced motion.",
       "references": []
     },
     {
       "area": "theme architecture",
-      "choice": "Keep the current light palette as default. Define color tokens in public/theme.css and let components, the logo, browser chrome, and favicon follow the selected palette.",
+      "choice": "Keep color tokens in public/theme.css and let components, the logo, browser chrome, and favicon follow the selected palette.",
+      "references": []
+    },
+    {
+      "area": "shopper color themes",
+      "choice": "Offer Coral, Blue, Teal, Forest, and Violet accents in a compact header menu. Keep white and cool-gray catalog and product backgrounds and dark text in every theme so product photos remain consistent. Tint only the Today's Picks callout and panel. Save the shopper's choice across routes and visits; Coral is the default.",
+      "references": [
+        "https://21st.dev/%40zweiundeins/components/theme-switch",
+        "https://www.nngroup.com/articles/color-enhance-design/",
+        "https://www.w3.org/TR/WCAG22/#contrast-minimum"
+      ]
+    },
+    {
+      "area": "product detail title",
+      "choice": "Show the product name without an added trailing dot.",
       "references": []
     }
   ],

@@ -2,6 +2,7 @@ import { products as sourceProducts } from './catalog-source.js';
 import { productImages } from './catalog-images.js';
 import { productMetadata } from './catalog-metadata.js';
 import { materialTypes, materialsInText } from './materials.js';
+import { productName } from './product-name.js';
 
 export const budgets = [10, 25, 50, 100, 150];
 export const categories = ['Sneakers', 'Running', 'Everyday', 'Slides', 'Outdoor', 'Boots', 'Crocs'];
@@ -34,7 +35,7 @@ export const products = sourceProducts.map(source => ({
   slug: source.asin.toLowerCase(),
   brand: source.brand,
   title: source.title,
-  name: source.brand === 'Unspecified' ? source.title : `${source.brand} ${source.title}`,
+  name: productName(source),
   category: source.category,
   price: Number.isFinite(source.price) ? source.price : null,
   productUrl: source.productUrl,
@@ -96,7 +97,8 @@ export function filterProducts(state) {
     (!state.size || p.sizes.some(size => numericSize(size) === state.size)) &&
     (!state.color || p.colorGroup === state.color) &&
     (!state.material || p.materials.includes(state.material)) &&
-    (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q))
+    (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q) ||
+      `${p.brand} ${p.title} ${p.category} ${p.asin}`.toLowerCase().includes(q))
   );
   if (state.sort === 'price-asc') result = result.sort((a,b) =>
     a.price === null ? (b.price === null ? 0 : 1) : b.price === null ? -1 : a.price - b.price);

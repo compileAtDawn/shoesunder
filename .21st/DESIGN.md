@@ -25,7 +25,7 @@ Generated from project sources at 2026-12-06T04:06:33.179Z.
 
 ## Tokens
 
-- Ink: `#18202f`; canvas: `#f7f8fb`; surface: `#ffffff`; coral accent: `#ef7a65`.
+- Ink: `#18202f`; canvas: `#f7f8fb`; surface: `#ffffff`; coral default accent: `#b44735`.
 - Body: DM Sans; display: Nunito.
 
 ## Constraints
@@ -43,3 +43,4 @@ Generated from project sources at 2026-12-06T04:06:33.179Z.
 ## Decisions
 
 - Use restrained CSS motion on the existing native controls, with hover effects limited to fine pointers. References: [Animated Dropdown](https://21st.dev/@Shatlyk1011/components/animated-dropdown), [Filter Chip](https://21st.dev/@alexander-rukin/components/chip), and [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button).
+- Keep white and cool-gray catalog and product backgrounds across Coral, Blue, Teal, Forest, and Violet themes. Tint the Today's Picks callout and panel with the selected accent. Coral is the default. Product detail titles do not add a trailing dot.

@@ -2,6 +2,7 @@ import { cp, mkdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { audiences, categories, products } from '../public/catalog.js';
 import { products as sourceProducts } from '../public/catalog-source.js';
+import { productName } from '../public/product-name.js';
 
 const amazonUrl = value => {
   try {
@@ -46,10 +47,12 @@ for (const [index, source] of sourceProducts.entries()) {
   }
   slugs.add(product.slug);
   if (product.brand !== source.brand || product.title !== source.title ||
-      product.name !== (source.brand === 'Unspecified' ? source.title : `${source.brand} ${source.title}`) ||
       product.productUrl !== source.productUrl || product.sourceUrl !== source.sourceUrl ||
       product.observedDate !== source.observedDate) {
     throw new Error(`Mapped product ${index} does not preserve source fields`);
+  }
+  if (!product.name.trim() || product.name !== productName(source)) {
+    throw new Error(`Mapped product ${source.asin} has an invalid display name`);
   }
   if (source.price != null && (!Number.isFinite(source.price) || source.price <= 0)) {
     throw new Error(`Source record ${index} has an invalid price`);

@@ -124,4 +124,138 @@
   --su-tone-ffffffa8: #ffffffa8;
 }
 
-/* Add a named palette as :root[data-theme="name"] { ... } below. */
+/* All themes share one white and cool-gray foundation so product photos stay consistent. */
+:root {
+  --su-brand: #e76c58;
+  --su-brand-wordmark: #a94634;
+  --su-accent: #b44735;
+  --su-accent-hover: #973929;
+  --su-accent-border: #c45a46;
+  --su-accent-ink: #a94634;
+  --su-surface: #fff;
+  --su-on-dark: #fff;
+  --su-canvas: #f7f8fb;
+  --su-ink: #18202f;
+  --su-footer: #17212f;
+  --su-accent-soft: #f1f3f6;
+  --su-picks-panel: #fbece6;
+  --su-picks-border: #efcfc3;
+  --su-today-hover: #f8e2d9;
+  --su-control-border: #dce2e8;
+  --su-rule: #e6e9ed;
+  --su-input-border: #dfe3e8;
+  --su-text-muted: #697585;
+  --su-text-subtle: #657180;
+  --su-surface-hover: #f2f4f7;
+  --su-surface-warm: #f8f9fb;
+  --su-tone-3e413c: #303a44;
+  --su-tone-4e655c38: #18202f24;
+  --su-tone-4f6358: #526170;
+  --su-tone-694d48: #596575;
+  --su-tone-696455: #5f6975;
+  --su-tone-6d6670: #626e7b;
+  --su-tone-775f59: #596575;
+
+  --su-tone-9c3527: var(--su-accent-ink);
+  --su-tone-9c4d3e: var(--su-accent-ink);
+  --su-tone-a64430: var(--su-accent-ink);
+  --su-tone-cb5b49: var(--su-accent);
+  --su-tone-d45c46: var(--su-accent);
+  --su-tone-d46a57: var(--su-accent);
+  --su-tone-d86d5a: var(--su-accent-ink);
+  --su-tone-d9624b: var(--su-accent);
+  --su-tone-e5896b: var(--su-accent);
+  --su-tone-e76c5840: #18202f24;
+  --su-tone-e97d67: var(--su-accent);
+  --su-tone-ec7966: var(--su-accent-ink);
+  --su-tone-ec806b: var(--su-accent);
+  --su-tone-ed806b: var(--su-accent);
+  --su-tone-ee806a: var(--su-accent);
+  --su-tone-eeaa96: var(--su-accent-border);
+  --su-tone-ef7a65: var(--su-accent-ink);
+  --su-tone-ef7e6c: var(--su-accent-ink);
+  --su-tone-f2806b: var(--su-accent);
+  --su-tone-f37c66: var(--su-accent-ink);
+  --su-tone-a5c3ba: var(--su-accent);
+  --su-tone-ddbd65: var(--su-accent);
+  --su-tone-bcacd8: var(--su-accent);
+  --su-tone-9bb09d: var(--su-accent);
+
+  --su-tone-d9e6ed: #e8edf2;
+  --su-tone-f8d9cf: #edf0f3;
+  --su-tone-f5e6ab: #e7ebf0;
+  --su-tone-dde7d1: #eff1f4;
+  --su-tone-e6dcec: #e9edf1;
+  --su-tone-f2e9e2: #eff1f4;
+  --su-tone-e7edf0: #e9edf1;
+  --su-tone-edf0e3: #f1f3f5;
+  --su-tone-f5ecdf: #e9edf1;
+  --su-tone-eee9f2: #f0f2f5;
+  --su-tone-ede9e3: #eff1f4;
+  --su-tone-dce8dd: #e9edf1;
+  --su-tone-c8ddcb: #dfe5ea;
+  --su-tone-f9e8df: #edf0f4;
+  --su-tone-f9d6c6: #dfe5eb;
+  --su-tone-f9d5c9: #e1e6ec;
+  --su-tone-f9d2c5: #dfe5eb;
+  --su-tone-ffebe4: #f3f5f7;
+  --su-tone-fff1ec: #f3f5f7;
+  --su-tone-fff4ec: #f5f6f8;
+  --su-tone-fff4ef: #f5f6f8;
+  --su-tone-f0d4ca: #d5dce4;
+  --su-tone-f3c6b6: #cbd4de;
+  --su-tone-f4d9cf: #d9dfe6;
+  --su-tone-f7f1e7: #f0f2f5;
+  --su-tone-e9dbd5: #d8dfe6;
+  --su-tone-9b766842: #18202f24;
+  --su-tone-b57e713b: #18202f24;
+  --su-tone-fff3d4: #fff;
+}
+
+:root[data-theme="blue"] {
+  --su-brand: #3479c5;
+  --su-brand-wordmark: #24569b;
+  --su-accent: #245ba7;
+  --su-accent-hover: #1c4c8f;
+  --su-accent-border: #3978be;
+  --su-accent-ink: #24569b;
+  --su-picks-panel: #eaf1fb;
+  --su-picks-border: #c7d9ef;
+  --su-today-hover: #dfeafa;
+}
+
+:root[data-theme="teal"] {
+  --su-brand: #168d8c;
+  --su-brand-wordmark: #076a70;
+  --su-accent: #087176;
+  --su-accent-hover: #065b60;
+  --su-accent-border: #168d8c;
+  --su-accent-ink: #075e64;
+  --su-picks-panel: #e7f4f1;
+  --su-picks-border: #bdded8;
+  --su-today-hover: #d9eeea;
+}
+
+:root[data-theme="forest"] {
+  --su-brand: #3e936b;
+  --su-brand-wordmark: #226548;
+  --su-accent: #276b4d;
+  --su-accent-hover: #20593f;
+  --su-accent-border: #438964;
+  --su-accent-ink: #226548;
+  --su-picks-panel: #eaf3ec;
+  --su-picks-border: #c7decf;
+  --su-today-hover: #e0eee4;
+}
+
+:root[data-theme="violet"] {
+  --su-brand: #9d63b3;
+  --su-brand-wordmark: #77428f;
+  --su-accent: #79418e;
+  --su-accent-hover: #633477;
+  --su-accent-border: #9d63b3;
+  --su-accent-ink: #713b85;
+  --su-picks-panel: #f3ebf7;
+  --su-picks-border: #decae8;
+  --su-today-hover: #ecdef3;
+}

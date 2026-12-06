@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { products as sourceProducts } from '../public/catalog-source.js';
+import { productName } from '../public/product-name.js';
+import { parseCard } from '../scripts/collect-amazon.js';
 import { audiences, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
 
 const state = url => readState(new URL(url, 'http://localhost'));
@@ -13,16 +15,44 @@ test('catalog preserves source identity and calculates evidence-based discounts'
   for (const [i, source] of sourceProducts.entries()) {
     const product = products[i];
     assert.equal(product.slug, source.asin.toLowerCase());
+    assert.equal(product.title, source.title);
+    assert.equal(product.name, productName(source));
     assert.equal(product.price, source.price ?? null);
     assert.equal(product.sourceUrl, source.sourceUrl);
     assert.equal(product.deal, Boolean(source.dealType));
     assert.ok(audiences.includes(product.audience));
-    assert.doesNotMatch(product.name, /blu[ -]?ray|dvd|shoe trees?|shoe dryers?|boot dryers?|fracture boots?|cam walker|massager|compression recovery boots?/i);
+    assert.doesNotMatch(product.title, /blu[ -]?ray|dvd|shoe trees?|shoe dryers?|boot dryers?|fracture boots?|cam walker|massager|compression recovery boots?/i);
     if (product.deal) assert.ok(Number.isFinite(product.price));
     if (source.referencePrice) {
       assert.ok(source.referencePrice > source.price);
       assert.equal(product.discountPercent, Math.round((1 - source.price / source.referencePrice) * 100));
     } else assert.equal(product.discountPercent, null);
+  }
+});
+
+test('new Amazon records get display names while keeping their original titles', () => {
+  const examples = [
+    ['adidas', "Women's VL Court 3.0 Sneakers", 'Sneakers', 'adidas VL Court 3.0'],
+    ['Nike', "Unisex Kids’ Flex Runner 4 Running Shoes - Boys Girls Toddlers & Baby Sneakers", 'Running', 'Nike Flex Runner 4'],
+    ['ASICS', 'Men’s GT-2000 14 Running Shoe', 'Running', 'ASICS GT-2000 14'],
+    ['Crocs', 'Unisex-Adult Crocs Classic Clog', 'Crocs', 'Crocs Classic Clog'],
+    ['adidas', 'Adilette Shower Slides for Men and Women', 'Slides', 'adidas Adilette Shower'],
+    ['Merrell', "Girls’ Moab Speed 2 Low Waterproof (Little Kid/Big Kid)", 'Outdoor', 'Merrell Moab Speed 2 Low Waterproof'],
+    ['Unspecified', 'Dr. Martens unisex-adult Embury Leather Chelsea Boot', 'Boots', 'Dr. Martens Embury Leather Chelsea'],
+    ['Unspecified', 'Unisex Sneakers', 'Sneakers', 'Style B000000001'],
+  ];
+  for (const [brand, title, category, expected] of examples) {
+    const card = `<div data-cy="title-recipe"><h2 class="s-line-clamp-1">${brand}</h2><h2 class="a-text-normal">${title}</h2></div>`;
+    const record = parseCard(card, 'B000000001', category, 'https://www.amazon.com/s?k=shoe', '2026-12-06');
+    assert.equal(productName(record), expected);
+    assert.equal(record.title, title);
+  }
+});
+
+test('search finds a model by its display name or its original Amazon title', () => {
+  for (const query of ['adidas VL Court 3.0', "adidas Women's VL Court 3.0 Sneakers"]) {
+    const matches = filterProducts({ ...state('/'), query });
+    assert.ok(matches.some(p => p.name === 'adidas VL Court 3.0' && p.category === 'Sneakers' && p.audience === 'Women'));
   }
 });
 

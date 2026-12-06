@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
   <meta name="description" content="Browse observed shoe deals by price, category, and audience. See percent off when Amazon lists a reference price; confirm current terms on Amazon.">
   <title>ShoesUnder — Observed Shoe Deals</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <script src="/theme.js?v=1"></script>
-  <link rel="stylesheet" href="/theme.css?v=1">
-  <link rel="stylesheet" href="/styles.css?v=63">
-  <script type="module" src="/app.js?v=33"></script>
+  <script src="/theme.js?v=3"></script>
+  <link rel="stylesheet" href="/theme.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=72">
+  <script type="module" src="/app.js?v=39"></script>
 </head>
 <body>
   <div class="notice">Observed shoe deals and coupons. Check current price and offer terms on Amazon.</div>
@@ -18,6 +18,7 @@
     <div class="header-inner wrap">
       <a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a>
       <div class="header-controls" id="header-controls"></div>
+      <details class="theme-picker" id="theme-picker"><summary><span class="theme-picker-dot" aria-hidden="true"></span><span class="theme-picker-label">Theme: <strong id="theme-current">Coral</strong></span></summary><div class="theme-options" role="group" aria-label="Color themes"><button type="button" data-theme-choice="default" aria-pressed="true"><span class="theme-choice-swatch theme-swatch-coral" aria-hidden="true"></span><span class="theme-choice-name">Coral</span><span class="theme-choice-check" aria-hidden="true">✓</span></button><button type="button" data-theme-choice="blue" aria-pressed="false"><span class="theme-choice-swatch theme-swatch-blue" aria-hidden="true"></span><span class="theme-choice-name">Blue</span><span class="theme-choice-check" aria-hidden="true"></span></button><button type="button" data-theme-choice="teal" aria-pressed="false"><span class="theme-choice-swatch theme-swatch-teal" aria-hidden="true"></span><span class="theme-choice-name">Teal</span><span class="theme-choice-check" aria-hidden="true"></span></button><button type="button" data-theme-choice="forest" aria-pressed="false"><span class="theme-choice-swatch theme-swatch-forest" aria-hidden="true"></span><span class="theme-choice-name">Forest</span><span class="theme-choice-check" aria-hidden="true"></span></button><button type="button" data-theme-choice="violet" aria-pressed="false"><span class="theme-choice-swatch theme-swatch-violet" aria-hidden="true"></span><span class="theme-choice-name">Violet</span><span class="theme-choice-check" aria-hidden="true"></span></button></div></details>
     </div>
   </header>
   <main id="app"></main>
