@@ -2,12 +2,17 @@ import { budgets, brands, categories, audiences, availableSizes, availableMateri
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
+import { colorSwatches, colorwaySwatch } from './colorway.js';
 
 const app = document.querySelector('#app');
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const priceText = p => p.price === null ? 'Price unavailable' : `${money(p.price)} · Observed on ${p.observedDate}`;
-const priceMarkup = p => p.price === null ? '<strong>Price unavailable</strong>' : `<strong>${money(p.price)}</strong>${p.referencePrice ? `<s>${money(p.referencePrice)}</s>` : ''}<span>Observed on ${escapeHtml(p.observedDate)}</span>`;
+const priceText = p => p.price === null ? 'Price unavailable' : money(p.price);
+const observationText = p => p.price === null ? '' : `Observed on ${p.observedDate}`;
+function priceMarkup(p, observation = observationText(p)) {
+  const reference = p.price !== null && p.referencePrice ? `<s>${money(p.referencePrice)}</s>` : '';
+  return `<strong>${priceText(p)}</strong>${reference}${observation ? `<span>${escapeHtml(observation)}</span>` : ''}`;
+}
 const offerLabel = p => p.discountPercent !== null ? `${p.discountPercent}% off list price` : p.couponPercent ? `${p.couponPercent}% coupon` : 'Limited time deal';
 const offerNote = p => p.discountPercent !== null ? `Compared with Amazon's listed $${p.referencePrice} reference price` : p.couponPercent ? 'Coupon may need to be applied on Amazon' : 'Limited time deal shown on Amazon';
 const placeholder = () => '<span role="img" aria-label="Product image unavailable">Product image unavailable</span>';
@@ -64,19 +69,31 @@ function startPress(source, id, x, y, target) {
   activePress = press;
 }
 
-function productCard(p, returnUrl, featured = false) {
+function photoAttributes(p) {
+  const swatch = colorwaySwatch(p.color);
+  const colorHelp = p.color?.trim().replace(/\s*\/\s*/g, ' / ') || 'Color not listed';
+  return `<div class="product-classification photo-attributes" aria-hidden="true">
+    <span data-help="Category · ${escapeHtml(p.category)}">${catalogIcon(categoryIcons[p.category])}</span>
+    <span data-help="${escapeHtml(colorHelp)}"><span class="color-swatch"${swatch ? ` style="--swatch:${swatch.background}"` : ''}></span></span>
+    <span data-help="Audience · ${escapeHtml(p.audience)}">${catalogIcon(audienceIcons[p.audience])}</span>
+  </div>`;
+}
+
+function productCard(p, returnUrl, { featured = false, catalogTile = false } = {}) {
   const href = `/shoe/${p.slug}?from=${encodeURIComponent(returnUrl)}`;
   const metadata = p.color;
   const audience = escapeHtml(p.audience);
   const category = escapeHtml(p.category);
-  return `<a class="product-card${featured ? ' picks-card' : ''}" href="${href}" data-link aria-label="View ${escapeHtml(p.name)}, ${category}, ${audience}, ${escapeHtml(priceText(p))}">
-    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offerLabel(p))}</span></div>
+  const observation = catalogTile ? '' : observationText(p);
+  const price = `<div class="price">${priceMarkup(p, observation)}</div>`;
+  return `<a class="product-card${featured ? ' picks-card' : ''}" href="${href}" data-link aria-label="View ${escapeHtml(p.name)}, ${category}, ${audience}, ${metadata ? escapeHtml(metadata) + ', ' : ''}${priceText(p)}${observation ? ' · ' + escapeHtml(observation) : ''}">
+    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offerLabel(p))}</span>${catalogTile ? photoAttributes(p) : ''}</div>
     <div class="product-info"><div>
-      <div class="eyebrow product-classification">
-        <span class="product-category">${catalogIcon(categoryIcons[p.category])}${category}</span>
-        <span class="product-audience">${catalogIcon(audienceIcons[p.audience])}${audience}</span>
-      </div>
-      <h3>${escapeHtml(p.name)}</h3>${metadata ? `<p class="product-meta">${escapeHtml(metadata)}</p>` : ''}</div>${featured ? `<div class="picks-card-bottom"><div class="price">${priceMarkup(p)}</div><span class="picks-card-action" aria-hidden="true">See shoe ↗</span></div>` : `<div class="price">${priceMarkup(p)}</div>`}</div>
+      ${catalogTile ? '' : `<div class="eyebrow product-classification">
+        <span class="product-category" title="${category}">${catalogIcon(categoryIcons[p.category])}<span class="classification-label">${category}</span></span>
+        <span class="product-audience" title="${audience}">${catalogIcon(audienceIcons[p.audience])}<span class="classification-label">${audience}</span></span>
+      </div>`}
+      <h3>${escapeHtml(p.name)}</h3>${!catalogTile && metadata ? `<p class="product-meta">${escapeHtml(metadata)}</p>` : ''}</div>${featured ? `<div class="picks-card-bottom">${price}<span class="picks-card-action" aria-hidden="true">See shoe ↗</span></div>` : price}</div>
   </a>`;
 }
 
@@ -106,7 +123,7 @@ function picksPage() {
     <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
       ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
       </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
-      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, true)).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
+      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
     </div>
   </section>`;
 }
@@ -147,9 +164,11 @@ for (const product of products) {
   const brand = product.brand.trim().toLowerCase();
   brandDealCounts.set(brand, (brandDealCounts.get(brand) ?? 0) + 1);
 }
-const popularBrands = brands.filter(brand => brandMarks.has(brand.toLowerCase()))
+const rankedBrands = brands.filter(brand => brandMarks.has(brand.toLowerCase()))
   .sort((a, b) => brandDealCounts.get(b.toLowerCase()) - brandDealCounts.get(a.toLowerCase()))
   .slice(0, 5);
+const featuredBrands = new Set(['asics', 'reebok', 'steve madden']);
+const popularBrands = brands.filter(brand => rankedBrands.includes(brand) || featuredBrands.has(brand.toLowerCase()));
 const otherBrands = brands.filter(brand => brand !== 'Unspecified' && !popularBrands.includes(brand));
 if (brands.includes('Unspecified')) otherBrands.push('Unspecified');
 const brandOptions = [{ value: null, label: 'All brands' }, ...[popularBrands, otherBrands].flatMap((group, groupIndex) =>
@@ -169,10 +188,13 @@ function filterMenu(id, label, options, selected, state, key, neutralLabel = nul
     const current = option.value === selected;
     const href = escapeHtml(stateUrl({ ...state, [key]: option.value }));
     const section = option.section ? `<p class="filter-section">${escapeHtml(option.section)}</p>` : '';
-    return `${section}<a href="${href}" data-link${current ? ' aria-current="true"' : ''}>${catalogIcon(option.icon)}${escapeHtml(option.label)}<span aria-hidden="true">${current ? '✓' : ''}</span></a>`;
+    const content = option.swatch
+      ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${option.swatch}"></span><span class="sr-only">${escapeHtml(option.label)}</span>`
+      : `${catalogIcon(option.icon)}${escapeHtml(option.label)}<span aria-hidden="true">${current ? '✓' : ''}</span>`;
+    return `${section}<a href="${href}" data-link${option.swatch ? ` class="color-choice" title="${escapeHtml(option.label)}"` : ''}${current ? ' aria-current="true"' : ''}>${content}</a>`;
   }).join('');
   const selectedIcon = active.icon && (active.value !== null || key === 'audience') ? ' data-selected' : '';
-  return `<details class="filter-menu" id="${id}"><summary${summaryLabel}${selectedIcon}>${catalogIcon(active.icon)}<span class="filter-label">${label}</span><strong><span class="filter-full">${escapeHtml(shown)}</span><span class="filter-compact">${escapeHtml(active.compactLabel ?? shown)}</span></strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
+  return `<details class="filter-menu" id="${id}"><summary${summaryLabel}${selectedIcon}>${active.swatch ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${active.swatch}"></span>` : catalogIcon(active.icon)}<span class="filter-label">${label}</span><strong${active.swatch ? ' class="sr-only"' : ''}><span class="filter-full">${escapeHtml(shown)}</span><span class="filter-compact">${escapeHtml(active.compactLabel ?? shown)}</span></strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
 }
 
 function catalog(state, home, animate = false) {
@@ -190,11 +212,11 @@ function catalog(state, home, animate = false) {
     ${filterMenu('audience-filter', 'For', audienceOptions, state.audience, state, 'audience')}
     ${filterMenu('brand-filter', 'Brand', brandOptions, state.brand, state, 'brand')}
     ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size'}, ...availableSizes(state).map(size => ({value:size,label:size}))], state.size, state, 'size')}
-    ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color}))], state.color, state, 'color')}
+    ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(state).map(material => ({value:material,label:material}))], state.material, state, 'material')}
   </div></div>
   <div class="results-line"><p class="results-summary">${summary}</p><div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : ''}</div></div>
-  ${filtered.length ? `<div class="product-grid">${filtered.map(p=>productCard(p,stateUrl(state))).join('')}</div>` : `<div class="empty-state"><span aria-hidden="true">✳</span><h3>No deals found</h3><p>Try another size, color, material, or category.</p><a href="/" data-link class="button primary-button">Browse all deals ↗</a></div>`}
+  ${filtered.length ? `<div class="product-grid">${filtered.map(p=>productCard(p,stateUrl(state), { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><span aria-hidden="true">✳</span><h3>No deals found</h3><p>Try another size, color, material, or category.</p><a href="/" data-link class="button primary-button">Browse all deals ↗</a></div>`}
   </section>`;
 }
 
@@ -262,11 +284,27 @@ function settleDetailImage(image) {
   if (image?.matches?.('.detail-art img') && !image.closest?.('.detail.is-opening')) image.classList.add('is-settling');
 }
 
+function refreshFilterToolbar(header, toolbar, selectedMenu) {
+  // Keep the selected panel attached so it can fold shut while the results update.
+  for (const next of toolbar.querySelectorAll('.filter-menu')) {
+    if (next.id === selectedMenu.id) {
+      selectedMenu.querySelector('summary').replaceWith(next.querySelector('summary'));
+      selectedMenu.querySelector('.filter-options').replaceChildren(...next.querySelector('.filter-options').childNodes);
+      selectedMenu.open = false;
+    } else {
+      header.querySelector(`#${next.id}`).replaceWith(next);
+    }
+  }
+  toolbar.remove();
+}
+
 function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, highlightFilter = null, revealClear = false } = {}) {
   clearPress();
+  hidePhotoTooltip();
   const state = readState(location);
   const headerControls = document.querySelector('#header-controls');
-  headerControls?.replaceChildren?.();
+  const selectedMenu = highlightFilter && headerControls?.querySelector?.(`#${highlightFilter}[open]`);
+  if (!selectedMenu) headerControls?.replaceChildren?.();
   if (state.path.startsWith('/shoe/')) {
     app.innerHTML = productDetail(decodeURIComponent(state.path.split('/')[2] || ''));
     if (openingDetail) {
@@ -289,8 +327,9 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     document.title = state.path==='/' && !location.search ? 'ShoesUnder — Browse shoes' : 'Shop shoes | ShoesUnder';
     const home = state.path==='/' && !location.search;
     app.innerHTML = catalog(state, home, animateCatalog);
-    const toolbar = document.querySelector('.toolbar');
-    if (toolbar) headerControls?.append?.(toolbar);
+    const toolbar = app.querySelector?.('.toolbar');
+    if (selectedMenu) refreshFilterToolbar(headerControls, toolbar, selectedMenu);
+    else if (toolbar) headerControls?.append?.(toolbar);
     if (highlightFilter) document.getElementById?.(highlightFilter)?.classList.add('is-changed');
     if (revealClear) app.querySelector?.('.clear-filters')?.classList.add('is-new');
   }
@@ -304,6 +343,30 @@ function navigate(url, { card = null, highlightFilter = null, revealClear = fals
   render({ animateCatalog: !location.pathname.startsWith('/shoe/'), openingDetail, openingOffset, highlightFilter, revealClear });
   scrollTo({top:0,behavior:'instant'});
 }
+
+let photoTooltip = null;
+function hidePhotoTooltip() {
+  photoTooltip?.remove();
+  photoTooltip = null;
+}
+
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return;
+  const icon = e.target.closest?.('.photo-attributes [data-help]');
+  if (!icon || icon.contains(e.relatedTarget)) return;
+  hidePhotoTooltip();
+  // Mount outside the clipped photo so the label can sit above its top edge.
+  photoTooltip = document.createElement('div');
+  photoTooltip.className = 'photo-tooltip';
+  photoTooltip.setAttribute('aria-hidden', 'true');
+  photoTooltip.textContent = icon.dataset.help;
+  document.body.append(photoTooltip);
+  const right = icon.getBoundingClientRect().right;
+  photoTooltip.style.left = `${window.scrollX + Math.max(4, right - photoTooltip.offsetWidth)}px`;
+  photoTooltip.style.top = `${window.scrollY + icon.closest('.product-art').getBoundingClientRect().top - 6}px`;
+});
+window.addEventListener('resize', hidePhotoTooltip);
+window.addEventListener('blur', hidePhotoTooltip);
 
 document.addEventListener('touchstart', e => {
   if (e.touches.length !== 1) { clearPress(); return; }
@@ -334,6 +397,10 @@ document.addEventListener('pointermove', e => {
   if (!activePress.zoomed && Math.hypot(e.clientX - activePress.x, e.clientY - activePress.y) > 12) clearPress();
 });
 document.addEventListener('pointerout', e => {
+  if (photoTooltip) {
+    const icon = e.target.closest?.('.photo-attributes [data-help]');
+    if (icon && !icon.contains(e.relatedTarget)) hidePhotoTooltip();
+  }
   if (activePress?.source === 'pointer' && !activePress.zoomed && e.pointerId === activePress.id && e.target === activePress.target) clearPress();
 });
 window.addEventListener('pointerup', e => {
@@ -377,7 +444,7 @@ document.addEventListener('click', e => {
     highlightFilter,
     revealClear: Boolean(highlightFilter && !document.querySelector('.clear-filters'))
   });
-  if (sourceIcon || highlightFilter === 'brand-filter') {
+  if (filter) {
     const summary = document.getElementById(highlightFilter).querySelector('summary');
     summary.focus({ preventScroll: true });
     if (typeof motionTime === 'number') {
@@ -404,6 +471,7 @@ document.addEventListener('error', e => {
 }, true);
 document.addEventListener('load', e => settleDetailImage(e.target), true);
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') hidePhotoTooltip();
   const menu = e.target?.closest?.('.filter-menu[open]');
   if (menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
     const options = [...menu.querySelectorAll('.filter-options a')];
