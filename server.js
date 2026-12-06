@@ -29,7 +29,7 @@ export const app = createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': mime[extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch {
-    if (/^\/(?:shoe\/[^/]+|10|25|50|100|150|deals|category\/[^/]+)\/?$/.test(pathname)) {
+    if (/^\/(?:shoe\/[^/]+|10|25|50|100|150|deals|today|category\/[^/]+)\/?$/.test(pathname)) {
       const bytes = await readFile(resolve(root, 'index.html'));
       response.writeHead(200, { 'Content-Type': mime['.html'], 'Cache-Control': 'no-cache' });
       response.end(request.method === 'HEAD' ? undefined : bytes);

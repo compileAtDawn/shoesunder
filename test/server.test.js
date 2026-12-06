@@ -1,20 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { app } from '../server.js';
 import { products } from '../public/catalog.js';
+import { featuredAsins, featuredEditions, picksForDate, nextPicksCountdown } from '../public/todays-picks.js';
+
+test('direct today entry stays in sync with the main page', async () => {
+  assert.equal(await readFile('public/today/index.html', 'utf8'), await readFile('public/index.html', 'utf8'));
+});
 
 test('server serves catalog and deal routes, assets and 404s', async () => {
   await new Promise(resolve => app.listen(0, resolve));
   const base = `http://127.0.0.1:${app.address().port}`;
   const deal = products.find(p => p.deal && p.discountPercent);
   try {
-    for (const path of ['/', '/25', '/deals', '/category/boots', `/shoe/${deal.slug}`]) {
+    for (const path of ['/', '/25', '/deals', '/today', '/category/boots', `/shoe/${deal.slug}`]) {
       const response = await fetch(base + path);
       assert.equal(response.status, 200, path);
       assert.match(await response.text(), /ShoesUnder/);
     }
     assert.equal((await fetch(base + '/missing')).status, 404);
   } finally { await new Promise(resolve => app.close(resolve)); }
+});
+
+test('daily editions rotate real displayable deals across the four audiences', () => {
+  const start = Date.UTC(2026, 11, 6, 12);
+  assert.equal(featuredEditions.length, 4);
+  assert.equal(new Set(featuredAsins).size, featuredAsins.length);
+  const editions = featuredEditions.map((_, day) => picksForDate(start + day * 86400000));
+  for (const picks of editions) {
+    assert.equal(picks.length, 8);
+    assert.deepEqual(new Set(picks.map(p => p.audience)), new Set(['Women', 'Men', 'Kids', 'Unisex']));
+    assert.ok(['Women', 'Men', 'Kids', 'Unisex'].every(audience => picks.filter(p => p.audience === audience).length === 2));
+    assert.ok(picks.every(p => p.deal && p.image && p.price !== null));
+  }
+  assert.notDeepEqual(editions[0].map(p => p.asin), editions[1].map(p => p.asin));
+  assert.deepEqual(picksForDate(start + 4 * 86400000).map(p => p.asin), editions[0].map(p => p.asin));
+  assert.equal(nextPicksCountdown(Date.UTC(2026, 11, 6, 23, 59, 59, 100)), '00:00:01');
+  assert.equal(nextPicksCountdown(Date.UTC(2026, 11, 6, 23)), '01:00:00');
 });
 
 test('rendered cards and detail show discount basis and audience', async () => {
@@ -40,26 +63,88 @@ test('rendered cards and detail show discount basis and audience', async () => {
     await import('../public/app.js');
     const home = elements.get('#app').innerHTML;
     assert.doesNotMatch(home, /class="hero wrap"/);
+    assert.match(home, /class="catalog-intro wrap"/);
+    assert.match(home, /class="today-link" href="\/today" data-link aria-label="See today’s eight shoe picks"/);
+    assert.match(home, /<strong>Today’s picks<\/strong>/);
+    assert.doesNotMatch(home, /class="product-meta">Sizes /);
     assert.doesNotMatch(home, /class="budget-section wrap"|class="categories wrap"|class="listing-budgets wrap"/);
     assert.match(home, /Over 40% off/);
     assert.doesNotMatch(home, /<h2>Lightning deals over 40% off/);
     assert.match(home, /% off list price/);
     assert.match(home, /id="audience-filter"/);
+    assert.match(home, /id="size-filter"/);
+    assert.match(home, /id="color-filter"/);
+    assert.match(home, /id="material-filter"/);
+    assert.match(home, /id="price-sort"/);
+    assert.match(home, /id="discount-sort-button"/);
+    assert.doesNotMatch(home, /id="discount-sort"/);
+    assert.ok(home.indexOf('class="results-actions"') < home.indexOf('id="price-sort"'));
+    assert.ok(home.indexOf('id="price-sort"') < home.indexOf('id="discount-sort-button"'));
+    assert.match(home, /id="discount-sort-button"[^>]*aria-pressed="false"/);
+    assert.doesNotMatch(home, /id="sort-filter"/);
+    assert.doesNotMatch(home, /class="clear-filters"/);
     assert.doesNotMatch(home, /Deals only/);
+    globalThis.location = new URL('http://localhost/?sort=price-asc');
+    listeners.get('popstate')();
+    assert.match(elements.get('#app').innerHTML, /id="discount-sort-button"[^>]*data-href="[^"]*sort=discount-desc"[^>]*aria-pressed="false"/);
+    globalThis.location = new URL('http://localhost/?sort=discount-desc');
+    listeners.get('popstate')();
+    assert.match(elements.get('#app').innerHTML, /id="price-sort"><summary aria-label="Price sort: Default"/);
+    assert.match(elements.get('#app').innerHTML, /id="discount-sort-button"[^>]*data-href="[^"]*sort=discount-asc"[^>]*aria-pressed="true"/);
+    assert.match(elements.get('#app').innerHTML, /Discount <span aria-hidden="true">↓<\/span>/);
+    globalThis.location = new URL('http://localhost/?sort=discount-asc');
+    listeners.get('popstate')();
+    const ascendingButton = elements.get('#app').innerHTML.match(/<button[^>]*id="discount-sort-button"[^>]*>/)?.[0];
+    assert.ok(ascendingButton);
+    assert.doesNotMatch(ascendingButton, /sort=/);
+    assert.match(elements.get('#app').innerHTML, /Discount <span aria-hidden="true">↑<\/span>/);
     globalThis.location = new URL('http://localhost/deals');
     listeners.get('popstate')();
     assert.match(elements.get('#app').innerHTML, /class="product-card"/);
+    assert.match(elements.get('#app').innerHTML, /class="shop-section wrap is-entering"/);
+    assert.match(elements.get('#app').innerHTML, /Low to high/);
+    assert.doesNotMatch(elements.get('#app').innerHTML, /Featured/);
     globalThis.location = new URL('http://localhost/category/boots?audience=women');
     listeners.get('popstate')();
     assert.match(elements.get('#app').innerHTML, /id="budget-filter"/);
+    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/"/);
+    globalThis.location = new URL('http://localhost/today');
+    listeners.get('popstate')();
+    const picks = elements.get('#app').innerHTML;
+    assert.match(picks, /class="picks-panel"/);
+    assert.match(picks, /class="picks-lead"/);
+    assert.match(picks, /class="picks-timer"[^>]*>\s*<span>Next picks in<\/span>/);
+    assert.equal((picks.match(/class="picks-time-tile"/g) || []).length, 3);
+    assert.equal((picks.match(/class="product-card picks-card"/g) || []).length, featuredEditions[0].length);
+    assert.match(picks, /See shoe ↗/);
+    assert.doesNotMatch(picks, /id="budget-filter"/);
+    assert.match(picks, /from=%2Ftoday/);
     const deal = products.find(p => p.deal && p.discountPercent);
+    const motionClasses = new Set();
+    elements.get('#app').querySelector = selector => selector === '.detail-art img' ? {
+      complete: true, naturalWidth: 100,
+      matches: value => value === '.detail-art img',
+      classList: { add: value => motionClasses.add(value) }
+    } : null;
     globalThis.location = new URL(`http://localhost/shoe/${deal.slug}`);
     listeners.get('popstate')();
+    assert.ok(motionClasses.has('is-settling'));
     const detail = elements.get('#app').innerHTML;
     assert.match(detail, new RegExp(`${deal.discountPercent}% off list price`));
     assert.match(detail, /Compared with Amazon&#39;s listed/);
     assert.match(detail, new RegExp(deal.audience));
     assert.match(detail, new RegExp(deal.asin));
+    assert.match(detail, /Sizes observed/);
+    const withSizeGap = products.find(p => p.name.includes("Men's 237") && p.sizes.includes('8') && p.sizes.includes('9'));
+    assert.ok(withSizeGap);
+    globalThis.location = new URL(`http://localhost/shoe/${withSizeGap.slug}`);
+    listeners.get('popstate')();
+    const sizedDetail = elements.get('#app').innerHTML;
+    assert.match(sizedDetail, /aria-label="8, recorded">8<\/li>/);
+    assert.match(sizedDetail, /class="size-cell is-unavailable" aria-label="8.5, not recorded">8.5<\/li>/);
+    globalThis.location = new URL(`http://localhost/shoe/${picksForDate()[0].slug}?from=%2Ftoday`);
+    listeners.get('popstate')();
+    assert.match(elements.get('#app').innerHTML, /href="\/today" data-link>← Back to deals/);
   } finally {
     for (const [key, value] of Object.entries(saved)) {
       if (value === undefined) delete globalThis[key]; else globalThis[key] = value;

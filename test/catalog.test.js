@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { products as sourceProducts } from '../public/catalog-source.js';
-import { audiences, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
+import { audiences, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, stateUrl } from '../public/catalog.js';
 
 const state = url => readState(new URL(url, 'http://localhost'));
 
@@ -43,7 +43,7 @@ test('every listing contains deals and filters combine', () => {
 });
 
 test('URL state retains audience, search, category and sort', () => {
-  const original = { budget: 100, category: 'Crocs', audience: 'Kids', lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
+  const original = { budget: 100, category: 'Crocs', audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
   const url = stateUrl(original);
   assert.equal(url, '/100?category=crocs&audience=kids&q=clog&sort=price-desc');
   assert.deepEqual(state(url), { path: '/100', ...original });
@@ -54,4 +54,55 @@ test('URL state retains audience, search, category and sort', () => {
   const lightning = filterProducts(state('/?lightning=1'));
   assert.ok(lightning.length > 0);
   assert.ok(lightning.every(p => p.discountPercent > 40));
+});
+
+test('size, color and material filters retain URL state and combine', () => {
+  const withMaterial = products.find(product => product.deal && product.image && product.materials.length && product.sizes.some(value => /^(\d{1,2}(?:\.\d)?)(?:\s|$)/.test(value)) && product.colorGroup);
+  assert.ok(withMaterial);
+  assert.ok(shoeSizes.length > 0 && colors.length > 0 && materials.length > 0);
+  const size = withMaterial.sizes.find(value => /^(\d{1,2}(?:\.\d)?)(?:\s|$)/.test(value)).match(/^(\d{1,2}(?:\.\d)?)/)[1];
+  const chosen = { ...state('/'), size, color: withMaterial.colorGroup, material: withMaterial.materials[0] };
+  const restored = state(stateUrl(chosen));
+  assert.equal(restored.size, size);
+  assert.equal(restored.color, withMaterial.colorGroup);
+  assert.equal(restored.material, withMaterial.materials[0]);
+  const found = filterProducts(restored);
+  assert.ok(found.some(product => product.asin === withMaterial.asin));
+  assert.ok(found.every(product => product.colorGroup === chosen.color && product.materials.includes(chosen.material) && product.sizes.some(value => /^(\d{1,2}(?:\.\d)?)/.exec(value)?.[1] === chosen.size)));
+  assert.equal(state('/?audience=not%20specified').audience, 'Unisex');
+});
+
+test('size options come from matching products and an unavailable selection is cleared', () => {
+  const matching = state('/?category=boots&audience=women');
+  const sizes = availableSizes(matching);
+  assert.ok(sizes.length > 0);
+  const unavailable = shoeSizes.find(size => !sizes.includes(size));
+  assert.ok(unavailable);
+  assert.equal(state(`/?category=boots&audience=women&size=${unavailable}`).size, null);
+  assert.deepEqual(availableSizes({ ...matching, size: sizes[0] }), sizes);
+  assert.ok(sizes.every(size => filterProducts({ ...matching, size }).length > 0));
+});
+
+test('material options come from matching products and an unavailable selection is cleared', () => {
+  const matching = state('/?category=boots&audience=women');
+  const options = availableMaterials(matching);
+  assert.ok(options.length > 0);
+  const unavailable = materials.find(material => !options.includes(material));
+  assert.ok(unavailable);
+  assert.equal(state(`/?category=boots&audience=women&material=${unavailable.toLowerCase()}`).material, null);
+  assert.deepEqual(availableMaterials({ ...matching, material: options[0] }), options);
+  assert.ok(options.every(material => filterProducts({ ...matching, material }).length > 0));
+});
+
+test('discount sort orders observed percentages and leaves unverified discounts last', () => {
+  for (const mode of ['discount-desc', 'discount-asc']) {
+    const chosen = state(`/?sort=${mode}`);
+    assert.equal(chosen.sort, mode);
+    assert.equal(state(stateUrl(chosen)).sort, mode);
+    const ordered = filterProducts(chosen);
+    const percentages = ordered.filter(product => product.discountPercent !== null).map(product => product.discountPercent);
+    assert.ok(percentages.length > 0);
+    assert.ok(percentages.every((value, index) => index === 0 || (mode === 'discount-desc' ? percentages[index - 1] >= value : percentages[index - 1] <= value)));
+    assert.ok(ordered.slice(percentages.length).every(product => product.discountPercent === null));
+  }
 });

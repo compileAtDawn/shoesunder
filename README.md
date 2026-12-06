@@ -6,7 +6,7 @@ A responsive shoe deals site built from dated Amazon search observations. Produc
 
 ShoesUnder helps shoppers discover observed shoe offers and then check them on Amazon. The source contains 927 unique ASIN records, of which 587 have observed offer evidence; 533 with verified ASIN images appear in listings. The offer search covered `shoe`, `crocs`, `boot`, `boots`, `sneaker`, and `sneakers`. Prices and offers were observed on 2026-12-05 or 2026-12-06 UTC. They may have changed since observation.
 
-Where Amazon showed a higher `List` price, the card displays the rounded percentage below that reference price and shows both prices. Coupons and limited time labels appear without a calculated comparison when no reference price was available. Audience metadata is inferred from listing titles; titles without an explicit audience are marked `Not specified`. Listings can be filtered by budget, category, audience, search, and sort.
+Where Amazon showed a higher `List` price, the card displays the rounded percentage below that reference price and shows both prices. Coupons and limited time labels appear without a calculated comparison when no reference price was available. Audience metadata is inferred from listing titles; titles without an explicit audience are grouped with `Unisex`. Product-page size and color options were observed separately and may change. Material is listed only when explicitly named in the product text. Listings can be filtered by budget, category, audience, size, color family, material, search, and sort.
 
 ## Requirements
 
@@ -30,9 +30,11 @@ npm run build
 
 The build requires at least 300 mapped products and validates source records, unique ASINs and slugs, Amazon links, categories, observation dates, preservation of known or unknown prices, and mapped image files. It removes and recreates `dist/`, then copies `public/` into it. To serve the build locally, run `SHOESUNDER_STATIC_ROOT=dist npm run dev` on macOS/Linux or `$env:SHOESUNDER_STATIC_ROOT='dist'; npm run dev` in PowerShell.
 
-For static hosting, serve `dist/` at the domain root and configure a single-page app fallback that serves `index.html` for direct visits to routes such as `/shoe/b0c2jzmcpc`, `/category/running`, and `/25`. The app uses root-relative paths for routes and assets, so hosting it under a subpath requires code changes. The local development server already handles these routes.
+For static hosting, serve `dist/` at the domain root and configure a single-page app fallback that serves `index.html` for direct visits to routes such as `/shoe/b0c2jzmcpc`, `/category/running`, and `/25`. The `/today` route also has its own entry file for direct visits; keep `public/today/index.html` in sync with `public/index.html`. The app uses root-relative paths for routes and assets, so hosting it under a subpath requires code changes. The local development server already handles these routes.
 
 Maintainers: source records are in `public/catalog-source.js` and mapped for display in `public/catalog.js`. To refresh offers, run `node --use-env-proxy scripts/collect-deals.js` with a working proxy, then `node scripts/prune-nonfootwear.js` and `node --use-env-proxy scripts/collect-images.js`. Images are mapped by ASIN in `public/catalog-images.js` and stored in `public/assets/products/`. Images that cannot be verified or loaded use a neutral text fallback. Search result pages vary between requests; review newly collected records before publishing.
+
+To collect missing product options, run `node scripts/collect-metadata.js --slow`. To revisit existing observations, add `--refresh`. The script reads Amazon product pages for displayed deals and writes dated size, color, and material metadata to `public/catalog-metadata.js`. Amazon may reject some requests; those values remain unverified. Product pages link to Amazon for current availability.
 
 ## Tests
 
@@ -44,4 +46,10 @@ Tests cover combined filters, budget thresholds, route and query state, direct p
 
 ## Browsing
 
-The homepage offers budget links for under $10, $25, $50, $100, and $150, category links, search, and combined filters. Filters are encoded in the URL, so results can be bookmarked or shared. All listed products have an observed offer; `/deals` is an alias for the full listing. Product pages display the offer basis and link to Amazon to confirm current terms.
+The catalog has a short introduction for each budget or category. Its Today’s Picks link opens `/today`, a curated shortlist of eight observed shoe offers. Four curated editions rotate at 00:00 UTC, and the page shows a countdown to the next selection. Edit the ASIN editions in `public/todays-picks.js` to change the featured shoes; keep valid deals with images. The rotation changes the selection, not the observed prices or offer dates. Filters are encoded in the URL, so results can be bookmarked or shared. All listed products have an observed offer; `/deals` is an alias for the full listing. Product pages display the offer basis and link to Amazon to confirm current terms. Listing cards show color, while product pages show recorded sizes as compact cells. Gray cells are gaps within the recorded size range, not a live stock check. Opening a product briefly slides the shoe into place with a faint trail, without changing its size. Holding a shoe image enlarges its image tile in place; releasing or scrolling restores it.
+
+### Themes
+
+`public/theme.css` owns the current ShoesUnder palette. Component rules in `public/styles.css` use its `--su-*` tokens, including the logo. The named tokens at the top cover the main surfaces, text, borders, and accents; the supporting shades preserve the existing details. To add another palette, append a `:root[data-theme="your-name"] { ... }` block to `theme.css` and override the tokens you want to change. Override every relevant shade for a complete new scheme. The current palette stays the default.
+
+Preview a named palette with `?theme=your-name` or run `ShoesUnderTheme.set('your-name')` in the browser console. `set` saves the choice across visits; `ShoesUnderTheme.reset()` restores the default. `public/theme.js` applies the name before CSS loads and updates the browser chrome and favicon when the theme changes. No component CSS or markup needs editing to swap palettes.

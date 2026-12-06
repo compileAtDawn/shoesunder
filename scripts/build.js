@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { categories, products } from '../public/catalog.js';
+import { audiences, categories, products } from '../public/catalog.js';
 import { products as sourceProducts } from '../public/catalog-source.js';
 
 const amazonUrl = value => {
@@ -65,7 +65,7 @@ for (const [index, source] of sourceProducts.entries()) {
       throw new Error(`Source record ${index} has an invalid discount percentage`);
     }
   }
-  if (!['Men', 'Women', 'Kids', 'Unisex', 'Not specified'].includes(product.audience)) throw new Error(`Source record ${index} has invalid audience metadata`);
+  if (!audiences.includes(product.audience)) throw new Error(`Source record ${index} has invalid audience metadata`);
   if (product.image) {
     if (product.image !== `/assets/products/${source.asin}.jpg`) throw new Error(`Mapped product ${index} has an invalid image path`);
     if ((await stat(resolve('public', product.image.slice(1)))).size < 2000) throw new Error(`Mapped product ${index} has an invalid image`);

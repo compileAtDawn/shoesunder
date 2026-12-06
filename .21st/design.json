@@ -6,7 +6,7 @@
     "stack": ["Vanilla JavaScript", "CSS"]
   },
   "sources": {
-    "tokens": ["public/styles.css"],
+    "tokens": ["public/theme.css", "public/styles.css"],
     "components": ["public/app.js"],
     "assets": [
       "public/assets"
@@ -31,7 +31,7 @@
     "motion": {
       "menuEntrance": "160ms fade and 4px rise",
       "controlFeedback": "120-160ms color and shadow transitions",
-      "cardHover": "2px lift and 1.5% image scale on fine pointers"
+      "cardHover": "2px lift and 6% image scale on fine pointers"
     },
     "density": "compact"
   },
@@ -53,6 +53,24 @@
         "https://21st.dev/@alexander-rukin/components/chip",
         "https://21st.dev/@dillionverma/components/interactive-hover-button"
       ]
+    },
+    {
+      "area": "sorting and product navigation",
+      "choice": "Place price sort and a single discount button together beside the deal count. The discount button cycles biggest first, smallest first and default. Use a brief surface response for filter choices and a short directional detail-image slide with a faint trail, without scaling the shoe.",
+      "references": [
+        "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
+        "https://21st.dev/@alexander-rukin/components/chip"
+      ]
+    },
+    {
+      "area": "catalog introduction and featured picks",
+      "choice": "Keep the catalog introduction compact and put the curated picks on a pale coral panel with white cards. Show a restrained three-tile flip countdown to a real daily selection rotation. Use a small animated callout in the catalog to make the picks easy to find, while respecting reduced motion.",
+      "references": []
+    },
+    {
+      "area": "theme architecture",
+      "choice": "Keep the current light palette as default. Define color tokens in public/theme.css and let components, the logo, browser chrome, and favicon follow the selected palette.",
+      "references": []
     }
   ],
   "evidence": [],

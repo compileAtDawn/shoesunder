@@ -1,9 +1,20 @@
 import { products as sourceProducts } from './catalog-source.js';
 import { productImages } from './catalog-images.js';
+import { productMetadata } from './catalog-metadata.js';
+import { materialTypes, materialsInText } from './materials.js';
 
 export const budgets = [10, 25, 50, 100, 150];
 export const categories = ['Sneakers', 'Running', 'Everyday', 'Slides', 'Outdoor', 'Boots', 'Crocs'];
-export const audiences = ['Men', 'Women', 'Kids', 'Unisex', 'Not specified'];
+export const audiences = ['Men', 'Women', 'Kids', 'Unisex'];
+const colorNames = ['Black', 'White', 'Gray', 'Blue', 'Brown', 'Beige', 'Red', 'Pink', 'Green', 'Purple', 'Yellow', 'Orange'];
+const colorPattern = /\b(black|white|gr[ae]y|silver|charcoal|graphite|blue|navy|brown|tan|cognac|chocolate|beige|cream|ivory|khaki|sand|red|burgundy|maroon|pink|green|olive|purple|lavender|yellow|gold|orange)\b/i;
+const colorAliases = { grey:'Gray', gray:'Gray', silver:'Gray', charcoal:'Gray', graphite:'Gray', navy:'Blue', tan:'Brown', cognac:'Brown', chocolate:'Brown', cream:'Beige', ivory:'Beige', khaki:'Beige', sand:'Beige', burgundy:'Red', maroon:'Red', olive:'Green', lavender:'Purple', gold:'Yellow' };
+const colorFamily = value => {
+  if (!value) return null;
+  const match = colorPattern.exec(value);
+  return match ? colorAliases[match[1].toLowerCase()] ?? match[1][0].toUpperCase() + match[1].slice(1).toLowerCase() : 'Other';
+};
+const numericSize = value => /^(\d{1,2}(?:\.\d)?)(?:\s|$)/.exec(value)?.[1] ?? null;
 
 export function audienceFromTitle(title) {
   const text = title.toLowerCase();
@@ -11,8 +22,12 @@ export function audienceFromTitle(title) {
   if (/\b(kids?|boys?|girls?|toddler|little kid|big kid|youth|infant|baby)\b/.test(text)) return 'Kids';
   const men = /\b(men|mens|men's|man|male)\b/.test(text);
   const women = /\b(women|womens|women's|ladies|lady|female)\b/.test(text);
-  return men && women ? 'Unisex' : men ? 'Men' : women ? 'Women' : 'Not specified';
+  return men && women ? 'Unisex' : men ? 'Men' : women ? 'Women' : 'Unisex';
 }
+
+const normalizedAudience = source => source.audience === 'Not specified'
+  ? 'Unisex'
+  : source.audience ?? audienceFromTitle(source.title);
 
 export const products = sourceProducts.map(source => ({
   asin: source.asin,
@@ -25,16 +40,24 @@ export const products = sourceProducts.map(source => ({
   productUrl: source.productUrl,
   sourceUrl: source.sourceUrl,
   observedDate: source.observedDate,
-  audience: source.audience ?? audienceFromTitle(source.title),
+  audience: normalizedAudience(source),
   dealType: source.dealType ?? null,
   referencePrice: source.referencePrice ?? null,
   couponPercent: source.couponPercent ?? null,
   discountPercent: source.referencePrice > source.price ? Math.round((1 - source.price / source.referencePrice) * 100) : null,
   image: productImages[source.asin] ?? null,
-  color: 'Unspecified',
+  sizes: productMetadata[source.asin]?.sizes ?? [],
+  color: productMetadata[source.asin]?.color ?? null,
+  colorGroup: colorFamily(productMetadata[source.asin]?.color),
+  materials: productMetadata[source.asin]?.materials ?? materialsInText(source.title),
+  metadataDate: productMetadata[source.asin]?.observedDate ?? null,
   tag: source.brand,
   deal: Boolean(source.dealType)
 }));
+const displayed = products.filter(product => product.deal && product.image);
+export const shoeSizes = [...new Set(displayed.flatMap(product => product.sizes.map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
+export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
+export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
 export function readState(location) {
   const path = location.pathname.replace(/\/$/, '') || '/';
   const params = new URLSearchParams(location.search);
@@ -42,16 +65,24 @@ export function readState(location) {
   const budget = budgets.includes(routeBudget) ? routeBudget : budgets.includes(Number(params.get('budget'))) ? Number(params.get('budget')) : null;
   const routeCategory = path.startsWith('/category/') ? decodeURIComponent(path.split('/')[2] || '') : null;
   const requestedCategory = routeCategory || params.get('category');
-  return {
+  const state = {
     path,
     budget,
     category: categories.find(c => c.toLowerCase() === requestedCategory?.toLowerCase()) || null,
-    audience: audiences.find(a => a.toLowerCase() === params.get('audience')?.toLowerCase()) || null,
+    audience: params.get('audience')?.toLowerCase() === 'not specified'
+      ? 'Unisex'
+      : audiences.find(a => a.toLowerCase() === params.get('audience')?.toLowerCase()) || null,
+    size: shoeSizes.find(size => size === params.get('size')) || null,
+    color: colors.find(color => color.toLowerCase() === params.get('color')?.toLowerCase()) || null,
+    material: materials.find(material => material.toLowerCase() === params.get('material')?.toLowerCase()) || null,
     lightning: params.get('lightning') === '1',
     query: (params.get('q') || '').trim(),
     deals: path === '/deals' || params.get('deals') === '1',
-    sort: ['featured','price-asc','price-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
+    sort: ['featured','price-asc','price-desc','discount-asc','discount-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
   };
+  if (state.size && !availableSizes(state).includes(state.size)) state.size = null;
+  if (state.material && !availableMaterials(state).includes(state.material)) state.material = null;
+  return state;
 }
 
 export function filterProducts(state) {
@@ -62,13 +93,31 @@ export function filterProducts(state) {
     p.deal && Boolean(p.image) &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
+    (!state.size || p.sizes.some(size => numericSize(size) === state.size)) &&
+    (!state.color || p.colorGroup === state.color) &&
+    (!state.material || p.materials.includes(state.material)) &&
     (!q || `${p.name} ${p.category} ${p.asin}`.toLowerCase().includes(q))
   );
   if (state.sort === 'price-asc') result = result.sort((a,b) =>
     a.price === null ? (b.price === null ? 0 : 1) : b.price === null ? -1 : a.price - b.price);
   if (state.sort === 'price-desc') result = result.sort((a,b) =>
     a.price === null ? (b.price === null ? 0 : 1) : b.price === null ? -1 : b.price - a.price);
+  if (state.sort === 'discount-desc') result = result.sort((a,b) =>
+    a.discountPercent === null ? (b.discountPercent === null ? 0 : 1) : b.discountPercent === null ? -1 : b.discountPercent - a.discountPercent);
+  if (state.sort === 'discount-asc') result = result.sort((a,b) =>
+    a.discountPercent === null ? (b.discountPercent === null ? 0 : 1) : b.discountPercent === null ? -1 : a.discountPercent - b.discountPercent);
   return result;
+}
+
+export function availableSizes(state) {
+  return [...new Set(filterProducts({ ...state, size: null })
+    .flatMap(product => product.sizes.map(numericSize).filter(Boolean)))]
+    .sort((a, b) => Number(a) - Number(b));
+}
+
+export function availableMaterials(state) {
+  const matching = filterProducts({ ...state, material: null });
+  return materialTypes.filter(material => matching.some(product => product.materials.includes(material)));
 }
 
 export function stateUrl(state) {
@@ -79,6 +128,9 @@ export function stateUrl(state) {
   const params = new URLSearchParams();
   if (state.budget && state.category) params.set('category', state.category.toLowerCase());
   if (state.audience) params.set('audience', state.audience.toLowerCase());
+  if (state.size) params.set('size', state.size);
+  if (state.color) params.set('color', state.color.toLowerCase());
+  if (state.material) params.set('material', state.material.toLowerCase());
   if (state.lightning) params.set('lightning', '1');
   else if (state.path === '/') params.set('lightning', '0');
   if (state.deals && path !== '/deals') params.set('deals', '1');
