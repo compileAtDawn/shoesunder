@@ -648,6 +648,7 @@ button, a, summary, input { -webkit-tap-highlight-color: transparent; }
   user-select: none;
 }
 .product-art, .detail-art { transition: transform 180ms ease, box-shadow 180ms ease; transform-origin: center; }
+.product-card:has(.product-art.is-zoomed) { z-index: 20; }
 .product-art.is-zoomed { z-index: 20; transform: scale(1.50); box-shadow: 0 16px 36px var(--su-zoom-shadow); }
 .detail-art.is-zoomed { z-index: 20; transform: scale(1.14); box-shadow: 0 16px 36px var(--su-zoom-shadow); }
 .product-art.is-zoomed :is(.product-badge, .photo-attributes), .detail-art.is-zoomed .detail-art-label { visibility: hidden; }
