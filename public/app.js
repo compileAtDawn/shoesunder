@@ -1,4 +1,4 @@
-import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, paginateProducts, stateUrl } from './catalog.js';
+import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
@@ -415,7 +415,7 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   }
   else {
     const requestedPage = new URLSearchParams(location.search).get('page');
-    const listing = paginateProducts(filterProducts(state), requestedPage);
+    const listing = paginateProducts(distinctOffers(filterProducts(state)), requestedPage);
     if (requestedPage !== null && (listing.page === 1 || requestedPage !== String(listing.page))) {
       history.replaceState(history.state, '', pageUrl(listing.page) + location.hash);
     }

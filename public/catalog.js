@@ -142,6 +142,17 @@ export function availableSizes(state) {
     .sort((a, b) => Number(a) - Number(b));
 }
 
+export function distinctOffers(matches) {
+  // Amazon surfaced the same offer as a search card and a verified variant.
+  const verifiedRealtree = matches.find(product => product.asin === 'B0DBMX237Y');
+  if (!verifiedRealtree) return matches;
+  return matches.filter(product => product.asin !== 'B0DG6NW3KT'
+    || product.price !== verifiedRealtree.price
+    || product.referencePrice !== verifiedRealtree.referencePrice
+    || product.dealType !== verifiedRealtree.dealType
+    || product.referencePriceType !== verifiedRealtree.referencePriceType);
+}
+
 export function paginateProducts(matches, requestedPage) {
   const pageSize = 50;
   const total = matches.length;

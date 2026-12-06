@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { products as sourceProducts } from '../public/catalog-source.js';
 import { productName } from '../public/product-name.js';
 import { parseCard } from '../scripts/collect-amazon.js';
-import { audiences, brands, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, paginateProducts, stateUrl } from '../public/catalog.js';
+import { audiences, brands, shoeSizes, availableSizes, availableMaterials, colors, materials, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from '../public/catalog.js';
 
 const state = url => readState(new URL(url, 'http://localhost'));
 
@@ -19,6 +19,17 @@ test('pagination starts after 50 matches and clamps out-of-range pages', () => {
     assert.deepEqual(paginateProducts(matches, value), first);
   }
   assert.deepEqual(paginateProducts([], '2').items, []);
+});
+
+test('the Realtree search and variant cards collapse only when their offers match', () => {
+  const search = filterProducts(state('/?q=classic+lined+realtree'));
+  const generic = search.find(product => product.asin === 'B0DG6NW3KT');
+  const variant = search.find(product => product.asin === 'B0DBMX237Y');
+  assert.ok(generic && variant?.offerVariant);
+  assert.deepEqual(distinctOffers([generic, variant]), [variant]);
+  assert.deepEqual(distinctOffers([generic]), [generic]);
+  const changed = { ...generic, price: generic.price + 1 };
+  assert.deepEqual(distinctOffers([changed, variant]), [changed, variant]);
 });
 
 test('catalog preserves source identity and calculates evidence-based discounts', () => {
