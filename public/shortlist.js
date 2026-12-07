@@ -1,4 +1,4 @@
-import { products } from './catalog.js';
+import { isHomePage, products } from './catalog.js';
 
 const banner = document.getElementById('weekly-shortlist');
 const form = banner.querySelector('form');
@@ -28,7 +28,10 @@ function updateIntro() {
   invite.hidden = !preview;
   reopen.hidden = !preview;
   if (!preview) setFormOpen(false);
-  if (location.pathname.startsWith('/shoe/')) { banner.hidden = true; return; }
+  if (location.pathname.startsWith('/shoe/') || (isHomePage(location) && !preview && location.hash !== '#weekly-shortlist')) {
+    banner.hidden = true;
+    return;
+  }
   if (seen) return;
   seen = true;
   show();

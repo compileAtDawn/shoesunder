@@ -82,7 +82,7 @@ function renderInformationPage(slug, shell) {
   ${header.replaceAll(currentLink, currentLink + ' aria-current="page"')}
   <main id="content" class="information-layout wrap" tabindex="-1">
     <div class="information-intro">
-      <a class="information-back" href="/"><span aria-hidden="true">←</span> All deals</a>
+      <a class="information-back" href="/deals"><span aria-hidden="true">←</span> All deals</a>
       <h1>${page.title}</h1>
       <p>${page.lead}</p>
     </div>

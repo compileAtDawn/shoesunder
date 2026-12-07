@@ -10,7 +10,7 @@ The storefront uses vanilla JavaScript and CSS. Edit shared entry markup in both
 
 ## Current behavior
 
-- The first catalog visit shows the deal criteria and the most recent price check. Use `/#weekly-shortlist` to inspect the banner after dismissal.
+- The homepage explains how shoes qualify, links to five budget ranges and shows the current curated edition. Its audience and budget filters update the shortlist in place. The full catalog lives at `/deals`; existing filtered catalog links still work. The first catalog visit shows the deal criteria and the most recent price check. Use `/#weekly-shortlist` to inspect the banner after dismissal.
 - On mobile, the magnifier beside Price expands into a search field. Updating the query keeps keyboard focus and announces the new count. The sticky filter row hides on downward scroll and returns on upward scroll. An open dropdown keeps it visible.
 - The mobile hamburger opens the navigation drawer. Catalog cards group each offer with its observed price beneath the shoe name. Coupon offers identify the displayed amount as the price before the coupon.
 - The Offer type menu filters by observed coupon or reference-price savings. A shoe can appear in both views. Holding a tile photo shows its category and audience over the enlarged image. On touchscreens the page stays still until the holding finger lifts. A swipe started before the zoom scrolls normally.

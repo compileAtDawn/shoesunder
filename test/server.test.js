@@ -75,6 +75,23 @@ test('rendered cards and detail show discount basis and audience', async () => {
   globalThis.location = new URL('http://localhost/');
   try {
     await import('../public/app.js');
+    const landing = elements.get('#app').innerHTML;
+    assert.match(landing, /id="home-title"/);
+    assert.match(landing, /href="\/editorial-standard">How we choose deals/);
+    assert.match(landing, /class="home-feature"/);
+    assert.match(landing, /class="home-pick-filters"/);
+    for (const n of [10, 25, 50, 100, 150]) assert.ok(landing.includes(`href="/${n}" data-link><span>Under</span> <b>$${n}</b>`));
+    const editionNow = picksForDate();
+    assert.equal((landing.match(/class="product-card picks-card"/g) || []).length, editionNow.length);
+    const sample = editionNow[0];
+    globalThis.location = new URL('http://localhost/?pickFor=' + sample.audience.toLowerCase() + '&pickUnder=100');
+    listeners.get('popstate')();
+    const filteredPicks = elements.get('#app').innerHTML.split('id="home-pick-results">')[1];
+    const expected = editionNow.filter(p => p.audience === sample.audience && p.price < 100);
+    assert.equal((filteredPicks.match(/class="product-card picks-card"/g) || []).length, expected.length);
+    for (const p of expected) assert.ok(filteredPicks.includes(`/shoe/${p.slug}?`));
+    globalThis.location = new URL('http://localhost/deals');
+    listeners.get('popstate')();
     const home = elements.get('#app').innerHTML;
     assert.doesNotMatch(home, /class="hero wrap"/);
     assert.match(home, /class="catalog-intro wrap"/);
@@ -165,7 +182,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     globalThis.location = new URL('http://localhost/category/boots?audience=women');
     listeners.get('popstate')();
     assert.match(elements.get('#app').innerHTML, /id="budget-filter"/);
-    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/"/);
+    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/deals"/);
     globalThis.location = new URL('http://localhost/today');
     listeners.get('popstate')();
     const picks = elements.get('#app').innerHTML;

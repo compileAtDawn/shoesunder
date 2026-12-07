@@ -1,5 +1,5 @@
 import { animatePage } from './page-motion.js';
-import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
+import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, isHomePage, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
@@ -146,14 +146,61 @@ function picksPage() {
   return `<section class="picks-page wrap">
     <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
       ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
-      </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
-      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
+      </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/deals" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
+      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/deals" data-link>Browse all deals ↗</a></div>'}
     </div>
   </section>`;
 }
 
-function hero() {
-  return `<section class="hero wrap"><div class="hero-copy"><span class="pill light-pill">OBSERVED SHOE DEALS ✳</span><h1>Find your next<br><em>shoe deal.</em></h1><p>Browse observed shoe offers by price, category, and audience. Check the latest price and terms on Amazon.</p><a href="#shop" class="button primary-button">Explore deals <span aria-hidden="true">↗</span></a></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><span class="hero-sticker">find your<br><b>pair</b> ✦</span><span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✳</span></div></section>`;
+function homePickSelection(edition) {
+  const params = new URLSearchParams(location.search);
+  const audience = audiences.find(a => a.toLowerCase() === params.get('pickFor')) || '';
+  const budget = budgets.find(n => String(n) === params.get('pickUnder')) || 0;
+  const matches = edition.filter(p => (!audience || p.audience === audience) && (!budget || p.price < budget));
+  return { audience, budget, matches };
+}
+
+function homePickGrid({ audience, budget, matches }) {
+  const returnUrl = location.pathname + location.search + '#home-picks';
+  if (matches.length) return `<div class="product-grid picks-grid">${matches.map(p => productCard(p, returnUrl, { featured: true })).join('')}</div>`;
+  const catalogUrl = stateUrl({ deals: true, audience, budget });
+  return `<div class="home-empty"><h3>No picks match these filters today.</h3><a href="${escapeHtml(catalogUrl)}" data-link>Browse the catalog with these filters <span aria-hidden="true">→</span></a></div>`;
+}
+
+const pickCount = count => `${count} ${count === 1 ? 'pair' : 'pairs'}`;
+
+function homePage() {
+  const now = Date.now();
+  const edition = picksForDate(now);
+  const featured = edition[0];
+  const selection = homePickSelection(edition);
+  const date = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(now);
+  return `<div class="home-page wrap">
+    <section class="home-lead" aria-labelledby="home-title">
+      <div class="home-intro"><h1 id="home-title">Find your next pair <em>for less.</em></h1>
+        <p>We track discounted shoes on Amazon to help you stay within budget. Each pick shows the price we saw and the markdown or coupon behind it.</p>
+        <div class="home-intro-links"><a class="home-shop-link" href="#home-picks">Shop today’s picks <span aria-hidden="true">↓</span></a><a href="/editorial-standard">How we choose deals</a></div>
+      </div>
+      ${featured ? `<a class="home-feature" href="/shoe/${featured.slug}?from=${encodeURIComponent(location.pathname + location.search)}" data-link>
+        <span class="home-feature-label">Featured pair</span>
+        <img src="${escapeHtml(featured.image)}" alt="" width="640" height="320" fetchpriority="high" decoding="async">
+        <div class="home-feature-caption"><span><strong>${escapeHtml(featured.name)}</strong><small>${escapeHtml(offerLabel(featured))}</small></span><span class="home-feature-price">${priceText(featured)}${featured.couponPercent !== null ? '<small>before coupon</small>' : ''}</span></div>
+      </a>` : ''}
+    </section>
+    <nav class="home-budgets" aria-label="Shop all deals by budget"><h2>Shop by budget</h2>
+      <div class="home-price-tiers">${budgets.map(n => `<a href="/${n}" data-link><span>Under</span> <b>$${n}</b></a>`).join('')}</div>
+      <a class="home-all-deals" href="/deals" data-link>All deals <span aria-hidden="true">→</span></a>
+    </nav>
+    <section class="home-picks" id="home-picks" tabindex="-1" data-edition="${picksDay(now)}" aria-labelledby="home-picks-title">
+      <div class="home-picks-heading"><h2 id="home-picks-title">Today’s picks</h2><time datetime="${new Date(now).toISOString().slice(0,10)}">${date}</time></div>
+      <form class="home-pick-filters" aria-label="Filter today’s picks">
+        <fieldset><legend class="sr-only">Audience</legend>${['', ...audiences].map(a => `<label><input type="radio" name="pickFor" value="${a.toLowerCase()}"${selection.audience === a ? ' checked' : ''}><span>${a || 'All'}</span></label>`).join('')}</fieldset>
+        <label class="home-budget-select">Budget <select name="pickUnder"><option value="">Any budget</option>${budgets.map(n => `<option value="${n}"${selection.budget === n ? ' selected' : ''}>Under $${n}</option>`).join('')}</select></label>
+        <output class="home-pick-count" aria-live="polite">${pickCount(selection.matches.length)}</output>
+      </form>
+      <div id="home-pick-results">${homePickGrid(selection)}</div>
+    </section>
+  </div>`;
 }
 
 function budgetStrip(state) {
@@ -267,6 +314,7 @@ function pageUrl(page) {
   const params = new URLSearchParams(location.search);
   if (page === 1) params.delete('page');
   else params.set('page', page);
+  if (!params.size && location.pathname === '/') return '/deals';
   return location.pathname + (params.size ? '?' + params.toString() : '');
 }
 
@@ -337,7 +385,7 @@ function catalog(state, listing, animate = false) {
     ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size'}, ...sizeOptions(filterScope)], state.size, state, 'size')}
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(filterScope).map(material => ({value:material,label:material}))], state.material, state, 'material')}
-  ${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}
+  ${hasSelection ? '<a class="clear-filters" href="/deals" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}
   </div>
   <div class="icon-guide">
     <button class="guide-trigger" type="button" popovertarget="icon-guide-panel">${catalogIcon(categoryIcons.Sneakers)} Icon guide</button>
@@ -353,13 +401,13 @@ function catalog(state, listing, animate = false) {
     { value: 'reference', label: 'Below reference price', compactLabel: 'Price cut' }
   ], state.offerType, state, 'offerType', 'Offer type')}</div></div>
 
-  ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
+  ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/deals'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
   ${pagination(page, pageCount)}
   </section>`;
 }
 
 function promo() {
-  return `<section class="promo wrap"><div><span class="eyebrow">EXPLORE THE CATALOG</span><h2>Find more shoes.</h2><p>Browse the full collection by category and observed price.</p><a class="button dark-button" href="/" data-link>Browse shoes ↗</a></div><div class="promo-art"><span>keep<br>looking ✳</span></div></section>`;
+  return `<section class="promo wrap"><div><span class="eyebrow">EXPLORE THE CATALOG</span><h2>Find more shoes.</h2><p>Browse the full collection by category and observed price.</p><a class="button dark-button" href="/deals" data-link>Browse shoes ↗</a></div><div class="promo-art"><span>keep<br>looking ✳</span></div></section>`;
 }
 
 function productOptions(p) {
@@ -400,9 +448,9 @@ function productOptions(p) {
 
 function productDetail(slug) {
   const p = products.find(item=>item.slug===slug && item.deal && item.image);
-  if (!p) return `<section class="wrap missing"><h1>We couldn't find that shoe.</h1><p>Explore the collection for another favorite.</p><a class="button primary-button" href="/" data-link>Shop all shoes ↗</a></section>`;
+  if (!p) return `<section class="wrap missing"><h1>We couldn't find that shoe.</h1><p>Explore the collection for another favorite.</p><a class="button primary-button" href="/deals" data-link>Shop all shoes ↗</a></section>`;
   const from = new URLSearchParams(location.search).get('from');
-  let back = '/';
+  let back = '/deals';
   if (from) {
     try {
       const returnUrl = new URL(from, location.origin);
@@ -411,7 +459,7 @@ function productDetail(slug) {
         if (new URL(href, location.origin).origin === location.origin) back = href;
       }
     } catch {
-      // An invalid return URL keeps the home fallback.
+      // An invalid return URL keeps the catalog fallback.
     }
   }
   document.title = `${p.name} | ShoesUnder`;
@@ -473,6 +521,10 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
       window.scrollTo({ top, behavior: 'instant' });
     });
   }
+  else if (isHomePage(location)) {
+    document.title = 'ShoesUnder — Shoe deals by budget';
+    app.innerHTML = homePage();
+  }
   else if (state.path === '/today') {
     document.title = 'Today’s picks | ShoesUnder';
     app.innerHTML = picksPage();
@@ -483,8 +535,7 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     if (requestedPage !== null && (listing.page === 1 || requestedPage !== String(listing.page))) {
       history.replaceState(history.state, '', pageUrl(listing.page) + location.hash);
     }
-    document.title = listing.page > 1 ? `Page ${listing.page} | ShoesUnder`
-      : state.path === '/' && !location.search ? 'ShoesUnder — Browse shoes' : 'Shop shoes | ShoesUnder';
+    document.title = listing.page > 1 ? `Page ${listing.page} | ShoesUnder` : 'Shop shoes | ShoesUnder';
     app.innerHTML = catalog(state, listing, animateCatalog);
     const toolbar = app.querySelector?.('.toolbar');
     if (selectedMenu) refreshFilterToolbar(headerControls, toolbar, selectedMenu);
@@ -553,6 +604,7 @@ function applySearch(input, keepFocus) {
   if (query) url.searchParams.set('q', query);
   else url.searchParams.delete('q');
   url.searchParams.delete('page');
+  if (isHomePage(url)) url.pathname = '/deals';
   const value = input.value;
   const caret = input.selectionStart;
   const expanded = !!input.closest('.search-expanded');
@@ -577,6 +629,22 @@ document.addEventListener('input', event => {
   searchTimer = setTimeout(() => applySearch(input, document.activeElement === input), 180);
 });
 document.addEventListener('change', event => {
+  const form = event.target.closest?.('.home-pick-filters');
+  if (form) {
+    const url = new URL(location.href);
+    for (const key of ['pickFor', 'pickUnder']) {
+      const value = form.elements[key].value;
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.pushState(null, '', url);
+    const featured = app.querySelector('.home-feature');
+    if (featured) featured.search = new URLSearchParams({ from: url.pathname + url.search });
+    const selection = homePickSelection(picksForDate());
+    document.getElementById('home-pick-results').innerHTML = homePickGrid(selection);
+    form.querySelector('output').textContent = pickCount(selection.matches.length);
+    return;
+  }
   if (event.target.matches?.('.brand-choice input')) applyBrandChoices(event.target.closest('#brand-filter'));
 });
 document.addEventListener('submit', event => {
@@ -838,6 +906,8 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('popstate', () => render({ animateCatalog: !location.pathname.startsWith('/shoe/') }));
 function refreshPicksTimer() {
+  const home = app.querySelector?.('.home-picks');
+  if (home && Number(home.dataset.edition) !== picksDay()) { render(); return; }
   const timer = app.querySelector?.('.picks-timer');
   if (!timer) return;
   const now = Date.now();

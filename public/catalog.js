@@ -82,6 +82,13 @@ const offerSizes = product => product.offerVariant ? [product.offerVariant.size]
 export const shoeSizes = [...new Set(displayed.flatMap(product => offerSizes(product).map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
 export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
 export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
+const catalogParams = ['budget', 'category', 'brand', 'audience', 'size', 'color', 'material', 'lightning', 'coupons', 'q', 'deals', 'sort', 'page'];
+
+export function isHomePage(location) {
+  const params = new URLSearchParams(location.search);
+  return location.pathname === '/' && !catalogParams.some(key => params.has(key));
+}
+
 export function readState(location) {
   const path = location.pathname.replace(/\/$/, '') || '/';
   const params = new URLSearchParams(location.search);
@@ -216,5 +223,5 @@ export function stateUrl(state) {
   if (state.deals && path !== '/deals') params.set('deals', '1');
   if (state.query) params.set('q', state.query);
   if (state.sort && state.sort !== 'featured') params.set('sort', state.sort);
-  return path + (params.size ? `?${params}` : '');
+  return params.size ? `${path}?${params}` : path === '/' ? '/deals' : path;
 }

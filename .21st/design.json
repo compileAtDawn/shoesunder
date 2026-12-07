@@ -46,6 +46,11 @@
   },
   "decisions": [
     {
+      "area": "homepage",
+      "choice": "Lead with the site's purpose and a photographed pair from the current edition. Link the five price ceilings to the full catalog and let shoppers narrow the daily picks by audience and budget.",
+      "references": ["https://www.toysunder.com/", "https://21st.dev/@kedhareswer/components/sneaker-product-hero"]
+    },
+    {
       "area": "catalog interactions",
       "choice": "Use CSS transitions for native controls and Motion for card, page and drawer animations. Respect reduced motion.",
       "references": [
