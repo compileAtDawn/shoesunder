@@ -8,24 +8,49 @@
   <title>ShoesUnder — Observed Shoe Deals</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/theme.css?v=4">
-  <link rel="stylesheet" href="/styles.css?v=113">
-  <script type="module" src="/app.js?v=86"></script>
+  <link rel="stylesheet" href="/styles.css?v=129">
+  <script defer src="/assets/motion.js"></script>
+  <script type="module" src="/navigation.js?v=4"></script>
+  <script type="module" src="/shortlist.js?v=4"></script>
+  <script type="module" src="/app.js?v=90"></script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#app">Skip to deals</a>
   <header class="site-header">
     <div class="masthead">
       <div class="masthead-inner wrap">
         <div class="masthead-brand">
           <a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a>
-          <button type="button" class="mobile-guide-trigger" popovertarget="icon-guide-panel">Icon guide</button>
-          <p>Check current prices and offer terms on Amazon.</p>
+
         </div>
+        <button class="nav-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation">Menu</button>
+        <dialog id="mobile-navigation" aria-label="Site navigation">
+          <button class="nav-close" type="button" autofocus>Close</button>
+          <nav aria-label="Browse shoes"><a href="/" data-link>All deals</a><a href="/today" data-link>Today’s picks</a></nav>
+        </dialog>
       </div>
     </div>
     <div class="header-controls wrap" id="header-controls"></div>
   </header>
-  <main id="app"></main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a><div><strong>Browse observed shoe deals.</strong><p>Prices and offers were observed on the dates shown. Reference prices are Amazon listing claims. Check the current price, coupon terms, and eligible options before buying.</p></div></div></footer>
+  <button type="button" class="mobile-guide-trigger" popovertarget="icon-guide-panel">Icon guide</button>
+  <section class="shortlist wrap" id="weekly-shortlist" aria-labelledby="shortlist-title" hidden>
+    <button class="shortlist-close" type="button" aria-label="Dismiss introduction">×</button>
+    <header class="shortlist-heading">
+      <h2 id="shortlist-title">Shoe deal index</h2>
+      <p class="shortlist-edition" hidden>Most recent price check <time></time></p>
+    </header>
+    <p class="shortlist-note">Find shoes priced below Amazon’s listed reference price or offered with a coupon. Filter by size and budget, then check your pair on Amazon.</p>
+    <div class="shortlist-links"><a href="/50" data-link>Shoes under $50 →</a><button type="button" class="shortlist-invite" hidden aria-expanded="false" aria-controls="shortlist-form">Preview weekly signup</button></div>
+    <form class="shortlist-form" id="shortlist-form" hidden>
+      <p class="shortlist-note" id="signup-preview-note">Test form only. Use a sample email address. Submitting logs the test without saving the address or sending email.</p>
+      <label for="shortlist-email">Email address</label>
+      <div class="shortlist-fields"><input id="shortlist-email" name="email" type="email" spellcheck="false" aria-describedby="signup-preview-note" autocomplete="email" maxlength="254" required><button type="submit">Test signup</button></div>
+      <p class="shortlist-status" role="status"></p>
+    </form>
+  </section>
+  <main id="app" tabindex="-1"></main>
+  <p id="catalog-status" class="sr-only" role="status" aria-atomic="true"></p>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a><div><strong>Browse observed shoe deals.</strong> <button class="shortlist-reopen" hidden type="button">Preview weekly signup</button><p>Prices and offers were observed on the dates shown. Reference prices are Amazon listing claims. Check the current price, coupon terms, and eligible options before buying.</p></div></div></footer>
   <a class="go-to-top" href="#top"><span aria-hidden="true">&uarr;</span> Go to top</a>
 </body>
 </html>

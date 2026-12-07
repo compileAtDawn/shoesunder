@@ -1,0 +1,67 @@
+/* Put .su-home on the existing link and wrap its visible logo in .su-lockup.
+   The script in the example adds .su-play once the left gutter is measured. */
+.su-home {
+  --su-duration: 1350ms;
+  --su-travel: 48px;
+  display: inline-flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.su-home > .su-lockup {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+}
+
+/* The logo always has its natural size. The character occupies no layout space. */
+@media (prefers-reduced-motion: no-preference) {
+  .su-home.su-play > .su-lockup {
+    animation: su-push var(--su-duration) both;
+  }
+
+  .su-home.su-play > .su-lockup::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    width: 46px;
+    height: 42px;
+    pointer-events: none;
+    background: url("./shoesunder-runner.svg") 0 0 / 600% 100% no-repeat;
+    animation: su-stride var(--su-duration) step-end both,
+               su-release var(--su-duration) linear both;
+  }
+}
+
+/* The first pause gives the runner time to plant both hands.
+   Ease out before releasing the tile so the wordmark lands cleanly. */
+@keyframes su-push {
+  0%, 10% {
+    transform: translateX(calc(-1 * var(--su-travel)));
+    animation-timing-function: cubic-bezier(.4, 0, .72, .58);
+  }
+  30% {
+    transform: translateX(calc(-.84 * var(--su-travel)));
+    animation-timing-function: linear;
+  }
+  65% {
+    transform: translateX(calc(-.18 * var(--su-travel)));
+    animation-timing-function: ease-out;
+  }
+  82%, 100% { transform: translateX(0); }
+}
+
+/* One sprite cell per pose. A planted shoe travels back as the logo moves forward. */
+@keyframes su-stride {
+  0%, 53%      { background-position-x: 0%; }
+  19%, 58%     { background-position-x: 20%; }
+  29%, 63%     { background-position-x: 40%; }
+  36%, 70%     { background-position-x: 60%; }
+  42%, 82%, 100% { background-position-x: 80%; }
+  48%          { background-position-x: 100%; }
+}
+@keyframes su-release {
+  0%, 79% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}

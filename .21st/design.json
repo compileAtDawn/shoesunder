@@ -31,7 +31,7 @@
     "motion": {
       "menuEntrance": "160ms fade and 4px rise",
       "controlFeedback": "120-160ms color and shadow transitions",
-      "cardHover": "2px lift and 6% image scale on fine pointers"
+      "cardHover": "3px spring lift for a mouse pointer; shorter entrances on mobile"
     },
     "density": "compact"
   },
@@ -41,13 +41,13 @@
     "patterns": []
   },
   "constraints": {
-    "must": ["Keep the catalog filters in one compact row", "Preserve visible keyboard focus and reduced-motion behavior"],
+    "must": ["Keep the primary mobile actions together beside Today’s Picks; use the separate compact grid for catalog dropdowns", "Preserve visible keyboard focus and reduced-motion behavior"],
     "avoid": ["Touch hover flashes", "Animating the full product grid on load"]
   },
   "decisions": [
     {
       "area": "catalog interactions",
-      "choice": "Use restrained CSS motion on the existing native controls, with hover effects limited to fine pointers.",
+      "choice": "Use CSS transitions for native controls and Motion for card, page and drawer animations. Respect reduced motion.",
       "references": [
         "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
         "https://21st.dev/@alexander-rukin/components/chip",
@@ -56,7 +56,7 @@
     },
     {
       "area": "sorting and product navigation",
-      "choice": "Place price sort and a single discount button together beside the deal count. The discount button cycles biggest first, smallest first and default. Use a brief surface response for filter choices and a short directional detail-image slide with a faint trail, without scaling the shoe.",
+      "choice": "On mobile, group search, Price, Discount and Coupons beside Today’s Picks. The discount button cycles biggest first, smallest first and default. Use a short directional detail-image slide. Keep the image trail on desktop only.",
       "references": [
         "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
         "https://21st.dev/@alexander-rukin/components/chip"
@@ -74,7 +74,7 @@
     },
     {
       "area": "shopper color themes",
-      "choice": "Offer Coral, Blue, Teal, Forest, and Violet accents in a compact header menu. Keep white and cool-gray catalog and product backgrounds and dark text in every theme so product photos remain consistent. Tint only the Today's Picks callout and panel. Save the shopper's choice across routes and visits; Coral is the default.",
+      "choice": "Use Coral for the storefront and keep the alternative palettes available in theme.css. Keep white and cool-gray catalog and product backgrounds and dark text in every theme so product photos remain consistent. Tint only the Today's Picks callout and panel.",
       "references": [
         "https://21st.dev/%40zweiundeins/components/theme-switch",
         "https://www.nngroup.com/articles/color-enhance-design/",
@@ -88,7 +88,7 @@
     },
     {
       "area": "site header",
-      "choice": "Place the shoe icon and ShoesUnder wordmark in the dark masthead, with the Amazon price note directly below them. Keep catalog filters on the white row below.",
+      "choice": "Place the shoe icon and ShoesUnder wordmark in the dark masthead, above the catalog filters. Keep price information in the introduction, product details and footer.",
       "references": []
     },
     {

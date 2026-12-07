@@ -1,17 +1,21 @@
 # ShoesUnder handoff
 
-## Current status
+ShoesUnder helps shoppers find discounted shoes by size and budget and open the matching Amazon listing. An offer needs an observed price and either a higher Amazon reference price or an explicit percentage coupon. The grid shows offers with an ASIN-matched photo. Check the selected size, availability and current terms on Amazon.
 
-The site now lists observed shoe offers only. The source has 927 unique Amazon ASIN records, with 587 offer records and 533 image-backed offers shown in listings. Search terms include shoe, crocs, boot, boots, sneaker, and sneakers. Cards show percentage off when Amazon provided a higher `List` reference price; coupons and limited time labels are shown without a calculated percentage when no comparable reference price was present. Product detail pages explain the offer basis. Prices and offers are dated observations, not live guarantees.
+## Working on the interface
 
-The working tree contains UI changes for compact budget navigation, styled filter menus, reduced text selection on clickable controls, and mobile menu behavior. Cards and details use locally saved ASIN-matched Amazon photos where available and a neutral fallback otherwise. Audience filters and metadata distinguish Men, Women, Kids, Unisex, and Not specified. Accessory listings such as shoe trees are excluded.
+For design work, start with the [DESIGN.md handoff](docs/design-handoff.md). It explains how to use the local reference collection, translate a reference into ShoesUnder styles, and check the result on a phone.
 
-JEV was disabled and uninstalled at the user's request. Its router, skill, credentials, agent profiles, and global AGENTS.md were removed. A backup remains at `C:/Users/Ashwin/JEV-backup-20261205-203702`. Do not run JEV automatically.
+The storefront uses vanilla JavaScript and CSS. Edit shared entry markup in both [the catalog](public/index.html) and [Today’s Picks](public/today/index.html). The test suite checks that those files match. The server serves the storefront from `public/`; the logo and animation studies in `docs/` and `work/` are separate previews.
 
-## Verification completed
+## Current behavior
 
-The earlier browser review covered the original pages. The new deal and audience changes have been checked with Node tests and the production build, but still need fresh visual review. 874 of 927 records have ASIN-matched local images; other cards use a neutral fallback. Browser-visible prices and offer terms should be reconfirmed on Amazon before purchase.
+- The first catalog visit shows the deal criteria and the most recent price check. Use `/#weekly-shortlist` to inspect the banner after dismissal.
+- On mobile, the magnifier beside Price expands into a search field. Updating the query keeps keyboard focus and announces the new count. The sticky filter row hides on downward scroll and returns on upward scroll. An open dropdown keeps it visible.
+- Weekly email delivery is pending. The public catalog hides the signup. The explicit preview accepts a sample address and logs a test event without saving the address. See the [signup handoff](README.md#weekly-shortlist-signup).
 
-Use `C:/Source/ui-ux-designs` as the style reference. The user-provided side-by-side comparison screenshot is available in this conversation; its temporary local copy is `C:/Users/Ashwin/AppData/Local/Temp/codex-clipboard-Y1gDti.png`. It shows the desired compact listing density on the left and the ShoesUnder page on the right. The temporary path may not survive a restart.
+## Running and checking the site
 
-The current UI edits are uncommitted. Check `git status` before changing files and preserve the existing work.
+Run `npm run dev` and open `http://localhost:3000`. Run `npm test` for catalog and route regressions and `npm run build` to validate the data and generate `dist/`. The last mobile browser pass checked the filter row at 320, 390 and 740 pixels, desktop at 1024 pixels, keyboard skip navigation, the live results count, and the preview signup. Repeat the affected browser checks after UI changes.
+
+For data refreshes, static hosting and direct product URLs, see the [project README](README.md). JEV remains disabled.

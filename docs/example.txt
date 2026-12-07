@@ -1,0 +1,11 @@
+<!-- In your page <head> -->
+<link rel="stylesheet" href="/brand/shoesunder-push.css">
+<script defer src="/brand/shoesunder-push.js"></script>
+
+<!-- In your header -->
+<a href="/" class="su-home" aria-label="ShoesUnder home">
+  <span class="su-lockup">
+    <!-- Use your current logo asset and its existing dimensions here. -->
+    <img src="/brand/your-existing-logo.svg" alt="">
+  </span>
+</a>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276" height="42" viewBox="0 0 276 42">
+  <title>Six poses of the ShoesUnder runner pushing to the right</title>
+  <style>
+    path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .su-near { stroke: #182334; stroke-width: 3.1; }
+    .su-far { stroke: #667384; stroke-width: 2.7; }
+    .su-torso { stroke: #182334; stroke-width: 4.7; }
+    .su-neck { stroke: #182334; stroke-width: 2.6; }
+  </style>
+  <defs>
+    <g id="upper-body" color="#182334">
+      <path class="su-far" d="M28 12.3 36.8 16.7 45 16.7 45.5 14.6"/>
+      <path class="su-torso" d="M18 23 Q21 17 28.7 12.1"/>
+      <path class="su-near" d="M27.5 13.5 35.3 21 44.9 21.3 45.4 19.2"/>
+      <path class="su-neck" d="m28.7 12.4 2.6-2.7"/>
+      <ellipse cx="33.1" cy="6.9" rx="4.2" ry="4.6" fill="currentColor" transform="rotate(18 33.1 6.9)"/>
+    </g>
+  </defs>
+  <svg x="0" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 12 31 5 37 7.8 39.3"/>
+    <path class="su-near" d="M18 23 26.1 29.3 21.5 38.8 25.4 39.2"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+  <svg x="46" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 13.3 32 4.8 31.1 5.2 34"/>
+    <path class="su-near" d="M18 23 23.3 31.2 17.6 39 21.4 39.2"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+  <svg x="92" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 24.6 27.5 17.2 33.4 20.5 34.3"/>
+    <path class="su-near" d="M18 23 17.7 32.1 10.1 38.8 13.9 39.2"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+  <svg x="138" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 26.1 29.3 21.5 38.8 25.4 39.2"/>
+    <path class="su-near" d="M18 23 12 31 5 37 7.8 39.3"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+  <svg x="184" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 23.3 31.2 17.6 39 21.4 39.2"/>
+    <path class="su-near" d="M18 23 13.3 32 4.8 31.1 5.2 34"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+  <svg x="230" width="46" height="42" viewBox="0 0 46 42" overflow="hidden">
+    <path class="su-far" d="M18 23 17.7 32.1 10.1 38.8 13.9 39.2"/>
+    <path class="su-near" d="M18 23 24.6 27.5 17.2 33.4 20.5 34.3"/>
+    <use xlink:href="#upper-body"/>
+  </svg>
+</svg>

@@ -1,0 +1,137 @@
+<style>
+  #everyone-gestures .audience-stage {
+    display: grid;
+    place-items: center;
+    min-height: 124px;
+    padding: 16px;
+    font: 700 14px/1.3 "Segoe UI", sans-serif;
+    color: #192331;
+  }
+  #everyone-gestures .option-sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
+    border: 1px solid #d8dfe8;
+    border-radius: 12px;
+    background: white;
+  }
+  #everyone-gestures .gesture {
+    position: relative;
+    width: 40px;
+    height: 28px;
+    color: #292d34;
+  }
+  #everyone-gestures .part {
+    display: block;
+    position: absolute;
+    transform-origin: 50% 90%;
+  }
+  #everyone-gestures .part svg { display: block; width: 100%; height: 100%; }
+  #everyone-gestures .person { width: 19px; height: 21px; bottom: 2px; }
+  #everyone-gestures .person svg { stroke-width: 1.9; }
+  #everyone-gestures .person svg circle { fill: var(--skin); }
+  #everyone-gestures .person svg path { fill: var(--shirt); }
+  #everyone-gestures .person.left { left: 0; --skin: #d59669; --shirt: #71b6aa; }
+  #everyone-gestures .person.center { left: 10px; bottom: 0; --skin: #ad7354; --shirt: #ffbe57; }
+  #everyone-gestures .person.right { right: 0; --skin: #f4c4a1; --shirt: #ee846f; }
+  #everyone-gestures .palm { top: 4px; width: 19px; height: 22px; }
+  #everyone-gestures .palm svg { stroke-width: 1.7; }
+  #everyone-gestures .palm.left { left: 0; transform: rotate(-13deg); }
+  #everyone-gestures .palm.left svg { transform: scaleX(-1); fill: #e5b285; }
+  #everyone-gestures .palm.right { right: 0; transform: rotate(13deg); }
+  #everyone-gestures .palm.right svg { fill: #bb805f; }
+  #everyone-gestures .spark { left: 17px; top: 0; width: 7px; height: 7px; opacity: 0; }
+  #everyone-gestures .spark svg { fill: #ffc24c; }
+  #everyone-gestures .step { color: #2d5a60; transform: rotate(60deg); }
+  #everyone-gestures .step svg { stroke-width: 1.6; fill: #79bfb3; }
+  #everyone-gestures .step.small { width: 13px; height: 13px; left: 0; bottom: 1px; }
+  #everyone-gestures .step.medium { width: 16px; height: 16px; left: 11px; bottom: 5px; }
+  #everyone-gestures .step.large { width: 18px; height: 18px; left: 22px; bottom: 9px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #everyone-gestures .part {
+      animation: var(--move, none) var(--period, 1.8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      animation-play-state: var(--play, running);
+    }
+    #everyone-gestures .person { --move: everyone-crowd-hop; }
+    #everyone-gestures .person.center { --delay: .14s; }
+    #everyone-gestures .person.right { --delay: .28s; }
+    #everyone-gestures .palm.left { --move: everyone-five-left; }
+    #everyone-gestures .palm.right { --move: everyone-five-right; }
+    #everyone-gestures .spark { --move: everyone-five-spark; }
+    #everyone-gestures .step { --move: everyone-trail; }
+    #everyone-gestures .step.medium { --delay: .18s; }
+    #everyone-gestures .step.large { --delay: .36s; }
+  }
+  @keyframes everyone-crowd-hop {
+    0%, 48%, 100% { transform: none; }
+    12% { transform: scale(1.04,.94); }
+    28% { transform: translateY(-5px) rotate(-5deg); }
+  }
+  @keyframes everyone-five-left {
+    0%, 68%, 100% { transform: rotate(-13deg); }
+    24% { transform: translate(-1px,1px) rotate(-23deg); }
+    41%, 46% { transform: translate(2px,-2px) rotate(16deg); }
+  }
+  @keyframes everyone-five-right {
+    0%, 68%, 100% { transform: rotate(13deg); }
+    24% { transform: translate(1px,1px) rotate(23deg); }
+    41%, 46% { transform: translate(-2px,-2px) rotate(-16deg); }
+  }
+  @keyframes everyone-five-spark {
+    0%, 37%, 63%, 100% { opacity: 0; transform: scale(.5); }
+    43%, 49% { opacity: 1; transform: translateY(-2px) scale(1.15); }
+  }
+  @keyframes everyone-trail {
+    0%, 48%, 100% { opacity: .38; transform: rotate(60deg); }
+    17% { opacity: 1; transform: translate(0,-2px) rotate(54deg) scale(1.1); }
+    29% { opacity: 1; transform: rotate(60deg); }
+  }
+</style>
+<div id="everyone-gestures" class="viz-carousel viz-dotted-background" aria-label="Everyone animation alternatives">
+  <section data-variant="Crowd wave" aria-label="Three people bounce in sequence like a stadium wave">
+    <div class="audience-stage"><div class="option-sample">
+      <span class="gesture" aria-hidden="true">
+        <span class="part person left"><i data-lucide="user-round"></i></span>
+        <span class="part person right"><i data-lucide="user-round"></i></span>
+        <span class="part person center"><i data-lucide="user-round"></i></span>
+      </span>
+      Everyone
+    </div></div>
+  </section>
+  <section data-variant="High five" aria-label="Two hands meet with a little spark" hidden>
+    <div class="audience-stage"><div class="option-sample">
+      <span class="gesture" aria-hidden="true">
+        <span class="part palm left"><i data-lucide="hand"></i></span>
+        <span class="part palm right"><i data-lucide="hand"></i></span>
+        <span class="part spark"><i data-lucide="sparkle"></i></span>
+      </span>
+      Everyone
+    </div></div>
+  </section>
+  <section data-variant="Footstep parade" aria-label="Three sizes of footprints step across in turn" hidden>
+    <div class="audience-stage"><div class="option-sample">
+      <span class="gesture" aria-hidden="true">
+        <span class="part step small"><i data-lucide="footprints"></i></span>
+        <span class="part step medium"><i data-lucide="footprints"></i></span>
+        <span class="part step large"><i data-lucide="footprints"></i></span>
+      </span>
+      Everyone
+    </div></div>
+  </section>
+</div>
+<script>
+  if (globalThis.Tweak) {
+    const preview = document.getElementById('everyone-gestures');
+    for (const variant of preview.querySelectorAll('[data-variant]')) {
+      const state = { playing: true, duration: 1.8 };
+      const tweak = new Tweak({ container: variant, onChange() {
+        variant.style.setProperty('--play', state.playing ? 'running' : 'paused');
+        variant.style.setProperty('--period', state.duration + 's');
+      } });
+      tweak.addToggle(state, 'playing', { label: 'Play animation' });
+      tweak.addSlider(state, 'duration', { label: 'Loop duration', min: 1.2, max: 3, step: .1, unit: 's' });
+    }
+  }
+</script>

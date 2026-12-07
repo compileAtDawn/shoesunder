@@ -2,6 +2,8 @@
 
 A responsive shoe deals site built from dated Amazon search observations. Product names, links, prices, offer labels, and ASIN-matched photos come from Amazon search and product pages. There is no live inventory, payment flow, or checkout.
 
+For the current implementation and outstanding work, read the [maintainer handoff](HANDOFF.md). For interface changes, use the [DESIGN.md handoff](docs/design-handoff.md).
+
 ## Product vision and roadmap
 
 ShoesUnder helps shoppers find dated Amazon shoe offers. The collector follows Amazon’s next-page links through the configured footwear departments and style searches. A full refresh retires offers it could not reconfirm. A partial refresh preserves earlier dated offers unless there is new price evidence for that pair.
@@ -10,7 +12,7 @@ Listings require a price and either a higher observed list or typical price or a
 
 ## Requirements
 
-Node.js 20 or newer. No package installation or external network access is required to develop, build, or test locally.
+Use Node.js 20 or newer. The storefront serves Motion from `public/assets/motion.js` and includes its license. The local server, build and tests use Node built-ins. Run `npm ci` when working with the pinned animation packages. GSAP is installed as a project dependency; the storefront currently uses Motion and CSS.
 
 ## Local development
 
@@ -54,11 +56,15 @@ Tests cover combined filters, budget thresholds, route and query state, direct p
 
 ## Browsing
 
-Today’s Picks appears at the left of the results row in every catalog view. The link opens `/today`, a curated shortlist of eight observed shoe offers. Four curated editions rotate at 00:00 UTC, and the page shows a countdown to the next selection. Edit the ASIN editions in `public/todays-picks.js` to change the featured shoes; keep valid deals with images. The rotation changes the selection, not the observed prices or offer dates. Filters are encoded in the URL, so results can be bookmarked or shared. All listed products have an observed offer; `/deals` is an alias for the full listing. Product pages display the offer basis and link to Amazon to confirm current terms. Listing cards show color, while product pages show recorded sizes as compact cells. Gray cells are gaps within the recorded size range, not a live stock check. Opening a product briefly slides the shoe into place with a faint trail, without changing its size. Holding a shoe image enlarges its image tile in place; releasing or scrolling restores it.
+Today’s Picks appears at the left of the results row in every catalog view. The link opens `/today`, a curated shortlist of eight observed shoe offers. Four curated editions rotate at 00:00 UTC, and the page shows a countdown to the next selection. Edit the ASIN editions in `public/todays-picks.js` to change the featured shoes; keep valid deals with images. The rotation changes the selection, not the observed prices or offer dates. Filters are encoded in the URL, so results can be bookmarked or shared. All listed products have an observed offer; `/deals` is an alias for the full listing. Product pages display the offer basis and link to Amazon to confirm current terms. Listing cards show color, while product pages show recorded sizes as compact cells. Gray cells are gaps within the recorded size range, not a live stock check. Opening a product briefly slides its photo into place. Mobile uses a shorter movement and omits the desktop image trail. Holding a shoe image enlarges its image tile in place; releasing or scrolling restores it.
 
-### Brands
+### Mobile catalog
 
-The catalog includes coupon-only offers by default. Turn off **Include coupons** to see only observed price reductions. The URL records the choice, and coupon cards display the observed item price before applying the coupon.
+At widths up to 740px the search icon, Price, Discount and Coupons sit beside Today’s Picks. Tap search to expand the field. The results count updates as you type. The filter row tucks away on downward scroll and returns on upward scroll, staying visible while a dropdown is open. The first keyboard link skips to the deals. The icon guide opens from the lower right.
+
+### Coupons and brands
+
+The catalog includes coupon-only offers by default. Turn off **Include coupons** (**Coupons** on mobile) to see offers priced below Amazon’s listed reference price. The URL records the choice, and coupon cards display the observed item price before applying the coupon.
 
 Open **Brands** to search the brand names and check one or more entries. Results match any checked brand and still respect the other active filters. **Clear** removes the brand selections while keeping the other filters. Brand selections can be shared with repeated URL parameters, such as `/?brand=new+balance&brand=asics`.
 
@@ -78,3 +84,9 @@ Coral is the storefront palette. The alternative palettes and theme-switching co
 
 `public/theme.css` owns the palettes. Component rules in `public/styles.css` use its `--su-*` tokens, including the logo. The shared base keeps the canvas, hero, and product tiles neutral; each theme changes the logo, actions, highlights, focus color, and Picks tint. This follows [Nielsen Norman Group's guidance on color and visual hierarchy](https://www.nngroup.com/articles/color-enhance-design/) and checks key text combinations against [WCAG 2.2 contrast guidance](https://www.w3.org/TR/WCAG22/#contrast-minimum). Color alone cannot guarantee engagement; compare actual shopper behavior before treating one accent as a winner.
 
+
+## Weekly Shortlist signup
+
+**Email integration is pending.** Regular visitors see the catalog introduction without a signup invitation. Open `/?preview=shortlist#weekly-shortlist` to test the form or reopen it from the preview footer. Use a sample email address. A valid submission displays a test confirmation and logs an event in the browser console. The event omits the address. The form does not store subscribers or send email.
+
+Before launching weekly delivery, connect the form to the email provider, handle subscription confirmation and unsubscribe requests, and configure the weekly send.

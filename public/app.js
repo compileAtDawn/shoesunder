@@ -1,3 +1,4 @@
+import { animatePage } from './page-motion.js';
 import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
@@ -271,11 +272,14 @@ function pagination(page, pageCount) {
   </nav>`;
 }
 
+const searchIcon = "<svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.6\"/><path d=\"m13 13 4 4\"/></svg>";
+
 function catalogSearch(query, filtered) {
   const label = filtered ? 'Search these results' : 'Search shoes';
-  return `<form class="catalog-search" role="search" aria-label="Catalog search">
-    <button type="submit" aria-label="Submit search"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6"/><path d="m13 13 4 4"/></svg></button>
+  return `<form id="catalog-search" class="catalog-search" role="search" aria-label="Catalog search">
+    <button type="submit" aria-label="Submit search">${searchIcon}</button>
     <input type="search" name="q" aria-label="${label}" placeholder="${filtered ? 'Search results' : label}" value="${escapeHtml(query)}" enterkeyhint="search" autocomplete="off">
+    <button class="search-close" type="button" aria-label="Close search">×</button>
   </form>`;
 }
 
@@ -327,7 +331,7 @@ function catalog(state, listing, animate = false) {
       <div class="guide-examples">${guideExamples(items)}</div>
     </section>
   </div></div>
-  <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p>${catalogSearch(state.query, filtered)}<div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button><label class="discount-sort-button coupon-filter"><input type="checkbox" name="include-coupons"${state.includeCoupons ? ' checked' : ''}> Include coupons</label></div></div>
+  <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p>${catalogSearch(state.query, filtered)}<div class="results-actions"><button class="search-toggle" type="button" aria-controls="catalog-search" aria-expanded="false" aria-label="Search shoes">${searchIcon}</button>${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high',compactLabel:'Price ↑'},{value:'price-desc',label:'High to low',compactLabel:'Price ↓'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button><label class="discount-sort-button coupon-filter"><input type="checkbox" name="include-coupons"${state.includeCoupons ? ' checked' : ''} aria-label="Include coupons"> <span class="coupon-full">Include coupons</span><span class="coupon-short">Coupons</span></label></div></div>
 
   ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
   ${pagination(page, pageCount)}
@@ -466,8 +470,15 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     if (selectedMenu) refreshFilterToolbar(headerControls, toolbar, selectedMenu);
     else if (toolbar) headerControls?.append?.(toolbar);
     if (highlightFilter) document.getElementById?.(highlightFilter)?.classList.add('is-changed');
+
     if (revealClear) headerControls?.querySelector?.('.clear-filters')?.classList.add('is-new');
   }
+  const status = document.getElementById?.('catalog-status');
+  const summary = app.querySelector?.('.results-summary')?.textContent;
+  const announcement = summary && state.query ? `${summary} for “${state.query}”` : summary || '';
+  if (status && status.textContent !== announcement) status.textContent = announcement;
+  animatePage(app, state.path, animateCatalog);
+  document.dispatchEvent?.(new Event('catalog-rendered'));
 }
 
 function navigate(url, { card = null, highlightFilter = null, revealClear = false } = {}) {
@@ -484,6 +495,35 @@ function navigate(url, { card = null, highlightFilter = null, revealClear = fals
 let searchTimer;
 let editingSearch = false;
 
+function setSearchExpanded(form, expanded, animate = false) {
+  const row = form.closest('.results-line');
+  const toggle = row.querySelector('.search-toggle');
+  const origin = toggle.getBoundingClientRect().left - row.getBoundingClientRect().left;
+  row.classList.toggle('search-expanded', expanded);
+  toggle.setAttribute('aria-expanded', String(expanded));
+  if (expanded) {
+    if (animate && window.Motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const right = Math.max(0, row.clientWidth - origin - toggle.offsetWidth);
+      window.Motion.animate(form, { clipPath: [`inset(0 ${right}px 0 ${origin}px round 10px)`, 'inset(0 0px 0 0px round 10px)'] }, { duration: 0.2, ease: 'easeOut' });
+    }
+    form.elements.q.focus({ preventScroll: true });
+  } else toggle.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest?.('.search-toggle, .search-close');
+  if (!button) return;
+  const form = button.closest('.results-line').querySelector('.catalog-search');
+  setSearchExpanded(form, button.matches('.search-toggle'), true);
+});
+document.addEventListener('keydown', event => {
+  const form = event.target.closest?.('.search-expanded .catalog-search');
+  if (event.key === 'Escape' && form) {
+    event.preventDefault();
+    setSearchExpanded(form, false);
+  }
+});
+
 function applySearch(input, keepFocus) {
   clearTimeout(searchTimer);
   if (!input.isConnected) return;
@@ -495,12 +535,14 @@ function applySearch(input, keepFocus) {
   url.searchParams.delete('page');
   const value = input.value;
   const caret = input.selectionStart;
+  const expanded = !!input.closest('.search-expanded');
   if (editingSearch) history.replaceState(null, '', url);
   else history.pushState(null, '', url);
   render();
   editingSearch = keepFocus;
   if (keepFocus) {
     const next = document.querySelector('.catalog-search input');
+    if (expanded) setSearchExpanded(next.form, true);
     next.value = value;
     next.focus({ preventScroll: true });
     next.setSelectionRange(caret, caret);
@@ -526,6 +568,8 @@ document.addEventListener('submit', event => {
   event.preventDefault();
   applySearch(event.target.elements.q, false);
   editingSearch = false;
+  const expanded = document.querySelector('.search-expanded .catalog-search');
+  if (expanded) setSearchExpanded(expanded, false);
   document.querySelector('.results-summary')?.focus({ preventScroll: true });
 });
 document.addEventListener('focusout', event => {

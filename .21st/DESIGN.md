@@ -32,7 +32,7 @@ Generated from project sources at 2026-12-06T04:06:33.179Z.
 
 ### Must
 
-- Keep the catalog filters in one compact row.
+- Group search, Price, Discount and Coupons beside Today’s Picks on mobile. Keep the catalog dropdowns in a separate compact grid.
 - Preserve visible keyboard focus and reduced-motion behavior.
 
 ### Avoid
@@ -42,5 +42,7 @@ Generated from project sources at 2026-12-06T04:06:33.179Z.
 
 ## Decisions
 
-- Use restrained CSS motion on the existing native controls, with hover effects limited to fine pointers. References: [Animated Dropdown](https://21st.dev/@Shatlyk1011/components/animated-dropdown), [Filter Chip](https://21st.dev/@alexander-rukin/components/chip), and [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button).
+See the [design handoff](../docs/design-handoff.md) for reference selection, file ownership and responsive checks.
+
+- Use CSS for native control transitions and Motion for card, page and drawer animations. Honor reduced motion. References: [Animated Dropdown](https://21st.dev/@Shatlyk1011/components/animated-dropdown), [Filter Chip](https://21st.dev/@alexander-rukin/components/chip), and [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button).
 - Keep white and cool-gray catalog and product backgrounds across Coral, Blue, Teal, Forest, and Violet themes. Tint the Today's Picks callout and panel with the selected accent. Coral is the default. Product detail titles do not add a trailing dot.
