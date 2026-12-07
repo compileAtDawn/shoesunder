@@ -21,6 +21,9 @@ function offerLabel(p) {
   if (p.couponPercent !== null) offers.push(`${p.couponPercent}% coupon`);
   return offers.join(' · ');
 }
+function offerBadge(p) {
+  return `<span class="product-badge${p.discountPercent === null ? ' coupon-badge' : ''}">${escapeHtml(offerLabel(p))}</span>`;
+}
 const offerNote = p => p.discountPercent !== null ? `Compared with Amazon's listed ${money(p.referencePrice)} ${p.referencePriceType} price` : `Amazon advertised a ${p.couponPercent}% coupon for this offer`;
 const placeholder = () => '<span role="img" aria-label="Product image unavailable">Product image unavailable</span>';
 const productImage = (p, priority = false) => p.image
@@ -85,21 +88,20 @@ function startPress(source, id, x, y, target) {
   activePress = press;
 }
 
-function productCard(p, returnUrl, { featured = false, catalogTile = false } = {}) {
+function productCard(p, returnUrl, { catalogTile = false } = {}) {
   const href = `/shoe/${p.slug}?from=${encodeURIComponent(returnUrl)}`;
   const metadata = p.color;
   const audience = escapeHtml(p.audience);
   const category = escapeHtml(p.category);
   const observation = catalogTile ? '' : observationText(p);
-  const offer = offerLabel(p);
   const price = `<div class="price">${priceMarkup(p, observation)}</div>`;
   const comparison = [
     p.discountPercent !== null && `${p.discountPercent}% off the ${money(p.referencePrice)} ${p.referencePriceType} price`,
     p.couponPercent !== null && `before coupon, ${p.couponPercent}% coupon`
   ].filter(Boolean).join(', ');
-  return `<article class="product-card${featured ? ' picks-card' : ''}">
+  return `<article class="product-card">
     <a class="card-photo" href="${href}" data-link tabindex="-1" aria-hidden="true">
-    <div class="product-art">${productImage(p)}<span class="product-badge${p.discountPercent === null ? ' coupon-badge' : ''}">${escapeHtml(offer)}</span></div>
+    <div class="product-art">${productImage(p)}${offerBadge(p)}</div>
     </a>
     <div class="product-info"><div>
       <div class="tile-meta"><span>${category}</span><span>${audience}</span></div>
@@ -136,7 +138,7 @@ function picksPage() {
     <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
       ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
       </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(countdown)}</span><span class="sr-only picks-timer-text">${countdownText(countdown)}</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
-      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true, catalogTile: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
+      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { catalogTile: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
     </div>
   </section>`;
 }
@@ -305,9 +307,9 @@ function homeIntro(returnUrl) {
     ${shoe ? `<article class="product-card home-feature">
       <a class="card-details home-feature-link" href="/shoe/${escapeHtml(shoe.slug)}?from=${encodeURIComponent(returnUrl)}" data-link aria-haspopup="dialog">
         <span class="home-feature-label">Featured pair</span>
-        <div class="product-art"><img src="${escapeHtml(shoe.image)}" alt="" draggable="false" fetchpriority="high" decoding="async"></div>
+        <div class="product-art"><img src="${escapeHtml(shoe.image)}" alt="" draggable="false" fetchpriority="high" decoding="async">${offerBadge(shoe)}</div>
         <div class="home-caption">
-          <div><strong class="home-model">${escapeHtml(shoe.name)}</strong><small>${escapeHtml(offerLabel(shoe))}</small></div>
+          <strong class="home-model">${escapeHtml(shoe.name)}</strong>
           <div class="home-price"><strong>${priceText(shoe)}</strong>${shoe.couponPercent !== null ? '<small>before coupon</small>' : ''}</div>
           ${shoe.offerVariant ? `<small class="home-variant">Size ${escapeHtml(shoe.offerVariant.size)} · ${escapeHtml(shoe.offerVariant.color)}</small>` : ''}
         </div>

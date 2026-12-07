@@ -184,12 +184,21 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(picks, /class="picks-timer"[^>]*>\s*<span>Next picks in<\/span>/);
     assert.equal((picks.match(/class="picks-time-tile"/g) || []).length, 3);
     assert.deepEqual([...picks.matchAll(/class="picks-time-next">\d{2}<\/span><\/span><small>([hms])<\/small>/g)].map(match => match[1]), ['h', 'm', 's']);
-    assert.equal((picks.match(/class="product-card picks-card"/g) || []).length, featuredEditions[0].length);
+    assert.equal((picks.match(/class="product-card"/g) || []).length, edition.length);
     assert.equal((picks.match(/class="card-amazon"/g) || []).length, edition.length);
     assert.doesNotMatch(picks, /View details/);
     assert.doesNotMatch(picks, /class="product-meta">Sizes /);
     assert.doesNotMatch(picks, /id="budget-filter"/);
     assert.match(picks, /from=%2Ftoday/);
+    globalThis.location = new URL('http://localhost/?q=' + edition[0].asin);
+    listeners.get('popstate')();
+    const firstCard = html => html.match(/<article class="product-card">[\s\S]*?<\/article>/)[0].replaceAll(/\?from=[^"]+/g, '');
+    const catalogCard = firstCard(elements.get('#app').innerHTML);
+    assert.equal(firstCard(picks), catalogCard);
+    const badge = catalogCard.match(/<span class="product-badge[^"]*">[^<]+<\/span>/)[0];
+    const feature = home.match(/<article class="product-card home-feature">[\s\S]*?<\/article>/)[0];
+    assert.ok(feature.includes(badge + '</div>'));
+    assert.doesNotMatch(feature.split('class="home-caption"')[1], /% off|% coupon/);
     const deal = products.find(p => p.deal && p.discountPercent);
     const motionClasses = new Set();
     elements.get('#app').querySelector = selector => selector === '.detail-art img' ? {

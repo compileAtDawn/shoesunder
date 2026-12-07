@@ -27,9 +27,7 @@ export function animatePage(root, path, updatingCatalog) {
       if (!entry.isIntersecting || !entry.target.isConnected) continue;
       observer.unobserve(entry.target);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
-      const featured = entry.target.matches('.picks-card');
-      const frames = featured ? { opacity: [mobile ? 0.8 : 0.3, 1], scale: [mobile ? 0.985 : 0.95, 1] }
-        : { opacity: [mobile ? 0.8 : 0.35, 1], translateY: [mobile ? 5 : updatingCatalog ? 8 : 18, 0] };
+      const frames = { opacity: [mobile ? 0.8 : 0.35, 1], translateY: [mobile ? 5 : updatingCatalog ? 8 : 18, 0] };
       enter([entry.target], frames, mobile ? 0 : Math.min(order++, 5) * 0.035);
     }
   }, { rootMargin: mobile ? '0px 0px 40px' : '0px' });

@@ -198,7 +198,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .price span, .detail-price span { flex-basis: 100%; }
 .product-meta { margin: 2px 0 5px; }
 .picks-page, .detail, .related, .shop-section { padding-bottom: clamp(44px, 6vw, 96px); }
-.picks-page { max-width: 1360px; }
 .picks-lead { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-block: 26px 18px; }
 .picks-lead h1, .detail-copy h1, .section-intro h2 { margin: 0; font-size: clamp(34px, 4.5vw, 64px); font-weight: 500; letter-spacing: -.06em; line-height: 1.04; }
 .picks-lead h1 { font-size: clamp(34px, 3.5vw, 54px); }
@@ -208,10 +207,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .picks-lead-actions > a, .detail-back-link, .information-back, .picks-empty a { text-decoration: underline; text-underline-offset: 4px; }
 .picks-timer { display: flex; align-items: center; gap: 6px; color: var(--su-text-subtle); font-size: 12px; }
 .picks-grid, .related .product-grid { --columns: 4; }
-.picks-grid .product-art { aspect-ratio: 3 / 2; max-height: clamp(125px, 18vh, 165px); }
-.picks-grid .product-art img { padding: 8px 6%; }
-.picks-grid .product-info { padding-top: 8px; }
-.picks-grid { gap: clamp(16px, 1.4vw, 24px) clamp(10px, 1.2vw, 18px); }
 .detail { max-width: 1320px; }
 .breadcrumbs { padding: 18px 0; font-size: 12px; color: var(--su-text-subtle); }
 .breadcrumbs a:hover { text-decoration: underline; }
@@ -511,6 +506,8 @@ html.photo-hold-active { overflow: hidden; overscroll-behavior: none; }
 }
 
 @media (min-width: 1181px) {
+  /* Four picks columns occupy four tracks of the five-column catalog. */
+  .picks-panel { width: calc(80% - var(--gallery-gap) / 5); margin-inline: auto; }
   #catalog-results .product-card:nth-child(5n+1), :is(.related, .picks-page) .product-card:nth-child(4n+1) { --zoom-origin: left; }
   #catalog-results .product-card:nth-child(5n), :is(.related, .picks-page) .product-card:nth-child(4n) { --zoom-origin: right; }
 }
