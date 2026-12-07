@@ -110,7 +110,7 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   ].filter(Boolean).join(', ');
   return `<article class="product-card${featured ? ' picks-card' : ''}">
     <a class="card-photo" href="${href}" data-link tabindex="-1" aria-hidden="true">
-    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offer)}</span>${catalogTile ? `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : ''}${photoAttributes(p)}</div>
+    <div class="product-art">${productImage(p)}<span class="product-badge${p.discountPercent === null ? ' coupon-badge' : ''}">${escapeHtml(offer)}</span>${catalogTile ? `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : ''}${photoAttributes(p)}</div>
     </a>
     <div class="product-info"><div>
       ${catalogTile ? `<div class="tile-meta"><span>${category}</span><span>${audience}</span></div>` : `<div class="eyebrow product-classification">
@@ -183,7 +183,7 @@ function brandMenu(selected) {
       <input type="checkbox" value="${escapeHtml(brand)}"${selected.includes(brand) ? ' checked' : ''}></label>`).join('');
     return `<div role="group" aria-labelledby="brand-group-${index}"><p class="filter-section" id="brand-group-${index}">${index ? 'More brands' : 'Popular brands'}</p>${choices}</div>`;
   }).join('');
-  return `<details class="filter-menu" id="brand-filter"><summary aria-label="Brands: ${escapeHtml(label)}">${single ? catalogIcon(brandIcon(single)) : ''}<strong>${escapeHtml(label)}</strong><span class="filter-chevron" aria-hidden="true"></span></summary>
+  return `<details class="filter-menu" id="brand-filter"><summary aria-label="Brands: ${escapeHtml(label)}"><span class="filter-label">Brand</span>${single ? catalogIcon(brandIcon(single)) : ''}<strong>${escapeHtml(label)}</strong><span class="filter-chevron" aria-hidden="true"></span></summary>
     <div class="filter-options brand-panel"><div class="brand-tools">
       <input class="brand-search" type="search" aria-label="Search brands" placeholder="Search brands" autocomplete="off">
       <button type="button" class="brand-clear" aria-label="Clear selected brands"${selected.length ? '' : ' disabled'}>Clear</button>
@@ -214,11 +214,9 @@ function applyBrandChoices(menu) {
   render({ drawerFacet: 'brand-filter' });
 }
 
-function filterMenu(id, label, options, selected, state, key, neutralLabel = null) {
+function filterMenu(id, label, options, selected, state, key) {
   const active = options.find(option => option.value === selected)
     ?? (selected && (key === 'material' || key === 'size') ? { label: selected } : options[0]);
-  const shown = neutralLabel && active === options[0] ? neutralLabel : active.label;
-  const summaryLabel = neutralLabel ? ` aria-label="${escapeHtml(label)}${key === 'sort' ? ' sort' : ''}: ${escapeHtml(active.label)}"` : '';
   const renderOption = option => {
     const current = option.value === selected;
     const href = escapeHtml(stateUrl({ ...state, [key]: option.value }));
@@ -235,8 +233,7 @@ function filterMenu(id, label, options, selected, state, key, neutralLabel = nul
     const fits = options.filter(fit => fit.fitSize === option.value).map(renderOption).join('');
     return `<div class="size-choice">${renderOption(option)}<div class="size-fits">${fits}</div></div>`;
   }).join('') : options.map(renderOption).join('');
-  const selectedIcon = active.icon && (active.value !== null || key === 'audience') ? ' data-selected' : '';
-  return `<details class="filter-menu" id="${id}"><summary${summaryLabel}${selectedIcon}>${active.swatch ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${active.swatch}"></span>` : catalogIcon(active.icon)}<span class="filter-label">${label}</span><strong${active.swatch ? ' class="sr-only"' : ''}><span class="filter-full">${escapeHtml(shown)}</span><span class="filter-compact">${escapeHtml(active.compactLabel ?? shown)}</span></strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
+  return `<details class="filter-menu" id="${id}"><summary><span class="filter-label">${label}</span>${active.swatch ? `<span class="color-swatch" aria-hidden="true" style="--swatch:${active.swatch}"></span>` : ''}<strong>${escapeHtml(active.label)}</strong><span class="filter-chevron" aria-hidden="true"></span></summary><div class="filter-options" aria-label="${label} options">${links}</div></details>`;
 }
 
 function pageUrl(page) {
@@ -324,6 +321,7 @@ function catalog(state, listing) {
   const chips = facetChips(state);
   const selected = Boolean(chips.length || state.category || state.audience || state.budget || state.query || state.sort !== 'featured');
   const brand = state.brands.length === 1 ? brandLabel(state.brands[0]) : '';
+  const broadenSearch = state.query && (chips.length || state.category || state.budget || state.audience);
   const heading = brand || (state.budget ? `Shoes under $${state.budget}` : state.category || 'Shoe deals');
   return `<section class="shop-section wrap" id="shop" tabindex="-1">
     <h1 class="sr-only">${escapeHtml(heading)}</h1>
@@ -343,7 +341,7 @@ function catalog(state, listing) {
         <select id="catalog-sort" aria-label="Sort deals">${sortChoices.map(([value, label]) => `<option value="${value}"${value === state.sort ? ' selected' : ''}>${label}</option>`).join('')}</select></div>
     </div>
     ${selected ? `<div class="active-filters">${chips.join('')}<a class="clear-filters" href="/" data-link>Clear filters</a></div>` : ''}
-    ${items.length ? `<div class="product-grid" id="catalog-results" tabindex="-1">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state" id="catalog-results" tabindex="-1"><h2>No matching deals</h2><p>Try another search or widen your filters.</p><a class="button" href="${state.query && (chips.length || state.category || state.budget || state.audience) ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link>Browse ${state.query && (chips.length || state.category || state.budget || state.audience) ? 'all search results' : 'all deals'}</a></div>`}
+    ${items.length ? `<div class="product-grid" id="catalog-results" tabindex="-1">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state" id="catalog-results" tabindex="-1"><h2>No matching deals</h2><p>Try another search or widen your filters.</p><a class="button" href="${broadenSearch ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link>Browse ${broadenSearch ? 'all search results' : 'all deals'}</a></div>`}
     ${pagination(page, pageCount)}
   </section>`;
 }
@@ -484,8 +482,9 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   const search = document.getElementById?.('catalog-search')?.elements.q;
   if (search) {
     search.value = currentListing ? state.query : '';
-    search.placeholder = currentListing && (state.budget || state.category || state.audience || facetChips(state).length) ? 'Search these results' : 'Search brand or model';
-    search.setAttribute('aria-label', search.placeholder);
+    const scoped = currentListing && (state.budget || state.category || state.audience || state.brands.length || state.size || state.material || state.color || state.lightning || state.offerType !== 'all');
+    search.placeholder = scoped ? 'Search results' : 'Search shoes';
+    search.setAttribute('aria-label', scoped ? 'Search these results' : 'Search shoes by brand or model');
   }
   for (const link of document.querySelectorAll?.('.masthead-links a[data-link], #mobile-navigation a[data-link]') ?? []) {
     const current = link.pathname === '/today' ? state.path === '/today' : Boolean(currentListing);

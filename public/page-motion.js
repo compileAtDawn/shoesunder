@@ -19,7 +19,6 @@ export function animatePage(root, path, updatingCatalog) {
     enter(root.querySelectorAll('.picks-lead h1, .picks-lead p, .picks-lead-actions'), { opacity: [0, 1], x: [mobile ? -8 : -20, 0] }, stagger(mobile ? 0.025 : 0.055));
   } else if (path.startsWith('/shoe/')) {
     enter(root.querySelectorAll('.detail-copy > .eyebrow, .detail-copy h1, .detail-price'), { opacity: [0, 1], y: [mobile ? 6 : 16, 0] }, stagger(mobile ? 0.025 : 0.06));
-
   }
 
   observer = new IntersectionObserver(entries => {

@@ -2,6 +2,12 @@
 
 Use a reference when there is a specific design decision to make. For example, how should a shopper scanning a two-column grid distinguish a coupon from a price below Amazon’s reference price?
 
+## Notes from the premium example
+
+The supplied `docs/premium example.html` leads with a compact masthead and an oversized index of shoe categories. Dark type marks the active category. Budget pills sit above portrait product photos on a gray canvas. The photo carries the offer label, leaving the caption for the shoe name and price.
+
+The storefront draws the index from the live catalog and keeps its five supported budgets. The strip shows the latest recorded price-check date. The drawer groups less frequent filters and updates its result count as shoppers choose. Product names open their existing detail URLs, preserving the selected filters on return.
+
 ## Find the reference
 
 The local collection is at `C:\Source\awesome-design-md`. Each `design-md/<name>/DESIGN.md` is a readable design analysis. Open it directly alongside ShoesUnder. On another machine, use the upstream collection or clone it alongside the project. There is no build step for these files. [Collection and usage](https://github.com/VoltAgent/awesome-design-md/tree/7bbe41f49bf73c902d5825b4374976c3be3f3f62)
@@ -21,8 +27,8 @@ For shoe cards, start with `design-md/nike/DESIGN.md`. Read **Layout**, **Compon
 | Spacing, responsive layout, typography, focus | [styles.css](../public/styles.css) |
 | Surface, text, border and accent colors | [theme.css](../public/theme.css) |
 | Page and card entrances | [page-motion.js](../public/page-motion.js) |
-| Mobile drawer and scrolling filter row | [navigation.js](../public/navigation.js) |
-| First-visit note and signup preview | [index.html](../public/index.html), [Today’s Picks entry](../public/today/index.html), [shortlist.js](../public/shortlist.js) |
+| Mobile navigation drawer | [navigation.js](../public/navigation.js) |
+| Price-check date and signup preview | [index.html](../public/index.html), [Today’s Picks entry](../public/today/index.html), [shortlist.js](../public/shortlist.js) |
 
 ### Example brief for the next designer or agent
 
@@ -30,6 +36,6 @@ For shoe cards, start with `design-md/nike/DESIGN.md`. Read **Layout**, **Compon
 
 ## Verify the result
 
-Run `npm test` and `npm run build`. Open the affected route in a browser. At 320px, check that the search icon, selected price sort, Discount and Coupons fit beside Today’s Picks. Open a dropdown and scroll, then close it and reverse direction. Test keyboard focus from **Skip to deals** through a product link. Repeat animated interactions with reduced motion enabled and check the desktop layout at 1024px.
+Run `npm test` and `npm run build`. Check the two-column gallery at 320px and 390px and the five-column gallery above 1180px. Select a category and budget, then use the drawer to search and select multiple brands. Verify the result count, keyboard focus on close, product detail return link and browser Back. Repeat with reduced motion enabled.
 
 For a review of the result, use the installed [web design guidelines](../.agents/skills/web-design-guidelines/SKILL.md) for interaction and accessibility, and the [writing guidelines](../.agents/skills/writing-guidelines/SKILL.md) for shopper-facing copy.
