@@ -171,7 +171,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     listeners.get('popstate')();
     assert.doesNotMatch(elements.get('#app').innerHTML, /id="budget-filter"/);
     assert.ok(budgetLinks(elements.get('#app').innerHTML).startsWith('<a href="/category/boots?audience=women" data-link><span>Any</span> <strong>budget</strong></a>'));
-    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/"/);
+    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/deals"/);
     globalThis.location = new URL('http://localhost/today');
     listeners.get('popstate')();
     const picks = elements.get('#app').innerHTML;

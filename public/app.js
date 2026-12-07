@@ -136,7 +136,7 @@ function picksPage() {
     <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
       ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
       </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(countdown)}</span><span class="sr-only picks-timer-text">${countdownText(countdown)}</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
-      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
+      ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true, catalogTile: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
     </div>
   </section>`;
 }
@@ -339,10 +339,12 @@ function catalog(state, listing) {
     <div class="catalog-bar">
       <nav class="budget-shortcuts" id="budget-shortcuts" aria-label="Shop by budget">${listingBudgets(state)}</nav>
       <nav class="audience-shortcuts" aria-label="Shop by audience">${audiences.map(audience => shortcut(state, 'audience', audience, audience)).join('')}</nav>
-      <div class="results-tools"><span>${total.toLocaleString('en-US')} ${total === 1 ? 'deal' : 'deals'}</span>
-        <select id="catalog-sort" aria-label="Sort deals">${sortChoices.map(([value, label]) => `<option value="${value}"${value === state.sort ? ' selected' : ''}>${label}</option>`).join('')}</select></div>
     </div>
-    ${selected ? `<div class="active-filters">${chips.join('')}<a class="clear-filters" href="/" data-link>Clear filters</a></div>` : ''}
+    <div class="results-tools">
+      <span class="result-count">${total.toLocaleString('en-US')} ${total === 1 ? 'deal' : 'deals'}</span>
+      <div class="active-filters">${selected ? '<a class="clear-filters" href="/deals" data-link>Clear filters</a>' : ''}${chips.join('')}</div>
+      <select id="catalog-sort" aria-label="Sort deals">${sortChoices.map(([value, label]) => `<option value="${value}"${value === state.sort ? ' selected' : ''}>${label}</option>`).join('')}</select>
+    </div>
     ${items.length ? `<div class="product-grid" id="catalog-results" tabindex="-1">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state" id="catalog-results" tabindex="-1"><h2>No matching deals</h2><p>Try another search or widen your filters.</p><a class="button" href="${broadenSearch ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link>Browse ${broadenSearch ? 'all search results' : 'all deals'}</a></div>`}
     ${pagination(page, pageCount)}
   </section>`;
@@ -588,14 +590,18 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   document.dispatchEvent?.(new Event('catalog-rendered'));
 }
 
-function navigate(url, { card = null, drawerFacet = null, fromCatalog = false } = {}) {
+function navigate(url, { card = null, drawerFacet = null, fromCatalog = false, pageLink = false } = {}) {
+  const toolbarTop = fromCatalog && !pageLink ? app.querySelector('.catalog-bar')?.getBoundingClientRect().top : undefined;
   const openingDetail = Boolean(card && url.startsWith('/shoe/'));
   const bounds = card?.getBoundingClientRect?.();
   const openingOffset = bounds && bounds.left + bounds.width / 2 >= window.innerWidth / 2 ? 24 : -24;
   history.pushState(null, '', url);
   render({ animateCatalog: !location.pathname.startsWith('/shoe/'), openingDetail, openingOffset, drawerFacet });
   if (!drawerFacet && (!location.pathname.startsWith('/shoe/') || !app.querySelector('.detail-layout'))) {
-    if (fromCatalog && app.querySelector('.home-lead')) document.getElementById('shop').scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (toolbarTop !== undefined && currentListing) {
+      const offset = app.querySelector('.catalog-bar').getBoundingClientRect().top - toolbarTop;
+      if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
+    } else if (fromCatalog && app.querySelector('.home-lead')) document.getElementById('shop').scrollIntoView({ block: 'start', behavior: 'instant' });
     else scrollTo({ top: 0, behavior: 'instant' });
   }
 }
@@ -845,7 +851,8 @@ document.addEventListener('click', e => {
   const shortcutNav = link.closest('.category-index, .audience-shortcuts');
   const shortcutLabel = link.textContent;
   const fromPageLink = Boolean(link.closest('.pagination'));
-  navigate(url.pathname + url.search, { card, drawerFacet, fromCatalog: Boolean(link.closest('#shop')) });
+  const clearFilters = link.matches('.clear-filters');
+  navigate(url.pathname + url.search, { card, drawerFacet, fromCatalog: Boolean(link.closest('#shop')), pageLink: fromPageLink });
   if (fromPageLink) document.getElementById('catalog-results')?.focus({ preventScroll: true });
   if (budgetShortcut) document.querySelector('#budget-shortcuts [aria-current="page"]')?.focus({ preventScroll: true });
   if (shortcutNav) {
@@ -853,7 +860,7 @@ document.addEventListener('click', e => {
     [...links].find(anchor => anchor.textContent === shortcutLabel)?.focus({ preventScroll: true });
   }
   if (filter) document.getElementById(filter.id)?.querySelector('summary').focus();
-  if (link.matches('.clear-filters')) document.querySelector('.category-index a')?.focus({ preventScroll: true });
+  if (clearFilters) document.getElementById('catalog-sort')?.focus({ preventScroll: true });
 });
 document.addEventListener('toggle', e => {
   if (e.target.id === 'brand-filter' && !e.target.open) {
