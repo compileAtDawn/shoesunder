@@ -21,6 +21,18 @@ test('server serves catalog and deal routes, assets and 404s', async () => {
       assert.equal(response.status, 200, path);
       assert.match(await response.text(), /ShoesUnder/);
     }
+    for (const [slug, title] of Object.entries({
+      about: 'About ShoesUnder', 'editorial-standard': 'Editorial standard',
+      'affiliate-disclosure': 'Affiliate disclosure', privacy: 'Privacy',
+      terms: 'Terms of use', contact: 'Contact ShoesUnder'
+    })) {
+      const response = await fetch(`${base}/${slug}`);
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      assert.ok(html.includes(`<h1>${title}</h1>`));
+      assert.ok(html.includes(`href="/${slug}" aria-current="page"`));
+      assert.doesNotMatch(html, /src="\/(?:app|shortlist)\.js/);
+    }
     assert.equal((await fetch(base + '/missing')).status, 404);
   } finally { await new Promise(resolve => app.close(resolve)); }
 });
@@ -106,6 +118,9 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(home, /id="color-filter"/);
     assert.match(home, /id="material-filter"/);
     assert.match(home, /id="price-sort"/);
+    assert.match(home, /id="offer-filter"><summary aria-label="Offer type: All deals"/);
+    assert.match(home, /class="photo-color" data-help="Color"><span class="color-swatch"/);
+    assert.doesNotMatch(home, /class="photo-label">Color<\/span>/);
     assert.match(home, /id="discount-sort-button"/);
     assert.doesNotMatch(home, /id="discount-sort"/);
     assert.ok(home.indexOf('class="results-actions"') < home.indexOf('id="price-sort"'));
@@ -114,6 +129,19 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.doesNotMatch(home, /id="sort-filter"/);
     assert.doesNotMatch(home, /class="clear-filters"/);
     assert.doesNotMatch(home, /Deals only/);
+    const mixed = products.find(p => p.image && p.deal && p.couponPercent && p.discountPercent);
+    globalThis.location = new URL('http://localhost/?coupons=only&q=' + mixed.asin);
+    listeners.get('popstate')();
+    const filtered = elements.get('#app').innerHTML;
+    const mixedLabel = `${mixed.discountPercent}% off ${mixed.referencePriceType} price · ${mixed.couponPercent}% coupon`;
+    assert.match(filtered, /id="offer-filter"><summary aria-label="Offer type: With coupons"/);
+    assert.ok(filtered.includes(`<span class="card-offer">${mixedLabel}</span>`));
+    assert.match(filtered, /<small>before coupon<\/small>/);
+    globalThis.location = new URL('http://localhost/shoe/' + mixed.slug);
+    listeners.get('popstate')();
+    const mixedDetail = elements.get('#app').innerHTML;
+    assert.ok(mixedDetail.includes(`<span class="detail-art-label">${mixedLabel}</span>`));
+    assert.match(mixedDetail, /Clip on Amazon/);
     globalThis.location = new URL('http://localhost/?sort=price-asc');
     listeners.get('popstate')();
     assert.match(elements.get('#app').innerHTML, /id="discount-sort-button"[^>]*data-href="[^"]*sort=discount-desc"[^>]*aria-pressed="false"/);

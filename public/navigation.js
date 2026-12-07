@@ -15,7 +15,12 @@ function slide(frames, closing = false) {
 
 trigger.addEventListener('click', () => {
   drawer.showModal();
+  trigger.setAttribute('aria-expanded', 'true');
   slide(['100%', '0%']);
+});
+
+drawer.addEventListener('close', () => {
+  trigger.setAttribute('aria-expanded', String(drawer.open));
 });
 
 async function closeDrawer() {
@@ -95,4 +100,16 @@ document.addEventListener('toggle', event => {
   if (event.target.matches('.filter-menu[open], #icon-guide-panel:popover-open')) revealFilters();
 }, true);
 mobileLayout.addEventListener('change', revealFilters);
-window.addEventListener('scroll', updateFilterVisibility, { passive: true });
+const topLink = document.querySelector('.go-to-top');
+
+function updateTopLink() {
+  const nearTop = window.scrollY <= 160;
+  if (topLink.inert !== nearTop) topLink.inert = nearTop;
+}
+
+updateTopLink();
+window.addEventListener('pageshow', updateTopLink);
+window.addEventListener('scroll', () => {
+  updateTopLink();
+  updateFilterVisibility();
+}, { passive: true });

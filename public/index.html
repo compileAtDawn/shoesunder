@@ -8,11 +8,11 @@
   <title>ShoesUnder — Observed Shoe Deals</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/theme.css?v=4">
-  <link rel="stylesheet" href="/styles.css?v=129">
+  <link rel="stylesheet" href="/styles.css?v=137">
   <script defer src="/assets/motion.js"></script>
-  <script type="module" src="/navigation.js?v=4"></script>
+  <script type="module" src="/navigation.js?v=6"></script>
   <script type="module" src="/shortlist.js?v=4"></script>
-  <script type="module" src="/app.js?v=90"></script>
+  <script type="module" src="/app.js?v=94"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#app">Skip to deals</a>
@@ -23,10 +23,22 @@
           <a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a>
 
         </div>
-        <button class="nav-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation">Menu</button>
+        <button class="nav-trigger" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
         <dialog id="mobile-navigation" aria-label="Site navigation">
-          <button class="nav-close" type="button" autofocus>Close</button>
+          <button class="nav-close" type="button" aria-label="Close menu" autofocus>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
           <nav aria-label="Browse shoes"><a href="/" data-link>All deals</a><a href="/today" data-link>Today’s picks</a></nav>
+          <nav class="drawer-information" aria-label="Site information">
+            <a href="/about">About</a>
+            <a href="/editorial-standard">Editorial Standard</a>
+            <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/contact">Contact</a>
+          </nav>
         </dialog>
       </div>
     </div>
@@ -50,7 +62,26 @@
   </section>
   <main id="app" tabindex="-1"></main>
   <p id="catalog-status" class="sr-only" role="status" aria-atomic="true"></p>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a><div><strong>Browse observed shoe deals.</strong> <button class="shortlist-reopen" hidden type="button">Preview weekly signup</button><p>Prices and offers were observed on the dates shown. Reference prices are Amazon listing claims. Check the current price, coupon terms, and eligible options before buying.</p></div></div></footer>
-  <a class="go-to-top" href="#top"><span aria-hidden="true">&uarr;</span> Go to top</a>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/" data-link aria-label="ShoesUnder home"><svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" class="brand-icon-back"/><path d="M9 30c6 0 10-4 12-12l5 2c1 5 5 8 11 9 3 1 4 3 3 6-1 2-3 3-6 3H13c-4 0-6-3-4-8Z" class="brand-icon-shoe"/><path d="M12 34h25M22 22l6 3m-8 1 6 3" fill="none" class="brand-icon-lines" stroke-width="2" stroke-linecap="round"/></svg><span>Shoes<span>Under</span></span></a><div><strong>Browse observed shoe deals.</strong> <button class="shortlist-reopen" hidden type="button">Preview weekly signup</button><p>Prices and offers were observed on the dates shown. Reference prices are Amazon listing claims. Check the current price, coupon terms, and eligible options before buying.</p></div>
+        <nav class="footer-information" id="site-information" aria-label="Site information">
+          <div class="footer-link-group">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="/about">About</a></li>
+              <li><a href="/editorial-standard">Editorial Standard</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-link-group">
+            <h2>Policies</h2>
+            <ul>
+              <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/terms">Terms</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div></footer>
+  <a class="go-to-top" href="#top" inert><span aria-hidden="true">&uarr;</span> Go to top</a>
 </body>
 </html>

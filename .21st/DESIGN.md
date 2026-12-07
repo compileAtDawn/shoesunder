@@ -32,7 +32,8 @@ Generated from project sources at 2026-12-06T04:06:33.179Z.
 
 ### Must
 
-- Group search, Price, Discount and Coupons beside Today’s Picks on mobile. Keep the catalog dropdowns in a separate compact grid.
+- Group search, Price, Discount and Offers beside Today’s Picks on mobile. Keep the catalog dropdowns in a separate compact grid.
+- On a held shoe tile, center the category and audience in one line at the top of the enlarged photo. Use a medium-weight sans serif for the caption.
 - Preserve visible keyboard focus and reduced-motion behavior.
 
 ### Avoid

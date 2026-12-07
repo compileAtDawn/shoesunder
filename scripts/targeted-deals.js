@@ -86,6 +86,20 @@ function widget(html, id) {
 
 const dollars = amount => Number(amount?.replaceAll(',', ''));
 
+function productCouponText(html, asin) {
+  const promo = widget(html, 'promoPriceBlockMessage_feature_div');
+  const widgetAsin = /\bdata-csa-c-asin="([^"]+)"/i.exec(promo.split('>', 1)[0])?.[1];
+  if (!widgetAsin || widgetAsin === asin) {
+    // Terms links and unrelated promotions also live inside this widget.
+    for (const [, text] of promo.matchAll(/<span\b[^>]*\sid="couponText[^"]*"[^>]*>([^<]*)/gi)) {
+      const label = plainText(text);
+      if (/^(?:apply\s+)?(?:[1-9]\d?|100)\s*%\s+(?:off\s+)?coupon$/i.test(label)) return label;
+    }
+  }
+  return ['couponFeature', 'couponBadges_feature_div']
+    .map(id => plainText(widget(html, id).replace(/^[^>]*>/, ''))).join(' ');
+}
+
 function footwearDepartments(breadcrumb) {
   const nodes = [];
   let inShoes = false;
@@ -142,8 +156,7 @@ export function variantObservation(html, asin) {
   const audience = titleAudience === 'Unisex' && !/\bunisex\b/i.test(title) && department ? department : titleAudience;
   const pricedVariant = price > 0 && (!dims.some(key => /^size(?:_name)?$/.test(key)) || Boolean(size)) &&
     (!dims.some(key => /^color(?:_name)?$/.test(key)) || Boolean(color));
-  const coupon = widget(html, 'couponFeature') || widget(html, 'couponBadges_feature_div');
-  const offer = pricedVariant ? savings(price, plainText(core), plainText(coupon)) : null;
+  const offer = pricedVariant ? savings(price, plainText(core), productCouponText(html, asin)) : null;
   if (offer && size && color) offer.offerVariant = { size, color };
   const imageTag = /<img\b[^>]*\sid="landingImage"[^>]*>/i.exec(html)?.[0] ?? '';
   const imageUrl = /\ssrc="(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+\.jpg)"/i.exec(imageTag)?.[1];

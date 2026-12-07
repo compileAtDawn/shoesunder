@@ -1,8 +1,10 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
+import { writeInformationPages } from './scripts/information-pages.js';
 
 const root = resolve(process.env.SHOESUNDER_STATIC_ROOT || 'public');
+if (root === resolve('public')) await writeInformationPages(root);
 const port = Number(process.env.PORT || 3000);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' };
 

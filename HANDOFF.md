@@ -12,6 +12,10 @@ The storefront uses vanilla JavaScript and CSS. Edit shared entry markup in both
 
 - The first catalog visit shows the deal criteria and the most recent price check. Use `/#weekly-shortlist` to inspect the banner after dismissal.
 - On mobile, the magnifier beside Price expands into a search field. Updating the query keeps keyboard focus and announces the new count. The sticky filter row hides on downward scroll and returns on upward scroll. An open dropdown keeps it visible.
+- The mobile hamburger opens the navigation drawer. Catalog cards group each offer with its observed price beneath the shoe name. Coupon offers identify the displayed amount as the price before the coupon.
+- The Offer type menu filters by observed coupon or reference-price savings. A shoe can appear in both views. Holding a tile photo shows its category and audience over the enlarged image. On touchscreens the page stays still until the holding finger lifts. A swipe started before the zoom scrolls normally.
+- The footer and mobile drawer link to six information pages. Their copy lives in `scripts/information-pages.js` and the build writes each page as static HTML. The contact inbox is a test address. Update the affiliate disclosure if product links gain referral tags.
+- The Go to top link fades near the top of the page and leaves the tab order. Reduced-motion browsing switches its visibility immediately.
 - Weekly email delivery is pending. The public catalog hides the signup. The explicit preview accepts a sample address and logs a test event without saving the address. See the [signup handoff](README.md#weekly-shortlist-signup).
 
 ## Running and checking the site

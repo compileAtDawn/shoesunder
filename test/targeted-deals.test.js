@@ -41,6 +41,25 @@ function productPage(asin, price, list = '') {
     <a id="bylineInfo">Visit the Aquatalia Store</a>`;
 }
 
+test('product-page coupons belong to the priced ASIN and preserve its reference-price offer', () => {
+  const promo = (text, asin = sale) => `<div id="promoPriceBlockMessage_feature_div" data-csa-c-asin="${asin}">
+    <div>Save 20% at checkout <span id="couponTextpctch123" class="couponLabelText">${text}<a href="/terms">Terms</a></span></div></div>`;
+  const base = productPage(sale, '42.00');
+  const label = promo('Apply 10% coupon ');
+  const coupon = variantObservation(base + label, sale).offer;
+  assert.deepEqual(coupon, { price: 42, dealType: 'coupon', couponPercent: 10, offerVariant: { size: '7', color: 'Black Suede' } });
+  const both = variantObservation(productPage(sale, '42.00', 'List Price: $60.00') + label, sale).offer;
+  assert.deepEqual(both, { ...coupon, referencePrice: 60, dealType: 'reference-price' });
+  assert.equal(variantObservation(base + label, fullPrice), null);
+  for (const other of [promo(''), promo('Apply $10 coupon'), promo('Apply 10.5% coupon'),
+    promo('Apply 110% coupon'), promo('Apply 10% coupon', fullPrice),
+    '<div id="similar-products"><span id="couponTextother">Apply 30% coupon</span></div>']) {
+    assert.equal(variantObservation(base + other, sale).offer, null);
+  }
+  const legacy = '<div id="couponFeature"></div><div id="couponBadges_feature_div">Coupon: Save 15%</div>';
+  assert.equal(variantObservation(base + legacy, sale).offer.couponPercent, 15);
+});
+
 test('browse landing cards expose product links and lead to the department’s full results', async () => {
   const root = 'https://www.amazon.com/Mens-Combat-Boots/b/ref=dp_bc_5?ie=UTF8&node=11721162011';
   const all = '/s?i=fashion-mens-shoes&amp;rh=n%3A11721162011&amp;page=1';

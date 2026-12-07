@@ -56,7 +56,7 @@
     },
     {
       "area": "sorting and product navigation",
-      "choice": "On mobile, group search, Price, Discount and Coupons beside Today’s Picks. The discount button cycles biggest first, smallest first and default. Use a short directional detail-image slide. Keep the image trail on desktop only.",
+      "choice": "On mobile, group search, Price, Discount and Offers beside Today’s Picks. The discount button cycles biggest first, smallest first and default. On a held shoe tile, center the category and audience in one line at the top of the enlarged photo. Use a medium-weight sans serif for the caption. Use a short directional detail-image slide. Keep the image trail on desktop only.",
       "references": [
         "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
         "https://21st.dev/@alexander-rukin/components/chip"
@@ -90,6 +90,24 @@
       "area": "site header",
       "choice": "Place the shoe icon and ShoesUnder wordmark in the dark masthead, above the catalog filters. Keep price information in the introduction, product details and footer.",
       "references": []
+    },
+    {
+      "area": "mobile navigation and catalog prices",
+      "choice": "Use a three-line icon on the dark masthead and a matching close icon inside the drawer. Group the observed price, reference price and offer beneath the shoe name. Label coupon prices as before coupon.",
+      "references": [
+        "https://github.com/VoltAgent/awesome-design-md/blob/7bbe41f49bf73c902d5825b4374976c3be3f3f62/design-md/nike/DESIGN.md",
+        "https://21st.dev/@wensity/components/animated-hamburger-menu",
+        "https://21st.dev/@shadcnstore/components/product-card-1"
+      ]
+    },
+    {
+      "area": "site information",
+      "choice": "Link the six information pages from the footer and mobile drawer. Group the mobile footer links under Company and Policies, with each link filling its column's width. On wide screens, place the introduction beside the article sections. Stack them on phones.",
+      "references": [
+        "https://coupon.farm/editorial-standard",
+        "https://21st.dev/@ln-dev7/components/footer-17",
+        "https://21st.dev/@meschacirung/components/footer-2"
+      ]
     },
     {
       "area": "brand picker",

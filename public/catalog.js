@@ -33,10 +33,12 @@ const normalizedAudience = source => source.audience === 'Not specified'
   ? 'Unisex'
   : source.audience ?? audienceFromTitle(source.title);
 
+const validCoupon = percent => Number.isFinite(percent) && percent > 0 && percent <= 100;
+
 export function hasDealSavings(source) {
   if (!(Number.isFinite(source.price) && source.price > 0)) return false;
   return (source.dealType === 'reference-price' && Number.isFinite(source.referencePrice) && source.referencePrice > source.price) ||
-    (source.dealType === 'coupon' && Number.isFinite(source.couponPercent) && source.couponPercent > 0 && source.couponPercent <= 100);
+    (source.dealType === 'coupon' && validCoupon(source.couponPercent));
 }
 
 export const products = sourceProducts.map(source => ({
@@ -56,7 +58,7 @@ export const products = sourceProducts.map(source => ({
   dealType: source.dealType ?? null,
   referencePrice: source.referencePrice ?? null,
   referencePriceType: source.referencePriceType === 'typical' ? 'typical' : 'list',
-  couponPercent: source.couponPercent ?? null,
+  couponPercent: validCoupon(source.couponPercent) ? source.couponPercent : null,
   discountPercent: source.referencePrice > source.price ? Math.round((1 - source.price / source.referencePrice) * 100) : null,
   image: productImages[source.asin] ?? null,
   sizes: source.offerVariant ? [source.offerVariant.size] : productMetadata[source.asin]?.sizes ?? [],
@@ -87,6 +89,7 @@ export function readState(location) {
   const budget = budgets.includes(routeBudget) ? routeBudget : budgets.includes(Number(params.get('budget'))) ? Number(params.get('budget')) : null;
   const routeCategory = path.startsWith('/category/') ? decodeURIComponent(path.split('/')[2] || '') : null;
   const requestedCategory = routeCategory || params.get('category');
+  const coupons = params.get('coupons');
   const state = {
     path,
     budget,
@@ -99,7 +102,7 @@ export function readState(location) {
     color: colors.find(color => color.toLowerCase() === params.get('color')?.toLowerCase()) || null,
     material: materials.find(material => material.toLowerCase() === params.get('material')?.toLowerCase()) || null,
     lightning: params.get('lightning') === '1',
-    includeCoupons: params.get('coupons') !== '0',
+    offerType: coupons === 'only' ? 'coupon' : coupons === '0' ? 'reference' : 'all',
     query: (params.get('q') || '').trim(),
     deals: path === '/deals' || params.get('deals') === '1',
     sort: ['featured','price-asc','price-desc','discount-asc','discount-desc'].includes(params.get('sort')) ? params.get('sort') : 'featured'
@@ -118,7 +121,8 @@ export function filterProducts(state) {
     (!state.category || p.category === state.category) &&
     (!selected.size || selected.has(p.brand.trim().toLowerCase())) &&
     p.deal && Boolean(p.image) &&
-    (state.includeCoupons !== false || p.dealType !== 'coupon') &&
+    (state.offerType !== 'coupon' || p.couponPercent !== null) &&
+    (state.offerType !== 'reference' || p.discountPercent !== null) &&
     (!state.lightning || p.discountPercent > 40) &&
     (!state.audience || p.audience === state.audience) &&
     (!state.size || offerSizes(p).some(size => exactSize(size) === state.size || numericSize(size) === state.size)) &&
@@ -153,6 +157,7 @@ export function distinctOffers(matches) {
     || product.price !== verifiedRealtree.price
     || product.referencePrice !== verifiedRealtree.referencePrice
     || product.dealType !== verifiedRealtree.dealType
+    || product.couponPercent !== verifiedRealtree.couponPercent
     || product.referencePriceType !== verifiedRealtree.referencePriceType);
 }
 
@@ -204,7 +209,8 @@ export function stateUrl(state) {
   if (state.size) params.set('size', state.size);
   if (state.color) params.set('color', state.color.toLowerCase());
   if (state.material) params.set('material', state.material.toLowerCase());
-  if (state.includeCoupons === false) params.set('coupons', '0');
+  if (state.offerType === 'coupon') params.set('coupons', 'only');
+  if (state.offerType === 'reference') params.set('coupons', '0');
   if (state.lightning) params.set('lightning', '1');
   else if (state.path === '/') params.set('lightning', '0');
   if (state.deals && path !== '/deals') params.set('deals', '1');

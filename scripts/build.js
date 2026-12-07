@@ -4,6 +4,7 @@ import { audiences, categories, products, hasDealSavings } from '../public/catal
 import { products as sourceProducts } from '../public/catalog-source.js';
 import { displayBrandName, productName } from '../public/product-name.js';
 import { isBrowsePage } from './search-pages.js';
+import { writeInformationPages } from './information-pages.js';
 
 const amazonUrl = value => {
   try {
@@ -78,6 +79,7 @@ for (const [index, source] of sourceProducts.entries()) {
   }
 }
 const dist = resolve('dist');
+await writeInformationPages(resolve('public'));
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
 await cp(resolve('public'), dist, { recursive: true });

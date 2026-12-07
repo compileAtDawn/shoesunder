@@ -102,7 +102,7 @@ test('URL state retains brand, audience, search, category and sort', () => {
   const original = { budget: 100, category: 'Crocs', brands: ['Crocs'], audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
   const url = stateUrl(original);
   assert.equal(url, '/100?category=crocs&brand=crocs&audience=kids&q=clog&sort=price-desc');
-  assert.deepEqual(state(url), { path: '/100', ...original, includeCoupons: true });
+  assert.deepEqual(state(url), { path: '/100', ...original, offerType: 'all' });
   const found = filterProducts(state(url));
   assert.ok(found.every(p => p.deal && p.category === 'Crocs' && p.audience === 'Kids' && p.name.toLowerCase().includes('clog')));
   assert.ok(found.every((p, i) => i === 0 || found[i-1].price >= p.price));
@@ -112,16 +112,23 @@ test('URL state retains brand, audience, search, category and sort', () => {
   assert.ok(lightning.every(p => p.discountPercent > 40));
 });
 
-test('coupon-only deals are included by default and can be hidden', () => {
-  const url = '/50?brand=hogent';
-  const disabled = state(url + '&coupons=0');
-  assert.ok(filterProducts(disabled).every(product => product.dealType !== 'coupon'));
-  assert.equal(state(stateUrl(disabled)).includeCoupons, false);
-  const enabled = state(url);
-  const matches = filterProducts(enabled);
-  assert.ok(matches.some(product => product.dealType === 'coupon'));
-  assert.ok(matches.every(product => product.brand.toLowerCase() === 'hogent' && product.price < 50));
-  assert.equal(readState(new URL(stateUrl(enabled), 'http://localhost')).includeCoupons, true);
+test('offer type keeps combined offers in both selections and preserves legacy links', () => {
+  const all = filterProducts(state('/'));
+  for (const [query, type, expected] of [
+    ['only', 'coupon', all.filter(p => p.couponPercent > 0)],
+    ['0', 'reference', all.filter(p => p.referencePrice > p.price)],
+    ['1', 'all', all], ['unknown', 'all', all]
+  ]) {
+    const selected = state('/?coupons=' + query);
+    assert.equal(selected.offerType, type);
+    assert.deepEqual(filterProducts(selected), expected);
+    assert.deepEqual(state(stateUrl(selected)), selected);
+  }
+  assert.ok(all.some(p => p.couponPercent > 0 && p.referencePrice > p.price));
+  const scope = '/50?brand=hogent&sort=price-asc';
+  const coupons = state(scope + '&coupons=only');
+  assert.deepEqual(filterProducts(coupons), filterProducts(state(scope)).filter(p => p.couponPercent > 0));
+  assert.deepEqual(state(stateUrl(coupons)), coupons);
 });
 
 test('brand filter includes every listed brand and combines with the other filters', () => {

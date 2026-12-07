@@ -60,11 +60,11 @@ Today’s Picks appears at the left of the results row in every catalog view. Th
 
 ### Mobile catalog
 
-At widths up to 740px the search icon, Price, Discount and Coupons sit beside Today’s Picks. Tap search to expand the field. The results count updates as you type. The filter row tucks away on downward scroll and returns on upward scroll, staying visible while a dropdown is open. The first keyboard link skips to the deals. The icon guide opens from the lower right.
+At widths up to 740px the search icon, Price, Discount and Offers sit beside Today’s Picks. Hold a shoe photo to zoom and read the category and audience across the top of the image. Tap search to expand the field. The results count updates as you type. The filter row tucks away on downward scroll and returns on upward scroll, staying visible while a dropdown is open. The first keyboard link skips to the deals. The icon guide opens from the lower right.
 
 ### Coupons and brands
 
-The catalog includes coupon-only offers by default. Turn off **Include coupons** (**Coupons** on mobile) to see offers priced below Amazon’s listed reference price. The URL records the choice, and coupon cards display the observed item price before applying the coupon.
+The **Offer type** menu defaults to **All deals**. **With coupons** (`?coupons=only`) shows pairs with an observed percentage coupon. **Below reference price** (`?coupons=0`) shows pairs priced below Amazon’s listed comparison price. A pair can qualify for both. Cards show the observed item price before the coupon and list each saving separately. The ASIN checker reads the selected product’s coupon label and records the percentage alongside any reference price.
 
 Open **Brands** to search the brand names and check one or more entries. Results match any checked brand and still respect the other active filters. **Clear** removes the brand selections while keeping the other filters. Brand selections can be shared with repeated URL parameters, such as `/?brand=new+balance&brand=asics`.
 
