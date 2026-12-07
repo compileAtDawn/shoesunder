@@ -73,6 +73,7 @@ function clearPress() {
 }
 
 function zoomImage(press) {
+  hidePhotoTooltip();
   if (press.source === 'touch') document.documentElement.classList.add('photo-hold-active');
   press.target.closest('.product-art, .detail-art')?.classList.add('is-zoomed');
   press.zoomed = true;
@@ -90,9 +91,9 @@ function startPress(source, id, x, y, target) {
 function photoAttributes(p) {
   const swatch = colorwaySwatch(p.color);
   return `<div class="product-classification photo-attributes" aria-hidden="true">
-    <span data-help="Category · ${escapeHtml(p.category)}">${catalogIcon(categoryIcons[p.category])}<span class="photo-label">${escapeHtml(p.category)}</span></span>
+    <span data-help="Category · ${escapeHtml(p.category)}">${catalogIcon(categoryIcons[p.category])}</span>
     <span class="photo-color" data-help="Color"><span class="color-swatch"${swatch ? ` style="--swatch:${swatch.background}"` : ''}></span></span>
-    <span data-help="Audience · ${escapeHtml(p.audience)}">${catalogIcon(audienceIcons[p.audience])}<span class="photo-label">${escapeHtml(p.audience)}</span></span>
+    <span data-help="Audience · ${escapeHtml(p.audience)}">${catalogIcon(audienceIcons[p.audience])}</span>
   </div>`;
 }
 
@@ -679,7 +680,7 @@ document.addEventListener('click', async event => {
 });
 
 document.addEventListener('pointerover', e => {
-  if (e.pointerType === 'touch') return;
+  if (e.pointerType === 'touch' || activePress?.zoomed) return;
   const icon = e.target.closest?.('.photo-attributes [data-help]');
   if (!icon || icon.contains(e.relatedTarget)) return;
   hidePhotoTooltip();

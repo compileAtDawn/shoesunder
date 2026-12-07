@@ -299,42 +299,12 @@ html:has(dialog[open]) { overflow: hidden; }
   user-select: none;
 }
 html.photo-hold-active { overflow: hidden; overscroll-behavior: none; }
-.product-art, .detail-art { transition: transform 180ms ease, box-shadow 180ms ease; transform-origin: center; }
+.product-art, .detail-art { --zoom-duration: 180ms; transition: transform var(--zoom-duration) ease, box-shadow var(--zoom-duration) ease; transform-origin: center; }
 .product-card:has(.product-art.is-zoomed) { z-index: 20; }
 .product-art.is-zoomed { z-index: 20; transform: scale(1.50); box-shadow: 0 16px 36px var(--su-zoom-shadow); }
 .detail-art.is-zoomed { z-index: 20; transform: scale(1.14); box-shadow: 0 16px 36px var(--su-zoom-shadow); }
-.product-art.is-zoomed .product-badge, .detail-art.is-zoomed .detail-art-label { visibility: hidden; }
-.photo-label { display: none; }
-.product-art.is-zoomed .photo-attributes {
-  inset: 5px 3px auto;
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: center;
-  justify-content: center;
-  column-gap: clamp(5px, 3.6cqi, 9px);
-  width: fit-content;
-  max-width: calc(100% - 6px);
-  margin-inline: auto;
-  padding: 2px 3px;
-  border-radius: 4px;
-  background: var(--su-surface);
-  color: var(--su-ink);
-  pointer-events: none;
-}
-.product-art.is-zoomed .photo-attributes > [data-help] {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(1px, 1cqi, 2px);
-  width: auto;
-  height: auto;
-}
-.product-art.is-zoomed .photo-label {
-  display: inline;
-  font: 500 .5rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.product-art.is-zoomed .photo-attributes .catalog-icon { width: clamp(10px, 7.5cqi, 12px); }
-.product-art.is-zoomed .photo-attributes > .photo-color,
-.product-card:has(.card-details:focus-visible) .product-art.is-zoomed .card-focus-key { display: none; }
+:is(.product-art, .detail-art) > :not(img) { transition: visibility 0s var(--zoom-duration); }
+:is(.product-art, .detail-art).is-zoomed > :not(img) { visibility: hidden; transition: none; }
 .detail-layout:has(.detail-art.is-zoomed) { overflow: visible; }
 
 .picks-timer-display { display: inline-flex; gap: 4px; }
@@ -528,5 +498,6 @@ html.photo-hold-active { overflow: hidden; overscroll-behavior: none; }
   .footer-information a { display: block; min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .product-art, .detail-art { --zoom-duration: 0s; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
