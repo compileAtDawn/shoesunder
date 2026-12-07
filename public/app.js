@@ -11,12 +11,11 @@ const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const priceText = p => p.price === null ? 'Price unavailable' : money(p.price);
 const observationText = p => p.price === null ? '' : `Observed on ${p.observedDate}`;
-function priceMarkup(p, observation = observationText(p), catalogOffer = '') {
+function priceMarkup(p, observation = observationText(p)) {
   const reference = p.price !== null && p.referencePrice ? `<s>${money(p.referencePrice)}</s>` : '';
   const variant = p.offerVariant ? `<span>${escapeHtml(p.offerVariant.color)} · Size ${escapeHtml(p.offerVariant.size)}</span>` : '';
   const qualifier = p.couponPercent !== null ? '<small>before coupon</small>' : '';
-  const offer = catalogOffer ? `<span class="card-offer">${escapeHtml(catalogOffer)}</span>` : '';
-  return `<strong>${priceText(p)}</strong>${reference}${qualifier}${offer}${variant}${observation ? `<span>${escapeHtml(observation)}</span>` : ''}`;
+  return `<strong>${priceText(p)}</strong>${reference}${qualifier}${variant}${observation ? `<span>${escapeHtml(observation)}</span>` : ''}`;
 }
 function offerLabel(p) {
   const offers = [];
@@ -104,17 +103,17 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   const category = escapeHtml(p.category);
   const observation = catalogTile ? '' : observationText(p);
   const offer = offerLabel(p);
-  const price = `<div class="price">${priceMarkup(p, observation, catalogTile ? offer : '')}</div>`;
+  const price = `<div class="price">${priceMarkup(p, observation)}</div>`;
   const comparison = [
     p.discountPercent !== null && `${p.discountPercent}% off the ${money(p.referencePrice)} ${p.referencePriceType} price`,
     p.couponPercent !== null && `before coupon, ${p.couponPercent}% coupon`
   ].filter(Boolean).join(', ');
   return `<article class="product-card${featured ? ' picks-card' : ''}">
     <a class="card-photo" href="${href}" data-link tabindex="-1" aria-hidden="true">
-    <div class="product-art">${productImage(p)}${catalogTile ? `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : `<span class="product-badge">${escapeHtml(offer)}</span>`}${photoAttributes(p)}</div>
+    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offer)}</span>${catalogTile ? `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : ''}${photoAttributes(p)}</div>
     </a>
     <div class="product-info"><div>
-      ${catalogTile ? '' : `<div class="eyebrow product-classification">
+      ${catalogTile ? `<div class="tile-meta"><span>${category}</span><span>${audience}</span></div>` : `<div class="eyebrow product-classification">
         <span class="product-category" title="${category}">${catalogIcon(categoryIcons[p.category])}<span class="classification-label">${category}</span></span>
         <span class="product-audience" title="${audience}">${catalogIcon(audienceIcons[p.audience])}<span class="classification-label">${audience}</span></span>
       </div>`}
@@ -124,36 +123,6 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
       <a class="card-amazon" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(p.name)} on Amazon (opens in a new tab)">View on Amazon ↗</a>
     </div>
   </article>`;
-}
-
-function todayLink() {
-  const count = picksForDate().length;
-  return `<a class="today-link" href="/today" data-link><strong>View today’s picks</strong>
-    ${count ? `<span class="today-link-count">${count} ${count === 1 ? 'pair' : 'pairs'}</span>` : ''}</a>`;
-}
-
-function homeIntro() {
-  const [featured] = picksForDate();
-  return `<div class="home-page wrap">
-    <section class="home-lead" aria-labelledby="home-title">
-      <div class="home-intro"><h1 id="home-title">Find your next pair <em>for less.</em></h1>
-        <p>We track discounted shoes on Amazon to help you stay within budget. Each deal shows the price we saw and the markdown or coupon behind it.</p>
-        <div class="home-intro-links"><a class="home-shop-link" href="#shop">Browse all deals <span aria-hidden="true">↓</span></a><a href="/editorial-standard">How we choose deals</a></div>
-      </div>
-      ${featured ? `<a class="home-feature" href="/shoe/${featured.slug}?from=${encodeURIComponent(location.pathname + location.search)}" data-link>
-        <span class="home-feature-label">Featured pair</span>
-        <img src="${escapeHtml(featured.image)}" alt="" width="640" height="320" fetchpriority="high" decoding="async">
-        <div class="home-feature-caption"><span><strong>${escapeHtml(featured.name)}</strong><small>${escapeHtml(offerLabel(featured))}</small></span><span class="home-feature-price">${priceText(featured)}${featured.couponPercent !== null ? '<small>before coupon</small>' : ''}</span></div>
-      </a>` : ''}
-    </section>
-  </div>`;
-}
-
-function catalogIntro(state, filtered) {
-  const category = ['Running', 'Outdoor', 'Everyday'].includes(state.category) ? `${state.category} shoes` : state.category;
-  const brand = state.brands.length === 1 && state.brands[0] !== 'Unspecified' ? state.brands[0] : null;
-  const title = brand ?? (state.budget ? `Shoes under $${state.budget}` : category ?? (filtered ? 'Shoe deals' : 'All deals'));
-  return `<section class="catalog-intro wrap"><h1${filtered && !brand ? ' class="sr-only"' : ''}>${brand ? brandIcon(brand) + ' ' : ''}${escapeHtml(title)}</h1></section>`;
 }
 
 function timerTiles(now) {
@@ -175,10 +144,6 @@ function picksPage() {
   </section>`;
 }
 
-function budgetStrip(state) {
-  return `<section class="budget-section wrap" aria-label="Shop by budget"><div class="section-intro"><div><span class="eyebrow accent">BROWSE BY PRICE</span><h2>Shop by budget<span class="heading-dot">.</span></h2></div><p>Based on observed prices.</p></div><div class="budget-grid">${budgets.map((n,i) => `<a class="budget-card budget-${i}${state.budget===n?' active':''}" href="${escapeHtml(stateUrl({...state, budget:n}))}" data-link><span>UNDER</span><strong>$${n}</strong><span class="budget-arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
-}
-
 function listingBudgets(state) {
   const links = [null, ...budgets].map(budget => {
     const href = stateUrl({ ...state, budget });
@@ -188,20 +153,6 @@ function listingBudgets(state) {
   });
   return links.join('');
 }
-
-function categoryStrip(state) {
-  const icons = ['✳','↗','☼','〰','⌁','♢','✦'];
-  return `<section class="categories wrap" aria-label="Shop by category"><div class="section-intro"><div><span class="eyebrow accent">BROWSE CATEGORIES</span><h2>Find your lane<span class="heading-dot">.</span></h2></div></div><div class="category-grid">${categories.map((c,i)=>`<a href="${escapeHtml(stateUrl({...state, category:c}))}" data-link class="category-card category-${i}${state.category===c?' active':''}"><span class="category-icon" aria-hidden="true">${icons[i]}</span><strong>${c}</strong><span class="category-arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
-}
-
-const audienceOptions = [
-  { value: null, label: 'Everyone', icon: audienceIcons.Everyone },
-  ...audiences.map(label => ({ value: label, label, icon: audienceIcons[label] }))
-];
-const categoryOptions = [
-  { value: null, label: 'All categories', compactLabel: 'Category', icon: categoryIcons.all },
-  ...categories.map(label => ({ value: label, label, icon: categoryIcons[label] }))
-];
 
 function catalogIcon(illustration) {
   return illustration ? `<span class="catalog-icon" aria-hidden="true">${illustration}</span>` : '';
@@ -260,7 +211,7 @@ function applyBrandChoices(menu) {
   const state = readState(location);
   state.brands = Array.from(menu.querySelectorAll('input[type=checkbox]:checked'), input => input.value);
   history.pushState(null, '', stateUrl(state));
-  render({ highlightFilter: 'brand-filter' });
+  render({ drawerFacet: 'brand-filter' });
 }
 
 function filterMenu(id, label, options, selected, state, key, neutralLabel = null) {
@@ -313,17 +264,6 @@ function pagination(page, pageCount) {
   </nav>`;
 }
 
-const searchIcon = "<svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.6\"/><path d=\"m13 13 4 4\"/></svg>";
-
-function catalogSearch(query, filtered) {
-  const label = filtered ? 'Search these results' : 'Search shoes';
-  return `<form id="catalog-search" class="catalog-search" role="search" aria-label="Catalog search">
-    <button type="submit" aria-label="Submit search">${searchIcon}</button>
-    <input type="search" name="q" aria-label="${label}" placeholder="${filtered ? 'Search results' : label}" value="${escapeHtml(query)}" enterkeyhint="search" autocomplete="off">
-    <button class="search-close" type="button" aria-label="Close search">×</button>
-  </form>`;
-}
-
 function guideExamples(items) {
   if (!items.length) return '<p>No shoe cards on this page.</p>';
   const groups = [
@@ -342,45 +282,70 @@ function guideExamples(items) {
   }).join('');
 }
 
-function catalog(state, listing, animate = false) {
-  const { items, page, pageCount } = listing;
-  const returnUrl = pageUrl(page);
-  const filtered = Boolean(state.budget || state.brands.length || state.category || state.audience || state.size || state.color || state.material || state.lightning || state.offerType !== 'all');
-  const hasSelection = filtered || state.query || state.sort !== 'featured';
-  const showHomeIntro = state.path === '/' && page === 1 && !hasSelection;
-  const filterScope = state.query ? { ...state, query: '' } : state;
-  const discountActive = state.sort.startsWith('discount-');
-  const nextDiscountSort = state.sort === 'discount-desc' ? 'discount-asc' : state.sort === 'discount-asc' ? 'featured' : 'discount-desc';
-  const discountDirection = state.sort === 'discount-desc' ? '↓' : state.sort === 'discount-asc' ? '↑' : '↕';
-  const discountAction = state.sort === 'discount-desc' ? 'Discount: biggest first. Sort smallest first' : state.sort === 'discount-asc' ? 'Discount: smallest first. Clear discount sorting' : 'Sort by biggest discount first';
-  return `${showHomeIntro ? homeIntro() : catalogIntro(state, filtered || state.query)}<section class="shop-section wrap${animate ? ' is-entering' : ''}" id="shop" tabindex="-1"${!filtered && !state.query ? ' data-all-deals' : ''}>
-  ${showHomeIntro ? '<h2 class="home-catalog-title">All deals</h2>' : ''}
-  <div class="catalog-controls">
-  <nav class="budget-shortcuts" id="budget-shortcuts" aria-label="Shop by budget">${listingBudgets(state)}</nav>
-  <div class="results-line">${todayLink()}${catalogSearch(state.query, filtered)}
-  <div class="header-controls" id="header-controls"><div class="toolbar"><div class="filter-controls">
-    ${filterMenu('category-filter', 'Category', categoryOptions, state.category, state, 'category')}
-    ${filterMenu('audience-filter', 'For', audienceOptions, state.audience, state, 'audience')}
-    ${brandMenu(state.brands)}
-    ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size',compactLabel:'Size'}, ...sizeOptions(filterScope)], state.size, state, 'size')}
-    ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color',compactLabel:'Color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
-    ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material',compactLabel:'Material'}, ...availableMaterials(filterScope).map(material => ({value:material,label:material}))], state.material, state, 'material')}
-  ${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}
-  </div></div></div>
-  <div class="results-actions"><button class="search-toggle" type="button" aria-controls="catalog-search" aria-expanded="false" aria-label="Search shoes">${searchIcon}</button>${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high',compactLabel:'Price ↑'},{value:'price-desc',label:'High to low',compactLabel:'Price ↓'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button>${filterMenu('offer-filter', 'Offer type', [
-    { value: 'all', label: 'All deals', compactLabel: 'Offers' },
-    { value: 'coupon', label: 'With coupons', compactLabel: 'Coupons' },
-    { value: 'reference', label: 'Below reference price', compactLabel: 'Price cut' }
-  ], state.offerType, state, 'offerType', 'Offer type')}</div></div>
-  </div>
+const sortChoices = [
+  ['featured', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'],
+  ['discount-desc', 'Biggest discount'], ['discount-asc', 'Smallest discount']
+];
+const offerChoices = [
+  { value: 'all', label: 'All offers' }, { value: 'coupon', label: 'With coupons' },
+  { value: 'reference', label: 'Below reference price' }
+];
 
-  ${items.length ? `<div class="product-grid" id="catalog-results" tabindex="-1">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state" id="catalog-results" tabindex="-1"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
-  ${pagination(page, pageCount)}
-  </section>`;
+function facetMenus(state) {
+  const scope = { ...state, query: '' };
+  return [
+    brandMenu(state.brands),
+    filterMenu('size-filter', 'Size', [{ value: null, label: 'Any size' }, ...sizeOptions(scope)], state.size, state, 'size'),
+    filterMenu('color-filter', 'Color', [{ value: null, label: 'Any color' }, ...colors.map(color => ({ value: color, label: color, swatch: colorSwatches[color] }))], state.color, state, 'color'),
+    filterMenu('material-filter', 'Material', [{ value: null, label: 'Any material' }, ...availableMaterials(scope).map(material => ({ value: material, label: material }))], state.material, state, 'material'),
+    filterMenu('offer-filter', 'Offer type', offerChoices, state.offerType, state, 'offerType')
+  ].join('');
 }
 
-function promo() {
-  return `<section class="promo wrap"><div><span class="eyebrow">EXPLORE THE CATALOG</span><h2>Find more shoes.</h2><p>Browse the full collection by category and observed price.</p><a class="button dark-button" href="/" data-link>Browse shoes ↗</a></div><div class="promo-art"><span>keep<br>looking ✳</span></div></section>`;
+function shortcut(state, key, value, label) {
+  const current = state[key] === value;
+  const nextValue = current && key === 'audience' ? null : value;
+  return `<a href="${escapeHtml(stateUrl({ ...state, [key]: nextValue }))}" data-link${current ? ' aria-current="true"' : ''}>${escapeHtml(label)}</a>`;
+}
+
+function facetChips(state) {
+  const selections = state.brands.map(brand => [brandLabel(brand), { brands: state.brands.filter(value => value !== brand) }]);
+  if (state.size) selections.push([`Size ${state.size}`, { size: null }]);
+  if (state.color) selections.push([state.color, { color: null }]);
+  if (state.material) selections.push([state.material, { material: null }]);
+  if (state.offerType !== 'all') selections.push([offerChoices.find(choice => choice.value === state.offerType).label, { offerType: 'all' }]);
+  if (state.lightning) selections.push(['Over 40% off', { lightning: false }]);
+  return selections.map(([label, change]) => `<a href="${escapeHtml(stateUrl({ ...state, ...change }))}" data-link aria-label="Remove ${escapeHtml(label)} filter">${escapeHtml(label)} <span aria-hidden="true">×</span></a>`);
+}
+
+function catalog(state, listing) {
+  const { items, page, pageCount, total } = listing;
+  const returnUrl = pageUrl(page);
+  const chips = facetChips(state);
+  const selected = Boolean(chips.length || state.category || state.audience || state.budget || state.query || state.sort !== 'featured');
+  const brand = state.brands.length === 1 ? brandLabel(state.brands[0]) : '';
+  const heading = brand || (state.budget ? `Shoes under $${state.budget}` : state.category || 'Shoe deals');
+  return `<section class="shop-section wrap" id="shop" tabindex="-1">
+    <h1 class="sr-only">${escapeHtml(heading)}</h1>
+    <div class="catalog-heading">
+      <nav class="category-index" aria-label="Shop by category">
+        ${[null, ...categories].map(category => shortcut(state, 'category', category, category ?? 'All shoes')).join('')}
+      </nav>
+      <button id="open-filters" type="button" aria-haspopup="dialog" aria-controls="catalog-filters">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h9m4 0h3M2 14h3m4 0h9"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>
+        Filters${chips.length ? ` <span>(${chips.length})</span>` : ''}
+      </button>
+    </div>
+    <div class="catalog-bar">
+      <nav class="budget-shortcuts" id="budget-shortcuts" aria-label="Shop by budget">${listingBudgets(state)}</nav>
+      <nav class="audience-shortcuts" aria-label="Shop by audience">${audiences.map(audience => shortcut(state, 'audience', audience, audience)).join('')}</nav>
+      <div class="results-tools"><span>${total.toLocaleString('en-US')} ${total === 1 ? 'deal' : 'deals'}</span>
+        <select id="catalog-sort" aria-label="Sort deals">${sortChoices.map(([value, label]) => `<option value="${value}"${value === state.sort ? ' selected' : ''}>${label}</option>`).join('')}</select></div>
+    </div>
+    ${selected ? `<div class="active-filters">${chips.join('')}<a class="clear-filters" href="/" data-link>Clear filters</a></div>` : ''}
+    ${items.length ? `<div class="product-grid" id="catalog-results" tabindex="-1">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state" id="catalog-results" tabindex="-1"><h2>No matching deals</h2><p>Try another search or widen your filters.</p><a class="button" href="${state.query && (chips.length || state.category || state.budget || state.audience) ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link>Browse ${state.query && (chips.length || state.category || state.budget || state.audience) ? 'all search results' : 'all deals'}</a></div>`}
+    ${pagination(page, pageCount)}
+  </section>`;
 }
 
 function productOptions(p) {
@@ -446,33 +411,36 @@ function settleDetailImage(image) {
   if (image?.matches?.('.detail-art img') && !image.closest?.('.detail.is-opening')) image.classList.add('is-settling');
 }
 
-function refreshFilterToolbar(header, toolbar, selectedMenu) {
-  // Keep the selected panel attached so it can fold shut while the results update.
-  for (const next of toolbar.querySelectorAll('.filter-menu')) {
-    if (next.id === selectedMenu.id) {
-      selectedMenu.querySelector('summary').replaceWith(next.querySelector('summary'));
-      if (selectedMenu.id === 'brand-filter') {
-        selectedMenu.querySelector('.brand-clear').disabled = next.querySelector('.brand-clear').disabled;
-        continue;
-      }
-      selectedMenu.querySelector('.filter-options').replaceChildren(...next.querySelector('.filter-options').childNodes);
-      selectedMenu.open = false;
-    } else {
-      header.querySelector(`#${next.id}`).replaceWith(next);
+const filterDrawer = document.getElementById?.('catalog-filters');
+let currentListing;
+
+function updateDrawer(keepBrandChoices = false) {
+  const { state, total } = currentListing;
+  const controls = filterDrawer.querySelector('.filter-controls');
+  const markup = facetMenus(state);
+  if (keepBrandChoices) {
+    // Keep the live checkbox list, its keyboard focus, search text and scroll position.
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    for (const next of template.content.querySelectorAll('details')) {
+      const previous = controls.querySelector('#' + next.id);
+      if (previous.id === 'brand-filter') {
+        previous.querySelector('summary').replaceWith(next.querySelector('summary'));
+        previous.querySelector('.brand-clear').disabled = !state.brands.length;
+      } else previous.replaceWith(next);
     }
-  }
-  header.querySelector('.clear-filters').replaceWith(toolbar.querySelector('.clear-filters'));
-  toolbar.remove();
+  } else controls.innerHTML = markup;
+  filterDrawer.querySelector('.drawer-done').textContent = `Show ${total.toLocaleString('en-US')} ${total === 1 ? 'deal' : 'deals'}`;
 }
 
-function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, highlightFilter = null, revealClear = false } = {}) {
+function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, drawerFacet = null } = {}) {
   clearPress();
   hidePhotoTooltip();
   const state = readState(location);
   let announcement = '';
   let guideItems;
-  const previousFilters = document.querySelector('#header-controls');
-  const selectedMenu = highlightFilter && previousFilters?.querySelector?.(`#${highlightFilter}[open]`);
+  currentListing = null;
+  if (filterDrawer?.open && !drawerFacet) filterDrawer.close();
   if (state.path.startsWith('/shoe/')) {
     app.innerHTML = productDetail(decodeURIComponent(state.path.split('/')[2] || ''));
     if (openingDetail) {
@@ -509,15 +477,20 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
       history.replaceState(history.state, '', pageUrl(listing.page) + location.hash);
     }
     document.title = listing.page > 1 ? `Page ${listing.page} | ShoesUnder` : 'Shop shoes | ShoesUnder';
-    app.innerHTML = catalog(state, listing, animateCatalog);
-    if (selectedMenu) {
-      const nextFilters = app.querySelector('#header-controls');
-      refreshFilterToolbar(previousFilters, nextFilters.querySelector('.toolbar'), selectedMenu);
-      nextFilters.replaceWith(previousFilters);
-    }
-    if (highlightFilter) document.getElementById?.(highlightFilter)?.classList.add('is-changed');
-
-    if (revealClear) app.querySelector?.('a.clear-filters')?.classList.add('is-new');
+    currentListing = { state, total: listing.total };
+    app.innerHTML = catalog(state, listing);
+    if (filterDrawer?.open) updateDrawer(drawerFacet === 'brand-filter');
+  }
+  const search = document.getElementById?.('catalog-search')?.elements.q;
+  if (search) {
+    search.value = currentListing ? state.query : '';
+    search.placeholder = currentListing && (state.budget || state.category || state.audience || facetChips(state).length) ? 'Search these results' : 'Search brand or model';
+    search.setAttribute('aria-label', search.placeholder);
+  }
+  for (const link of document.querySelectorAll?.('.masthead-links a[data-link], #mobile-navigation a[data-link]') ?? []) {
+    const current = link.pathname === '/today' ? state.path === '/today' : Boolean(currentListing);
+    if (current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
   const guide = document.getElementById?.('icon-guide');
   if (guide) {
@@ -531,15 +504,13 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   document.dispatchEvent?.(new Event('catalog-rendered'));
 }
 
-function navigate(url, { card = null, highlightFilter = null, revealClear = false, showResults = false } = {}) {
+function navigate(url, { card = null, drawerFacet = null } = {}) {
   const openingDetail = Boolean(card && url.startsWith('/shoe/'));
   const bounds = card?.getBoundingClientRect?.();
   const openingOffset = bounds && bounds.left + bounds.width / 2 >= window.innerWidth / 2 ? 24 : -24;
   history.pushState(null, '', url);
-  render({ animateCatalog: !location.pathname.startsWith('/shoe/'), openingDetail, openingOffset, highlightFilter, revealClear });
-  if (showResults && app.querySelector('.home-lead')) {
-    app.querySelector('#shop').scrollIntoView({ behavior: 'instant', block: 'start' });
-  } else if (!location.pathname.startsWith('/shoe/') || !app.querySelector('.detail-layout')) {
+  render({ animateCatalog: !location.pathname.startsWith('/shoe/'), openingDetail, openingOffset, drawerFacet });
+  if (!drawerFacet && (!location.pathname.startsWith('/shoe/') || !app.querySelector('.detail-layout'))) {
     scrollTo({ top: 0, behavior: 'instant' });
   }
 }
@@ -547,38 +518,15 @@ function navigate(url, { card = null, highlightFilter = null, revealClear = fals
 let searchTimer;
 let editingSearch = false;
 
-function setSearchExpanded(form, expanded, animate = false) {
-  const row = form.closest('.results-line');
-  const toggle = row.querySelector('.search-toggle');
-  const origin = toggle.getBoundingClientRect().left - row.getBoundingClientRect().left;
-  row.classList.toggle('search-expanded', expanded);
-  toggle.setAttribute('aria-expanded', String(expanded));
-  if (expanded) {
-    if (animate && window.Motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const right = Math.max(0, row.clientWidth - origin - toggle.offsetWidth);
-      window.Motion.animate(form, { clipPath: [`inset(0 ${right}px 0 ${origin}px round 10px)`, 'inset(0 0px 0 0px round 10px)'] }, { duration: 0.2, ease: 'easeOut' });
-    }
-    form.elements.q.focus({ preventScroll: true });
-  } else toggle.focus({ preventScroll: true });
-}
-
-document.addEventListener('click', event => {
-  const button = event.target.closest?.('.search-toggle, .search-close');
-  if (!button) return;
-  const form = button.closest('.results-line').querySelector('.catalog-search');
-  setSearchExpanded(form, button.matches('.search-toggle'), true);
+filterDrawer?.addEventListener('click', event => {
+  if (event.target.closest('.drawer-close, .drawer-done') ||
+      (event.target === filterDrawer && event.clientX < filterDrawer.getBoundingClientRect().left)) filterDrawer.close();
 });
-document.addEventListener('keydown', event => {
-  const form = event.target.closest?.('.search-expanded .catalog-search');
-  if (event.key === 'Escape' && form) {
-    event.preventDefault();
-    setSearchExpanded(form, false);
-  }
-});
+filterDrawer?.addEventListener('close', () => document.getElementById('open-filters')?.focus({ preventScroll: true }));
 
 function applySearch(input, keepFocus) {
   clearTimeout(searchTimer);
-  if (!input.isConnected) return;
+  if (!input.isConnected || !currentListing) return;
   const url = new URL(location.href);
   const query = input.value.trim();
   if ((url.searchParams.get('q') || '') === query) return;
@@ -587,14 +535,12 @@ function applySearch(input, keepFocus) {
   url.searchParams.delete('page');
   const value = input.value;
   const caret = input.selectionStart;
-  const expanded = !!input.closest('.search-expanded');
   if (editingSearch) history.replaceState(null, '', url);
   else history.pushState(null, '', url);
   render();
   editingSearch = keepFocus;
   if (keepFocus) {
     const next = document.querySelector('.catalog-search input');
-    if (expanded) setSearchExpanded(next.form, true);
     next.value = value;
     next.focus({ preventScroll: true });
     next.setSelectionRange(caret, caret);
@@ -609,15 +555,17 @@ document.addEventListener('input', event => {
   searchTimer = setTimeout(() => applySearch(input, document.activeElement === input), 180);
 });
 document.addEventListener('change', event => {
+  if (event.target.id === 'catalog-sort') {
+    navigate(stateUrl({ ...readState(location), sort: event.target.value }));
+    document.getElementById('catalog-sort').focus({ preventScroll: true });
+  }
   if (event.target.matches?.('.brand-choice input')) applyBrandChoices(event.target.closest('#brand-filter'));
 });
 document.addEventListener('submit', event => {
-  if (!event.target.matches('.catalog-search')) return;
+  if (!event.target.matches('.catalog-search') || !currentListing) return;
   event.preventDefault();
   applySearch(event.target.elements.q, false);
   editingSearch = false;
-  const expanded = document.querySelector('.search-expanded .catalog-search');
-  if (expanded) setSearchExpanded(expanded, false);
   document.getElementById('catalog-results')?.focus({ preventScroll: true });
 });
 document.addEventListener('focusout', event => {
@@ -791,6 +739,11 @@ document.addEventListener('click', e => {
   for (const menu of document.querySelectorAll?.('.filter-menu[open]') ?? []) {
     if (!menu.contains(e.target)) menu.open = false;
   }
+  if (e.target.closest('#open-filters')) {
+    updateDrawer();
+    filterDrawer.showModal();
+    return;
+  }
   if (e.target.closest('.brand-clear')) {
     const menu = e.target.closest('#brand-filter');
     for (const input of menu.querySelectorAll('input[type=checkbox]:checked')) input.checked = false;
@@ -805,28 +758,19 @@ document.addEventListener('click', e => {
   e.preventDefault();
   const filter = link.closest('.filter-menu');
   const budgetShortcut = link.closest('#budget-shortcuts');
-  const highlightFilter = filter?.id ?? (link.matches('.discount-sort-button') ? 'discount-sort-button' : null);
-  const sourceIcon = filter ? link.querySelector('.catalog-icon') : null;
-  const motionTime = sourceIcon?.getAnimations({ subtree: true })[0]?.currentTime;
-  navigate(url.pathname + url.search, {
-    card: link.closest('.product-card'),
-    highlightFilter,
-    showResults: Boolean(filter || budgetShortcut || link.matches('.clear-filters, .discount-sort-button') || link.closest('.pagination')),
-    revealClear: Boolean(highlightFilter && !document.querySelector('a.clear-filters'))
-  });
-  if (link.closest('.pagination')) document.getElementById('catalog-results')?.focus({ preventScroll: true });
+  const drawerFacet = filter?.id ?? (link.matches('.clear-drawer') ? 'clear' : null);
+  const shortcutNav = link.closest('.category-index, .audience-shortcuts');
+  const shortcutLabel = link.textContent;
+  const fromPageLink = Boolean(link.closest('.pagination'));
+  navigate(url.pathname + url.search, { card: link.closest('.product-card'), drawerFacet });
+  if (fromPageLink) document.getElementById('catalog-results')?.focus({ preventScroll: true });
   if (budgetShortcut) document.querySelector('#budget-shortcuts [aria-current="page"]')?.focus({ preventScroll: true });
-  if (filter) {
-    const summary = document.getElementById(highlightFilter).querySelector('summary');
-    summary.focus({ preventScroll: true });
-    if (typeof motionTime === 'number') {
-      const icon = summary.querySelector('.catalog-icon');
-      for (const motion of icon.getAnimations({ subtree: true })) {
-        // The reset option plays once, so carry across the current cycle only.
-        motion.currentTime = motionTime % motion.effect.getTiming().duration;
-      }
-    }
+  if (shortcutNav) {
+    const links = document.querySelectorAll(`.${shortcutNav.className} a`);
+    [...links].find(anchor => anchor.textContent === shortcutLabel)?.focus({ preventScroll: true });
   }
+  if (filter) document.getElementById(filter.id)?.querySelector('summary').focus();
+  if (link.matches('.clear-filters')) document.querySelector('.category-index a')?.focus({ preventScroll: true });
 });
 document.addEventListener('toggle', e => {
   if (e.target.id === 'brand-filter' && !e.target.open) {
