@@ -1,5 +1,5 @@
 import { animatePage } from './page-motion.js';
-import { budgets, brands, categories, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
+import { budgets, brands, browseCategories, browseCategory, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
 import { audienceIcons } from './audience-icons.js';
 import { categoryIcons } from './category-icons.js';
@@ -117,7 +117,7 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
         <span class="product-category" title="${category}">${catalogIcon(categoryIcons[p.category])}<span class="classification-label">${category}</span></span>
         <span class="product-audience" title="${audience}">${catalogIcon(audienceIcons[p.audience])}<span class="classification-label">${audience}</span></span>
       </div>`}
-      <h3><a class="card-details" href="${href}" data-link aria-label="${escapeHtml(p.name)}, ${category}, ${audience}, ${metadata ? escapeHtml(metadata) + ', ' : ''}${priceText(p)}, ${escapeHtml(comparison)}${observation ? ' · ' + escapeHtml(observation) : ''}">${escapeHtml(p.name)}</a></h3>
+      <h3><a class="card-details" href="${href}" data-link aria-haspopup="dialog" aria-label="${escapeHtml(p.name)}, ${category}, ${audience}, ${metadata ? escapeHtml(metadata) + ', ' : ''}${priceText(p)}, ${escapeHtml(comparison)}${observation ? ' · ' + escapeHtml(observation) : ''}">${escapeHtml(p.name)}</a></h3>
       ${!catalogTile && metadata ? `<p class="product-meta">${escapeHtml(metadata)}</p>` : ''}</div>
       ${price}
       <a class="card-amazon" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(p.name)} on Amazon (opens in a new tab)">View on Amazon ↗</a>
@@ -300,7 +300,7 @@ function facetMenus(state) {
 }
 
 function shortcut(state, key, value, label) {
-  const current = state[key] === value;
+  const current = (key === 'category' ? browseCategory(state.category) : state[key]) === value;
   const nextValue = current && key === 'audience' ? null : value;
   return `<a href="${escapeHtml(stateUrl({ ...state, [key]: nextValue }))}" data-link${current ? ' aria-current="true"' : ''}>${escapeHtml(label)}</a>`;
 }
@@ -327,7 +327,7 @@ function catalog(state, listing) {
     <h1 class="sr-only">${escapeHtml(heading)}</h1>
     <div class="catalog-heading">
       <nav class="category-index" aria-label="Shop by category">
-        ${[null, ...categories].map(category => shortcut(state, 'category', category, category ?? 'All shoes')).join('')}
+        ${[null, ...browseCategories].map(category => shortcut(state, 'category', category, category ?? 'All shoes')).join('')}
       </nav>
       <button id="open-filters" type="button" aria-haspopup="dialog" aria-controls="catalog-filters">
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h9m4 0h3M2 14h3m4 0h9"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>
@@ -382,8 +382,17 @@ function productOptions(p) {
   return `<section class="detail-sizes" aria-label="Observed sizes"><div class="size-heading"><h3>${p.offerVariant ? 'Size at observed price' : 'Sizes observed'}</h3>${p.sizes.length ? '<span>Outlined: recorded · Gray: not recorded</span>' : ''}</div>${sizeMarkup}${!p.offerVariant && p.sizes.length ? '<p class="option-note">Amazon may charge a different price for each size.</p>' : ''}</section><div class="product-options">${values.map(([label, value]) => `<div><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div><p class="option-note">${p.metadataDate ? `Options observed on ${escapeHtml(p.metadataDate)}.` : 'Options have not been verified.'} Check current availability on Amazon.</p>`;
 }
 
+const listedProduct = slug => products.find(item => item.slug === slug && item.deal && item.image);
+const detailPhoto = p => `<div class="detail-art">${productImage(p, true)}<span class="detail-art-label">${escapeHtml(offerLabel(p))}</span></div>`;
+const detailPrice = p => `<div class="detail-price">${priceMarkup(p)}${p.couponPercent !== null ? '<span class="coupon-instruction">Clip on Amazon</span>' : ''}</div>`;
+const retailerLink = p => `<a class="detail-retailer-link" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">&#8599;</span></a>`;
+
+function productInformation(p, actionId) {
+  return `<div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong class="fact-with-icon">${catalogIcon(audienceIcons[p.audience])} ${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="${actionId}" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="${actionId}" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}`;
+}
+
 function productDetail(slug) {
-  const p = products.find(item=>item.slug===slug && item.deal && item.image);
+  const p = listedProduct(slug);
   if (!p) return `<section class="wrap missing"><h1>We couldn't find that shoe.</h1><p>Explore the collection for another favorite.</p><a class="button primary-button" href="/" data-link>Shop all shoes ↗</a></section>`;
   const from = new URLSearchParams(location.search).get('from');
   let back = '/';
@@ -399,8 +408,8 @@ function productDetail(slug) {
     }
   }
   document.title = `${p.name} | ShoesUnder`;
-  return `<section class="wrap detail"><div class="breadcrumbs"><a href="${escapeHtml(back)}" data-link>Shop</a><span> / </span><a href="/category/${p.category.toLowerCase()}" data-link>${escapeHtml(p.category)}</a><span> / </span>${escapeHtml(p.name)}</div><div class="detail-layout"><div class="detail-art">${productImage(p, true)}<span class="detail-art-label">${escapeHtml(offerLabel(p))}</span></div><div class="detail-copy"><span class="eyebrow accent">${escapeHtml(p.category.toUpperCase())} · ${escapeHtml(p.audience.toUpperCase())}</span><h1>${escapeHtml(p.name)}</h1><div class="detail-price">${priceMarkup(p)}${p.couponPercent !== null ? '<span class="coupon-instruction">Clip on Amazon</span>' : ''}</div><p class="offer-note">${escapeHtml(offerNote(p))}.</p><div class="detail-rule"></div><h2>Product information</h2><p>Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p><div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong class="fact-with-icon">${catalogIcon(audienceIcons[p.audience])} ${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="asin-action" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="asin-action" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}<div class="detail-actions">
-      <a class="detail-retailer-link" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">&#8599;</span></a>
+  return `<section class="wrap detail"><div class="breadcrumbs"><a href="${escapeHtml(back)}" data-link>Shop</a><span> / </span><a href="/category/${p.category.toLowerCase()}" data-link>${escapeHtml(p.category)}</a><span> / </span>${escapeHtml(p.name)}</div><div class="detail-layout">${detailPhoto(p)}<div class="detail-copy"><span class="eyebrow accent">${escapeHtml(p.category.toUpperCase())} · ${escapeHtml(p.audience.toUpperCase())}</span><h1>${escapeHtml(p.name)}</h1>${detailPrice(p)}<p class="offer-note">${escapeHtml(offerNote(p))}.</p><div class="detail-rule"></div><h2>Product information</h2><p>Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p>${productInformation(p, 'asin-action')}<div class="detail-actions">
+      ${retailerLink(p)}
       <a class="detail-back-link" href="${escapeHtml(back)}" data-link><span aria-hidden="true">&#8592;</span> Back to deals</a>
     </div></div></div></section><section class="wrap related"><div class="section-intro"><div><h2>More deals</h2></div></div><div class="product-grid">${products.filter(item=>item.deal&&item.image&&item.category===p.category&&item.slug!==p.slug).slice(0,4).map(item=>productCard(item,back)).join('')}</div></section>`;
 }
@@ -408,6 +417,61 @@ function productDetail(slug) {
 function settleDetailImage(image) {
   if (image?.matches?.('.detail-art img') && !image.closest?.('.detail.is-opening')) image.classList.add('is-settling');
 }
+
+const quickView = document.getElementById?.('shoe-quick-view');
+let returnCardLink;
+let renderedRoute;
+let dismissingQuickView = false;
+
+function syncQuickView() {
+  if (!quickView?.showModal) return;
+  dismissingQuickView = false;
+  const slug = /^#shoe\/([a-z0-9]+)$/.exec(location.hash)?.[1];
+  const p = slug && listedProduct(slug);
+  if (!p) {
+    if (quickView.open) {
+      quickView.close();
+      (returnCardLink?.isConnected ? returnCardLink : app).focus({ preventScroll: true });
+      returnCardLink = null;
+    }
+    return;
+  }
+  if (quickView.open && quickView.dataset.slug === slug) return;
+  quickView.dataset.slug = slug;
+  returnCardLink ??= app.querySelector(`.card-details[href^="/shoe/${slug}?"]`);
+  const body = quickView.querySelector('.quick-view-body');
+  body.innerHTML = `${detailPhoto(p)}<div class="quick-view-copy">
+    <p class="quick-view-meta">${escapeHtml(p.category)} · ${escapeHtml(p.audience)}</p>
+    <h2 id="quick-view-title">${escapeHtml(p.name)}</h2>
+    ${detailPrice(p)}
+    <details class="quick-view-options"><summary>Product information</summary>
+      ${productInformation(p, 'quick-view-asin')}
+    </details>
+    ${retailerLink(p)}
+    <p class="quick-view-note">Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p>
+  </div>`;
+  body.scrollTop = 0;
+  if (!quickView.open) quickView.showModal();
+}
+
+function dismissQuickView() {
+  if (dismissingQuickView) return;
+  if (history.state?.shoeQuickView) {
+    dismissingQuickView = true;
+    history.back();
+  } else {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    syncQuickView();
+  }
+}
+
+quickView?.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissQuickView();
+});
+quickView?.addEventListener('click', event => {
+  if (event.target === quickView || event.target.closest('.quick-view-close')) dismissQuickView();
+});
 
 const filterDrawer = document.getElementById?.('catalog-filters');
 let currentListing;
@@ -477,6 +541,11 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     document.title = listing.page > 1 ? `Page ${listing.page} | ShoesUnder` : 'Shop shoes | ShoesUnder';
     currentListing = { state, total: listing.total };
     app.innerHTML = catalog(state, listing);
+    const category = app.querySelector?.('.category-index a[aria-current]');
+    if (category) {
+      const row = category.parentElement;
+      row.scrollLeft = category.offsetLeft - (row.clientWidth - category.offsetWidth) / 2;
+    }
     if (filterDrawer?.open) updateDrawer(drawerFacet === 'brand-filter');
   }
   const search = document.getElementById?.('catalog-search')?.elements.q;
@@ -500,6 +569,8 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   const status = document.getElementById?.('catalog-status');
   if (status && status.textContent !== announcement) status.textContent = announcement;
   animatePage(app, state.path, animateCatalog);
+  renderedRoute = location.pathname + location.search;
+  syncQuickView();
   document.dispatchEvent?.(new Event('catalog-rendered'));
 }
 
@@ -601,7 +672,7 @@ document.addEventListener('contextmenu', event => {
 document.addEventListener('click', async event => {
   const trigger = event.target.closest?.('.asin-trigger');
   if (trigger) revealAsinAction(trigger);
-  const action = event.target.closest?.('#asin-action');
+  const action = event.target.closest?.('button[data-asin]');
   if (!action) return;
   try {
     await navigator.clipboard.writeText(action.dataset.asin);
@@ -755,6 +826,15 @@ document.addEventListener('click', e => {
   const url = new URL(link.href || link.dataset.href, location.origin);
   if (url.origin !== location.origin || url.hash) return;
   e.preventDefault();
+  const card = link.closest('.product-card');
+  if (card && quickView?.showModal && url.pathname.startsWith('/shoe/')) {
+    clearTimeout(searchTimer);
+    editingSearch = false;
+    returnCardLink = card.querySelector('.card-details');
+    history.pushState({ shoeQuickView: true }, '', '#shoe/' + url.pathname.slice('/shoe/'.length));
+    syncQuickView();
+    return;
+  }
   const filter = link.closest('.filter-menu');
   const budgetShortcut = link.closest('#budget-shortcuts');
   const drawerFacet = filter?.id ?? (link.matches('.clear-drawer') ? 'clear' : null);
@@ -814,12 +894,15 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
   }
 });
-window.addEventListener('popstate', () => render({ animateCatalog: !location.pathname.startsWith('/shoe/') }));
+window.addEventListener('popstate', () => {
+  if (renderedRoute === location.pathname + location.search) syncQuickView();
+  else render({ animateCatalog: !location.pathname.startsWith('/shoe/') });
+});
 function refreshPicksTimer() {
   const timer = app.querySelector?.('.picks-timer');
   if (!timer) return;
   const now = Date.now();
-  if (Number(timer.dataset.picksDay) !== picksDay(now)) { render(); return; }
+  if (Number(timer.dataset.picksDay) !== picksDay(now) && !quickView?.open) { render(); return; }
   const countdown = nextPicksCountdown(now);
   timer.querySelectorAll('.picks-time-tile').forEach((tile, index) => flipTimeTile(tile, countdown.split(':')[index]));
   const text = timer.querySelector('.picks-timer-text');

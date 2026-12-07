@@ -8,11 +8,11 @@
   <title>ShoesUnder — Shoe deals by budget</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/theme.css?v=5">
-  <link rel="stylesheet" href="/styles.css?v=148">
+  <link rel="stylesheet" href="/styles.css?v=149">
   <script defer src="/assets/motion.js"></script>
   <script type="module" src="/navigation.js?v=9"></script>
   <script type="module" src="/shortlist.js?v=8"></script>
-  <script type="module" src="/app.js?v=104"></script>
+  <script type="module" src="/app.js?v=105"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#app">Skip to deals</a>
@@ -64,6 +64,10 @@
     </form>
   </section>
   <main id="app" tabindex="-1"></main>
+  <dialog id="shoe-quick-view" aria-labelledby="quick-view-title">
+    <button class="quick-view-close drawer-close" type="button" aria-label="Close shoe details" autofocus>×</button>
+    <div class="quick-view-body"></div>
+  </dialog>
   <dialog id="catalog-filters" aria-labelledby="filters-title">
     <header class="drawer-heading"><h2 id="filters-title">Filter deals</h2><button type="button" class="drawer-close" aria-label="Close filters" autofocus>×</button></header>
     <div class="filter-controls"></div>

@@ -100,6 +100,22 @@ test('every listing contains deals and filters combine', () => {
   assert.ok(filtered.every(p => p.category === 'Boots' && p.audience === 'Women' && p.price < 50));
 });
 
+test('Slides & Crocs combines both categories and preserves individual category links', () => {
+  const combined = state('/category/slides-and-crocs');
+  assert.equal(combined.category, 'Slides & Crocs');
+  assert.equal(stateUrl(combined), '/category/slides-and-crocs');
+  const matches = filterProducts(combined);
+  assert.deepEqual(matches, filterProducts(state('/')).filter(p => p.category === 'Slides' || p.category === 'Crocs'));
+  for (const category of ['Slides', 'Crocs']) {
+    const individual = filterProducts(state('/category/' + category.toLowerCase()));
+    assert.ok(individual.length);
+    assert.deepEqual(individual, matches.filter(p => p.category === category));
+  }
+  const scoped = state('/50?category=slides-and-crocs&audience=kids');
+  assert.equal(stateUrl(scoped), '/50?category=slides-and-crocs&audience=kids');
+  assert.deepEqual(filterProducts(scoped), matches.filter(p => p.price < 50 && p.audience === 'Kids'));
+});
+
 test('URL state retains brand, audience, search, category and sort', () => {
   const original = { budget: 100, category: 'Crocs', brands: ['Crocs'], audience: 'Kids', size: null, color: null, material: null, lightning: false, deals: false, query: 'clog', sort: 'price-desc' };
   const url = stateUrl(original);

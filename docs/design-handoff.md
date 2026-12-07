@@ -6,7 +6,7 @@ Use a reference when there is a specific design decision to make. For example, h
 
 The supplied `docs/premium example.html` leads with a compact masthead and an oversized index of shoe categories. Dark type marks the active category. Budget pills sit above portrait product photos on a gray canvas. The photo carries the offer label, leaving the caption for the shoe name and price.
 
-The storefront draws the index from the live catalog and keeps its five supported budgets. The strip shows the latest recorded price-check date. The drawer groups less frequent filters and updates its result count as shoppers choose. Product names open their existing detail URLs, preserving the selected filters on return.
+The storefront draws the index from the live catalog and keeps its five supported budgets. The strip shows the latest recorded price-check date. The drawer groups less frequent filters and updates its result count as shoppers choose. The category index stays on one line and scrolls horizontally on phones. Slides & Crocs shows both categories. Opening a shoe brings up a compact dialog over the grid. Closing it returns focus to the pair at the same scroll position. Direct product URLs still work.
 
 ## Find the reference
 

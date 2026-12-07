@@ -6,6 +6,11 @@ import { displayBrandName, productName } from './product-name.js';
 
 export const budgets = [10, 25, 50, 100, 150];
 export const categories = ['Sneakers', 'Running', 'Everyday', 'Slides', 'Outdoor', 'Boots', 'Crocs'];
+const slidesAndCrocs = 'Slides & Crocs';
+export const browseCategory = category => category === 'Slides' || category === 'Crocs' ? slidesAndCrocs : category;
+export const browseCategories = [...new Set(categories.map(browseCategory))];
+const categorySlug = category => category === slidesAndCrocs ? 'slides-and-crocs' : category.toLowerCase();
+const categoriesBySlug = new Map([...categories, slidesAndCrocs].map(category => [categorySlug(category), category]));
 export const audiences = ['Men', 'Women', 'Kids', 'Unisex'];
 const colorNames = ['Black', 'White', 'Gray', 'Blue', 'Brown', 'Beige', 'Red', 'Pink', 'Green', 'Purple', 'Yellow', 'Orange'];
 const colorPattern = /\b(black|white|gr[ae]y|silver|charcoal|graphite|blue|navy|brown|tan|cognac|chocolate|beige|cream|ivory|khaki|sand|red|burgundy|maroon|pink|green|olive|purple|lavender|yellow|gold|orange)\b/i;
@@ -97,7 +102,7 @@ export function readState(location) {
     path,
     budget,
     brands: [...new Set(params.getAll('brand').map(value => brandFilterNames.get(displayBrandName(value).trim().toLowerCase())).filter(Boolean))],
-    category: categories.find(c => c.toLowerCase() === requestedCategory?.toLowerCase()) || null,
+    category: categoriesBySlug.get(requestedCategory?.toLowerCase()) || null,
     audience: audience === 'not specified'
       ? 'Unisex'
       : audiences.find(a => a.toLowerCase() === audience) || null,
@@ -121,7 +126,7 @@ export function filterProducts(state) {
   const selected = new Set(selectedBrands(state).map(brand => brand.toLowerCase()));
   let result = products.filter(p =>
     (!state.budget || (p.price !== null && p.price < state.budget)) &&
-    (!state.category || p.category === state.category) &&
+    (!state.category || p.category === state.category || browseCategory(p.category) === state.category) &&
     (!selected.size || selected.has(p.brand.trim().toLowerCase())) &&
     p.deal && Boolean(p.image) &&
     (state.offerType !== 'coupon' || p.couponPercent !== null) &&
@@ -203,10 +208,10 @@ function selectedBrands(state) {
 export function stateUrl(state) {
   let path = '/';
   if (state.budget) path = `/${state.budget}`;
-  else if (state.category) path = `/category/${state.category.toLowerCase()}`;
+  else if (state.category) path = `/category/${categorySlug(state.category)}`;
   else if (state.deals) path = '/deals';
   const params = new URLSearchParams();
-  if (state.budget && state.category) params.set('category', state.category.toLowerCase());
+  if (state.budget && state.category) params.set('category', categorySlug(state.category));
   for (const brand of selectedBrands(state)) params.append('brand', brand.toLowerCase());
   if (state.audience) params.set('audience', state.audience.toLowerCase());
   if (state.size) params.set('size', state.size);
