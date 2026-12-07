@@ -60,6 +60,11 @@
   },
   "decisions": [
     {
+      "area": "homepage introduction",
+      "choice": "Pair the shopping introduction with the first shoe from Today’s picks above the unfiltered homepage catalog. Keep the product photo on a warm stone surface, put the observed offer below it, and open its details in the catalog dialog.",
+      "references": []
+    },
+    {
       "area": "premium catalog",
       "choice": "Lead with a typographic category index. Place budget and audience shortcuts above a borderless photo grid. Move brand, size, color, material and offer type into a filter drawer. Show the latest observation date in a utility strip.",
       "references": [

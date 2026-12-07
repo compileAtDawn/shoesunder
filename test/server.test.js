@@ -100,6 +100,9 @@ test('rendered cards and detail show discount basis and audience', async () => {
   try {
     await import('../public/app.js');
     const home = elements.get('#app').innerHTML;
+    assert.ok(home.includes('id="home-title"'));
+    assert.ok(home.includes('href="#shop">Browse all deals'));
+    assert.ok(home.includes(`class="card-details home-feature-link" href="/shoe/${picksForDate()[0].slug}?from=%2F" data-link aria-haspopup="dialog"`));
     const all = distinctOffers(filterProducts(readState(location)));
     assert.match(home, /<nav class="category-index" aria-label="Shop by category">/);
     assert.ok(home.includes('href="/category/boots" data-link>Boots</a>'));
@@ -121,10 +124,12 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.ok(home.includes('href="/?page=2"'));
     globalThis.location = new URL('http://localhost/?page=2');
     listeners.get('popstate')();
+    assert.doesNotMatch(elements.get('#app').innerHTML, /id="home-title"/);
     assert.ok(elements.get('#app').innerHTML.includes(`/shoe/${all[50].slug}?from=%2F%3Fpage%3D2"`));
     globalThis.location = new URL('http://localhost/?brand=adidas');
     listeners.get('popstate')();
     const branded = elements.get('#app').innerHTML;
+    assert.doesNotMatch(branded, /id="home-title"/);
     assert.match(branded, /aria-label="Remove adidas filter"/);
     assert.ok(budgetLinks(branded).includes('href="/50?brand=adidas"'));
     const typical = products.find(p => p.deal && p.referencePriceType === 'typical');
