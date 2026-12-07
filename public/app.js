@@ -495,7 +495,7 @@ function updateDrawer(keepBrandChoices = false) {
   filterDrawer.querySelector('.drawer-done').textContent = `Show ${total.toLocaleString('en-US')} ${total === 1 ? 'deal' : 'deals'}`;
 }
 
-function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, drawerFacet = null } = {}) {
+function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, drawerFacet = null, keepSearchInput = false } = {}) {
   clearPress();
   hidePhotoTooltip();
   const state = readState(location);
@@ -550,7 +550,7 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   }
   const search = document.getElementById?.('catalog-search')?.elements.q;
   if (search) {
-    search.value = currentListing ? state.query : '';
+    if (!keepSearchInput) search.value = currentListing ? state.query : '';
     const scoped = currentListing && (state.budget || state.category || state.audience || state.brands.length || state.size || state.material || state.color || state.lightning || state.offerType !== 'all');
     search.placeholder = scoped ? 'Search results' : 'Search shoes';
     search.setAttribute('aria-label', scoped ? 'Search these results' : 'Search shoes by brand or model');
@@ -603,18 +603,10 @@ function applySearch(input, keepFocus) {
   if (query) url.searchParams.set('q', query);
   else url.searchParams.delete('q');
   url.searchParams.delete('page');
-  const value = input.value;
-  const caret = input.selectionStart;
   if (editingSearch) history.replaceState(null, '', url);
   else history.pushState(null, '', url);
-  render();
+  render({ keepSearchInput: keepFocus });
   editingSearch = keepFocus;
-  if (keepFocus) {
-    const next = document.querySelector('.catalog-search input');
-    next.value = value;
-    next.focus({ preventScroll: true });
-    next.setSelectionRange(caret, caret);
-  }
 }
 
 document.addEventListener('input', event => {
@@ -639,7 +631,11 @@ document.addEventListener('submit', event => {
   document.getElementById('catalog-results')?.focus({ preventScroll: true });
 });
 document.addEventListener('focusout', event => {
-  if (event.target.matches?.('.catalog-search input')) editingSearch = false;
+  if (!event.target.matches?.('.catalog-search input')) return;
+  editingSearch = false;
+  // With caret browsing, the document can retain a caret beside the blurred input.
+  const selection = window.getSelection();
+  if (selection?.isCollapsed && event.target.form.contains(selection.anchorNode)) selection.removeAllRanges();
 });
 
 let photoTooltip = null;
@@ -817,8 +813,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('.brand-clear')) {
     const menu = e.target.closest('#brand-filter');
     for (const input of menu.querySelectorAll('input[type=checkbox]:checked')) input.checked = false;
-    menu.querySelector('.brand-search').focus({ preventScroll: true });
     applyBrandChoices(menu);
+    menu.querySelector('summary').focus({ preventScroll: true });
     return;
   }
   const link = e.target.closest('a[data-link], button[data-link]');
