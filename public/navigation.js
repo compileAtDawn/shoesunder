@@ -3,6 +3,19 @@ const trigger = document.querySelector('.nav-trigger');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let sliding;
 
+// A single click in reading text can leave a document caret. Keep real text selections.
+document.addEventListener('click', () => {
+  if (document.activeElement?.matches(':read-write')) return;
+  const selection = window.getSelection();
+  if (selection?.rangeCount && selection.isCollapsed) selection.removeAllRanges();
+});
+
+document.addEventListener('focusout', event => {
+  if (!event.target.matches?.(':read-write')) return;
+  const selection = window.getSelection();
+  if (selection?.isCollapsed) selection.removeAllRanges();
+});
+
 function slide(frames, closing = false) {
   sliding?.stop();
   if (reduced.matches || !window.Motion) {

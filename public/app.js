@@ -111,20 +111,31 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   </article>`;
 }
 
-function timerTiles(now) {
-  return nextPicksCountdown(now).split(':').map((value, index) => `<span class="picks-time-tile" data-time-unit="${['hours', 'minutes', 'seconds'][index]}"><span class="picks-time-current">${value}</span><span class="picks-time-next">${value}</span></span>`).join('');
+const timeUnits = ['hours', 'minutes', 'seconds'];
+function timerTiles(countdown) {
+  return countdown.split(':').map((value, index) => {
+    const unit = timeUnits[index];
+    return `<span class="picks-time-tile" data-time-unit="${unit}"><span class="picks-time-digits"><span class="picks-time-current">${value}</span><span class="picks-time-next">${value}</span></span><small>${unit[0]}</small></span>`;
+  }).join('');
+}
+function countdownText(countdown) {
+  return countdown.split(':').map((value, index) => {
+    const unit = timeUnits[index];
+    return `${Number(value)} ${Number(value) === 1 ? unit.slice(0, -1) : unit}`;
+  }).join(', ') + ' until the next selection at midnight UTC';
 }
 
 function picksPage() {
   const returnUrl = '/today';
   const now = Date.now();
+  const countdown = nextPicksCountdown(now);
   const todaysPicks = picksForDate(now);
   const prices = todaysPicks.map(p => p.price).filter(Number.isFinite);
   const count = todaysPicks.length;
   return `<section class="picks-page wrap">
     <div class="picks-panel"><div class="picks-lead"><div><h1>Today’s picks</h1>
       ${count ? `<p>${count} ${count === 1 ? 'pair' : 'pairs'}${prices.length ? ` from ${money(Math.min(...prices))}` : ''}</p>` : ''}
-      </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(now)}</span><span class="sr-only picks-timer-text">${nextPicksCountdown(now)} until the next picks selection at midnight UTC</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
+      </div><div class="picks-lead-actions"><div class="picks-timer" data-picks-day="${picksDay(now)}" role="timer" aria-live="off"><span>Next picks in</span><span class="picks-timer-display" aria-hidden="true">${timerTiles(countdown)}</span><span class="sr-only picks-timer-text">${countdownText(countdown)}</span></div><a href="/" data-link>All deals <span aria-hidden="true">→</span></a></div></div>
       ${todaysPicks.length ? `<div class="product-grid picks-grid">${todaysPicks.map(product => productCard(product, returnUrl, { featured: true })).join('')}</div>` : '<div class="picks-empty">The shortlist is being refreshed. <a href="/" data-link>Browse all deals ↗</a></div>'}
     </div>
   </section>`;
@@ -379,7 +390,12 @@ const detailPrice = p => `<div class="detail-price">${priceMarkup(p)}${p.couponP
 const retailerLink = p => `<a class="detail-retailer-link" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">&#8599;</span></a>`;
 
 function productInformation(p, actionId) {
-  return `<div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong>${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="${actionId}" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="${actionId}" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}`;
+  const asin = escapeHtml(p.asin);
+  return `<div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div>
+    <div><span>Audience</span><strong>${escapeHtml(p.audience)}</strong></div>
+    <div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="${actionId}" aria-label="Copy options for ASIN ${asin}">${asin} <span aria-hidden="true">▾</span></button>
+      <span class="asin-copy"><button type="button" id="${actionId}" data-asin="${asin}" inert>Copy ASIN</button><span class="asin-status" role="status"></span></span>
+    </div></div>${productOptions(p)}`;
 }
 
 function productDetail(slug) {
@@ -411,6 +427,7 @@ function settleDetailImage(image) {
 
 const quickView = document.getElementById?.('shoe-quick-view');
 let returnCardLink;
+let quickViewScroll;
 let renderedRoute;
 let dismissingQuickView = false;
 
@@ -421,9 +438,21 @@ function syncQuickView() {
   const p = slug && listedProduct(slug);
   if (!p) {
     if (quickView.open) {
+      const position = quickViewScroll;
+      const destination = location.href;
       quickView.close();
       (returnCardLink?.isConnected ? returnCardLink : app).focus({ preventScroll: true });
       returnCardLink = null;
+      quickViewScroll = null;
+      if (position.route === renderedRoute) {
+        // Keep Back from jumping to #shop after popstate, before the exit fade paints.
+        const previousMode = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        window.scrollTo({ left: position.left, top: position.top, behavior: 'instant' });
+        requestAnimationFrame(() => {
+          if (location.href === destination) history.scrollRestoration = previousMode;
+        });
+      }
     }
     return;
   }
@@ -442,7 +471,10 @@ function syncQuickView() {
     <p class="quick-view-note">Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p>
   </div>`;
   body.scrollTop = 0;
-  if (!quickView.open) quickView.showModal();
+  if (!quickView.open) {
+    quickViewScroll = { route: renderedRoute, left: window.scrollX, top: window.scrollY };
+    quickView.showModal();
+  }
 }
 
 function dismissQuickView() {
@@ -607,51 +639,72 @@ document.addEventListener('change', event => {
   if (event.target.matches?.('.brand-choice input')) applyBrandChoices(event.target.closest('#brand-filter'));
 });
 document.addEventListener('submit', event => {
-  if (!event.target.matches('.catalog-search') || !currentListing) return;
+  if (!event.target.matches('.catalog-search')) return;
   event.preventDefault();
-  applySearch(event.target.elements.q, false);
+  const input = event.target.elements.q;
+  if (currentListing) applySearch(input, false);
+  else {
+    const query = input.value.trim();
+    navigate(query ? '/?' + new URLSearchParams({ q: query }) : '/');
+  }
   editingSearch = false;
   document.getElementById('catalog-results')?.focus({ preventScroll: true });
 });
 document.addEventListener('focusout', event => {
-  if (!event.target.matches?.('.catalog-search input')) return;
-  editingSearch = false;
-  // With caret browsing, the document can retain a caret beside the blurred input.
-  const selection = window.getSelection();
-  if (selection?.isCollapsed && event.target.form.contains(selection.anchorNode)) selection.removeAllRanges();
+  if (event.target.matches?.('.catalog-search input')) editingSearch = false;
 });
 
-function revealAsinAction(trigger) {
-  trigger.setAttribute('aria-expanded', 'true');
-  trigger.nextElementSibling.hidden = false;
+function setAsinOpen(trigger, open) {
+  const action = document.getElementById(trigger.getAttribute('aria-controls'));
+  if (!action) return;
+  trigger.setAttribute('aria-expanded', String(open));
+  if (!open && document.activeElement === action) trigger.focus({ preventScroll: true });
+  action.inert = !open;
+  action.nextElementSibling.textContent = '';
 }
 
 let asinHold;
+let heldAsin;
 function cancelAsinHold() { clearTimeout(asinHold); }
+function holdAsin(trigger) {
+  heldAsin = trigger;
+  setAsinOpen(trigger, true);
+}
 document.addEventListener('pointerdown', event => {
   const trigger = event.target.closest?.('.asin-trigger');
+  heldAsin = null;
   cancelAsinHold();
-  if (trigger && event.button === 0) asinHold = setTimeout(() => revealAsinAction(trigger), 450);
+  if (trigger && event.button === 0) asinHold = setTimeout(() => holdAsin(trigger), 450);
 });
 document.addEventListener('pointerout', event => {
-  if (event.target.matches?.('.asin-trigger')) cancelAsinHold();
+  const trigger = event.target.closest?.('.asin-trigger');
+  if (trigger && !trigger.contains(event.relatedTarget)) cancelAsinHold();
 });
 window.addEventListener('pointerup', cancelAsinHold);
 window.addEventListener('pointercancel', cancelAsinHold);
 document.addEventListener('contextmenu', event => {
   const trigger = event.target.closest?.('.asin-trigger');
-  if (trigger) { event.preventDefault(); revealAsinAction(trigger); }
+  if (trigger) { event.preventDefault(); holdAsin(trigger); }
 });
 document.addEventListener('click', async event => {
   const trigger = event.target.closest?.('.asin-trigger');
-  if (trigger) revealAsinAction(trigger);
+  if (trigger) {
+    if (!event.detail || heldAsin !== trigger) setAsinOpen(trigger, trigger.getAttribute('aria-expanded') !== 'true');
+    heldAsin = null;
+    return;
+  }
   const action = event.target.closest?.('button[data-asin]');
-  if (!action) return;
+  if (!action || action.inert || action.hasAttribute('aria-busy')) return;
+  action.setAttribute('aria-busy', 'true');
   try {
     await navigator.clipboard.writeText(action.dataset.asin);
+    if (!action.isConnected || action.inert) return;
+    setAsinOpen(action.closest('.asin-copy').previousElementSibling, false);
     action.nextElementSibling.textContent = 'ASIN copied';
   } catch {
-    action.nextElementSibling.textContent = 'Copy blocked. Check clipboard access.';
+    if (!action.inert) action.nextElementSibling.textContent = 'Copy blocked. Check clipboard access.';
+  } finally {
+    action.removeAttribute('aria-busy');
   }
 });
 
@@ -856,7 +909,7 @@ function refreshPicksTimer() {
   const countdown = nextPicksCountdown(now);
   timer.querySelectorAll('.picks-time-tile').forEach((tile, index) => flipTimeTile(tile, countdown.split(':')[index]));
   const text = timer.querySelector('.picks-timer-text');
-  if (text) text.textContent = `${countdown} until the next picks selection at midnight UTC`;
+  if (text) text.textContent = countdownText(countdown);
 }
 function flipTimeTile(tile, value) {
   const current = tile.querySelector('.picks-time-current');

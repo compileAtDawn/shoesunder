@@ -183,6 +183,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(picks, /class="picks-lead"/);
     assert.match(picks, /class="picks-timer"[^>]*>\s*<span>Next picks in<\/span>/);
     assert.equal((picks.match(/class="picks-time-tile"/g) || []).length, 3);
+    assert.deepEqual([...picks.matchAll(/class="picks-time-next">\d{2}<\/span><\/span><small>([hms])<\/small>/g)].map(match => match[1]), ['h', 'm', 's']);
     assert.equal((picks.match(/class="product-card picks-card"/g) || []).length, featuredEditions[0].length);
     assert.equal((picks.match(/class="card-amazon"/g) || []).length, edition.length);
     assert.doesNotMatch(picks, /View details/);
