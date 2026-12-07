@@ -82,18 +82,14 @@ const offerSizes = product => product.offerVariant ? [product.offerVariant.size]
 export const shoeSizes = [...new Set(displayed.flatMap(product => offerSizes(product).map(numericSize).filter(Boolean)))].sort((a, b) => Number(a) - Number(b));
 export const colors = [...colorNames, 'Other'].filter(color => displayed.some(product => product.colorGroup === color));
 export const materials = materialTypes.filter(material => displayed.some(product => product.materials.includes(material)));
-const catalogParams = ['budget', 'category', 'brand', 'audience', 'size', 'color', 'material', 'lightning', 'coupons', 'q', 'deals', 'sort', 'page'];
-
-export function isHomePage(location) {
-  const params = new URLSearchParams(location.search);
-  return location.pathname === '/' && !catalogParams.some(key => params.has(key));
-}
-
 export function readState(location) {
   const path = location.pathname.replace(/\/$/, '') || '/';
   const params = new URLSearchParams(location.search);
   const routeBudget = Number(path.slice(1));
-  const budget = budgets.includes(routeBudget) ? routeBudget : budgets.includes(Number(params.get('budget'))) ? Number(params.get('budget')) : null;
+  // Keep filters from links shared by the previous homepage.
+  const queryBudget = Number(params.get('budget') ?? (path === '/' ? params.get('pickUnder') : null));
+  const budget = budgets.includes(routeBudget) ? routeBudget : budgets.includes(queryBudget) ? queryBudget : null;
+  const audience = (params.get('audience') ?? (path === '/' ? params.get('pickFor') : null))?.toLowerCase();
   const routeCategory = path.startsWith('/category/') ? decodeURIComponent(path.split('/')[2] || '') : null;
   const requestedCategory = routeCategory || params.get('category');
   const coupons = params.get('coupons');
@@ -102,9 +98,9 @@ export function readState(location) {
     budget,
     brands: [...new Set(params.getAll('brand').map(value => brandFilterNames.get(displayBrandName(value).trim().toLowerCase())).filter(Boolean))],
     category: categories.find(c => c.toLowerCase() === requestedCategory?.toLowerCase()) || null,
-    audience: params.get('audience')?.toLowerCase() === 'not specified'
+    audience: audience === 'not specified'
       ? 'Unisex'
-      : audiences.find(a => a.toLowerCase() === params.get('audience')?.toLowerCase()) || null,
+      : audiences.find(a => a.toLowerCase() === audience) || null,
     size: params.get('size') || null,
     color: colors.find(color => color.toLowerCase() === params.get('color')?.toLowerCase()) || null,
     material: materials.find(material => material.toLowerCase() === params.get('material')?.toLowerCase()) || null,
@@ -219,9 +215,8 @@ export function stateUrl(state) {
   if (state.offerType === 'coupon') params.set('coupons', 'only');
   if (state.offerType === 'reference') params.set('coupons', '0');
   if (state.lightning) params.set('lightning', '1');
-  else if (state.path === '/') params.set('lightning', '0');
   if (state.deals && path !== '/deals') params.set('deals', '1');
   if (state.query) params.set('q', state.query);
   if (state.sort && state.sort !== 'featured') params.set('sort', state.sort);
-  return params.size ? `${path}?${params}` : path === '/' ? '/deals' : path;
+  return params.size ? `${path}?${params}` : path;
 }

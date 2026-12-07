@@ -1,4 +1,4 @@
-import { isHomePage, products } from './catalog.js';
+import { products } from './catalog.js';
 
 const banner = document.getElementById('weekly-shortlist');
 const form = banner.querySelector('form');
@@ -28,7 +28,7 @@ function updateIntro() {
   invite.hidden = !preview;
   reopen.hidden = !preview;
   if (!preview) setFormOpen(false);
-  if (location.pathname.startsWith('/shoe/') || (isHomePage(location) && !preview && location.hash !== '#weekly-shortlist')) {
+  if (location.pathname.startsWith('/shoe/') || document.querySelector('.picks-page') || (document.getElementById('home-title') && !preview && location.hash !== '#weekly-shortlist')) {
     banner.hidden = true;
     return;
   }
@@ -37,12 +37,12 @@ function updateIntro() {
   show();
   try { localStorage.setItem('weekly-shortlist-intro', '1'); } catch {}
 }
-updateIntro();
+if (document.getElementById('app').firstElementChild) updateIntro();
 if (location.hash === '#weekly-shortlist' || previewEnabled()) show();
 document.addEventListener('catalog-rendered', updateIntro);
 banner.querySelector('.shortlist-close').addEventListener('click', () => {
   banner.hidden = true;
-  const target = document.querySelector('.product-card, .detail-back-link') || document.getElementById('app');
+  const target = document.querySelector('.card-details, .detail-back-link') || document.getElementById('app');
   target.focus({ preventScroll: true });
 });
 function setFormOpen(open) {

@@ -89,6 +89,8 @@ test('every listing contains deals and filters combine', () => {
   assert.ok(all.every(p => p.image));
   assert.deepEqual(filterProducts(state('/deals')).map(p => p.asin), all.map(p => p.asin));
   assert.deepEqual(filterProducts(state('/')).map(p => p.asin), all.map(p => p.asin));
+  assert.equal(stateUrl(state('/')), '/');
+  assert.deepEqual(filterProducts(state('/?pickFor=women&pickUnder=50')), filterProducts(state('/50?audience=women')));
   for (const budget of [10, 25, 50, 100, 150]) {
     assert.deepEqual(filterProducts(state(`/${budget}`)).map(p => p.asin),
       all.filter(p => p.price < budget).map(p => p.asin));

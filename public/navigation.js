@@ -51,48 +51,61 @@ for (const type of ['pointerover', 'pointerout']) {
 }
 
 const header = document.querySelector('.site-header');
-const filters = document.querySelector('#header-controls');
+let filters;
+let controls;
 const mobileLayout = matchMedia('(max-width: 740px)');
 let scrollAnchor = window.scrollY;
 let filterPointer = null;
 
 function revealFilters() {
-  header.classList.remove('filters-tucked');
+  controls?.classList.remove('filters-tucked');
   scrollAnchor = window.scrollY;
 }
 
 function updateFilterVisibility() {
-  if (!mobileLayout.matches || !filters.firstElementChild) return;
+  if (!mobileLayout.matches || !filters) return;
   const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
-  if (y <= filters.offsetHeight || filterPointer !== null ||
+  if (y <= filters.offsetHeight || controls.getBoundingClientRect().top > header.getBoundingClientRect().bottom + 1 || filterPointer !== null ||
       document.querySelector('.filter-menu[open], #icon-guide-panel:popover-open, #mobile-navigation[open]') ||
       filters.querySelector(':focus-visible')) {
     revealFilters();
     return;
   }
-  const tucked = header.classList.contains('filters-tucked');
+  const tucked = controls.classList.contains('filters-tucked');
   scrollAnchor = tucked ? Math.max(scrollAnchor, y) : Math.min(scrollAnchor, y);
   if ((!tucked && y - scrollAnchor >= 18) || (tucked && scrollAnchor - y >= 8)) {
-    header.classList.toggle('filters-tucked', !tucked);
+    controls.classList.toggle('filters-tucked', !tucked);
     scrollAnchor = y;
   }
 }
 
-new ResizeObserver(() => {
+const headerObserver = new ResizeObserver(() => {
   document.documentElement.style.setProperty('--site-header-height', header.offsetHeight + 'px');
-  header.style.setProperty('--filter-row-height', filters.offsetHeight + 'px');
-  if (!filters.firstElementChild) revealFilters();
-}).observe(header);
-filters.addEventListener('pointerdown', event => {
-  filterPointer = event.pointerId;
-  revealFilters();
+  if (filters) controls.style.setProperty('--filter-row-height', filters.offsetHeight + 'px');
 });
+headerObserver.observe(header);
+
+function connectCatalogControls() {
+  if (filters) headerObserver.unobserve(filters);
+  controls = document.querySelector('#shop .catalog-controls');
+  filters = controls?.querySelector('.results-line');
+  filterPointer = null;
+  revealFilters();
+  if (!filters) return;
+  headerObserver.observe(filters);
+  filters.addEventListener('pointerdown', event => {
+    filterPointer = event.pointerId;
+    revealFilters();
+  });
+  filters.addEventListener('focusin', revealFilters);
+}
+document.addEventListener('catalog-rendered', connectCatalogControls);
+connectCatalogControls();
 function finishFilterPress(event) {
   if (filterPointer === event.pointerId) filterPointer = null;
 }
 window.addEventListener('pointerup', finishFilterPress);
 window.addEventListener('pointercancel', finishFilterPress);
-filters.addEventListener('focusin', revealFilters);
 document.addEventListener('keydown', event => {
   if (event.key === 'Tab' && mobileLayout.matches) revealFilters();
 });
