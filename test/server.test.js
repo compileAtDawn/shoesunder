@@ -13,8 +13,6 @@ test('direct today entry stays in sync with the main page', async () => {
   assert.match(shell, /<form id="catalog-search".*action="\/" method="get"/);
   assert.match(shell, /<a href="\/today" data-link>Today’s picks<\/a>/);
   assert.match(shell, /<dialog id="catalog-filters" aria-labelledby="filters-title">/);
-  assert.match(shell, /<button class="guide-trigger"[^>]*popovertarget="icon-guide-panel"/);
-  assert.match(shell, /<section id="icon-guide-panel" popover/);
   assert.match(shell, /<main id="app" tabindex="-1"><\/main>/);
 });
 
@@ -149,7 +147,7 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const category = elements.get('#app').innerHTML;
     assert.match(category, /href="\/category\/running" data-link aria-current="true">Running/);
     assert.match(home, /% off list price/);
-    assert.match(home, /class="photo-color" data-help="Color"><span class="color-swatch"/);
+    assert.doesNotMatch(home, /photo-attributes|data-help|card-focus-key/);
     assert.doesNotMatch(home, /class="clear-filters"/);
     const mixed = products.find(p => p.image && p.deal && p.couponPercent && p.discountPercent);
     globalThis.location = new URL('http://localhost/?coupons=only&q=' + mixed.asin);

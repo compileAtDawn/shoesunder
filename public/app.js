@@ -1,9 +1,7 @@
 import { animatePage } from './page-motion.js';
 import { budgets, brands, browseCategories, browseCategory, audiences, sizeOptions, availableMaterials, colors, products, readState, filterProducts, distinctOffers, paginateProducts, stateUrl } from './catalog.js';
 import { picksDay, picksForDate, nextPicksCountdown } from './todays-picks.js';
-import { audienceIcons } from './audience-icons.js';
-import { categoryIcons } from './category-icons.js';
-import { colorSwatches, colorwaySwatch } from './colorway.js';
+import { colorSwatches } from './colorway.js';
 import { brandArtwork } from './brand-artwork.js';
 
 const app = document.querySelector('#app');
@@ -73,7 +71,6 @@ function clearPress() {
 }
 
 function zoomImage(press) {
-  hidePhotoTooltip();
   if (press.source === 'touch') document.documentElement.classList.add('photo-hold-active');
   press.target.closest('.product-art, .detail-art')?.classList.add('is-zoomed');
   press.zoomed = true;
@@ -86,15 +83,6 @@ function startPress(source, id, x, y, target) {
     if (activePress === press && target.isConnected) zoomImage(press);
   }, 350);
   activePress = press;
-}
-
-function photoAttributes(p) {
-  const swatch = colorwaySwatch(p.color);
-  return `<div class="product-classification photo-attributes" aria-hidden="true">
-    <span data-help="Category · ${escapeHtml(p.category)}">${catalogIcon(categoryIcons[p.category])}</span>
-    <span class="photo-color" data-help="Color"><span class="color-swatch"${swatch ? ` style="--swatch:${swatch.background}"` : ''}></span></span>
-    <span data-help="Audience · ${escapeHtml(p.audience)}">${catalogIcon(audienceIcons[p.audience])}</span>
-  </div>`;
 }
 
 function productCard(p, returnUrl, { featured = false, catalogTile = false } = {}) {
@@ -111,13 +99,10 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   ].filter(Boolean).join(', ');
   return `<article class="product-card${featured ? ' picks-card' : ''}">
     <a class="card-photo" href="${href}" data-link tabindex="-1" aria-hidden="true">
-    <div class="product-art">${productImage(p)}<span class="product-badge${p.discountPercent === null ? ' coupon-badge' : ''}">${escapeHtml(offer)}</span>${catalogTile ? `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : ''}${photoAttributes(p)}</div>
+    <div class="product-art">${productImage(p)}<span class="product-badge${p.discountPercent === null ? ' coupon-badge' : ''}">${escapeHtml(offer)}</span></div>
     </a>
     <div class="product-info"><div>
-      ${catalogTile ? `<div class="tile-meta"><span>${category}</span><span>${audience}</span></div>` : `<div class="eyebrow product-classification">
-        <span class="product-category" title="${category}">${catalogIcon(categoryIcons[p.category])}<span class="classification-label">${category}</span></span>
-        <span class="product-audience" title="${audience}">${catalogIcon(audienceIcons[p.audience])}<span class="classification-label">${audience}</span></span>
-      </div>`}
+      <div class="tile-meta"><span>${category}</span><span>${audience}</span></div>
       <h3><a class="card-details" href="${href}" data-link aria-haspopup="dialog" aria-label="${escapeHtml(p.name)}, ${category}, ${audience}, ${metadata ? escapeHtml(metadata) + ', ' : ''}${priceText(p)}, ${escapeHtml(comparison)}${observation ? ' · ' + escapeHtml(observation) : ''}">${escapeHtml(p.name)}</a></h3>
       ${!catalogTile && metadata ? `<p class="product-meta">${escapeHtml(metadata)}</p>` : ''}</div>
       ${price}
@@ -262,24 +247,6 @@ function pagination(page, pageCount) {
   </nav>`;
 }
 
-function guideExamples(items) {
-  if (!items.length) return '<p>No shoe cards on this page.</p>';
-  const groups = [
-    ['Category', 'category', value => catalogIcon(categoryIcons[value])],
-    ['Audience', 'audience', value => catalogIcon(audienceIcons[value])],
-    ['Color', 'color', value => {
-      const swatch = colorwaySwatch(value);
-      return `<span class="color-swatch" aria-hidden="true"${swatch ? ` style="--swatch:${swatch.background}"` : ''}></span>`;
-    }]
-  ];
-  return groups.map(([heading, field, icon]) => {
-    const values = [...new Set(items.map(item => item[field]?.trim() || 'Color not listed'))];
-    const examples = field === 'color' ? values.slice(0, 5) : values;
-    const entries = examples.map(value => `<li>${icon(value)}<span>${escapeHtml(value)}</span></li>`);
-    return `<section class="guide-group"><h3>${heading}</h3><ul>${entries.join('')}</ul></section>`;
-  }).join('');
-}
-
 const sortChoices = [
   ['featured', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'],
   ['discount-desc', 'Biggest discount'], ['discount-asc', 'Smallest discount']
@@ -412,7 +379,7 @@ const detailPrice = p => `<div class="detail-price">${priceMarkup(p)}${p.couponP
 const retailerLink = p => `<a class="detail-retailer-link" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">&#8599;</span></a>`;
 
 function productInformation(p, actionId) {
-  return `<div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong class="fact-with-icon">${catalogIcon(audienceIcons[p.audience])} ${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="${actionId}" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="${actionId}" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}`;
+  return `<div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong>${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="${actionId}" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="${actionId}" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}`;
 }
 
 function productDetail(slug) {
@@ -521,10 +488,8 @@ function updateDrawer(keepBrandChoices = false) {
 
 function render({ animateCatalog = false, openingDetail = false, openingOffset = -24, drawerFacet = null, keepSearchInput = false } = {}) {
   clearPress();
-  hidePhotoTooltip();
   const state = readState(location);
   let announcement = '';
-  let guideItems;
   currentListing = null;
   if (filterDrawer?.open && !drawerFacet) filterDrawer.close();
   if (state.path.startsWith('/shoe/')) {
@@ -555,7 +520,6 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
   else {
     const requestedPage = new URLSearchParams(location.search).get('page');
     const listing = paginateProducts(distinctOffers(filterProducts(state)), requestedPage);
-    guideItems = listing.items;
     const count = `${listing.total} ${listing.total === 1 ? 'deal' : 'deals'} found`;
     announcement = state.query ? `${count} for “${state.query}”` : count;
     if (listing.pageCount > 1) announcement += `, page ${listing.page} of ${listing.pageCount}`;
@@ -583,12 +547,6 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     const current = link.pathname === '/today' ? state.path === '/today' : Boolean(currentListing);
     if (current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
-  }
-  const guide = document.getElementById?.('icon-guide');
-  if (guide) {
-    guide.hidden = !guideItems;
-    if (guideItems) guide.querySelector('.guide-examples').innerHTML = guideExamples(guideItems);
-    else guide.querySelector('[popover]:popover-open')?.hidePopover();
   }
   const status = document.getElementById?.('catalog-status');
   if (status && status.textContent !== announcement) status.textContent = announcement;
@@ -663,12 +621,6 @@ document.addEventListener('focusout', event => {
   if (selection?.isCollapsed && event.target.form.contains(selection.anchorNode)) selection.removeAllRanges();
 });
 
-let photoTooltip = null;
-function hidePhotoTooltip() {
-  photoTooltip?.remove();
-  photoTooltip = null;
-}
-
 function revealAsinAction(trigger) {
   trigger.setAttribute('aria-expanded', 'true');
   trigger.nextElementSibling.hidden = false;
@@ -702,24 +654,6 @@ document.addEventListener('click', async event => {
     action.nextElementSibling.textContent = 'Copy blocked. Check clipboard access.';
   }
 });
-
-document.addEventListener('pointerover', e => {
-  if (e.pointerType === 'touch' || activePress?.zoomed) return;
-  const icon = e.target.closest?.('.photo-attributes [data-help]');
-  if (!icon || icon.contains(e.relatedTarget)) return;
-  hidePhotoTooltip();
-  // Mount outside the clipped photo so the label can sit above its top edge.
-  photoTooltip = document.createElement('div');
-  photoTooltip.className = 'photo-tooltip';
-  photoTooltip.setAttribute('aria-hidden', 'true');
-  photoTooltip.textContent = icon.dataset.help;
-  document.body.append(photoTooltip);
-  const right = icon.getBoundingClientRect().right;
-  photoTooltip.style.left = `${window.scrollX + Math.max(4, right - photoTooltip.offsetWidth)}px`;
-  photoTooltip.style.top = `${window.scrollY + icon.closest('.product-art').getBoundingClientRect().top - 6}px`;
-});
-window.addEventListener('resize', hidePhotoTooltip);
-window.addEventListener('blur', hidePhotoTooltip);
 
 document.addEventListener('touchstart', e => {
   if (activePress?.source === 'touch' && activePress.zoomed) return;
@@ -759,10 +693,6 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('pointerout', e => {
   const size = e.target.closest?.('[data-size-number]');
   if (size && !size.contains(e.relatedTarget)) cancelSizeHold();
-  if (photoTooltip) {
-    const icon = e.target.closest?.('.photo-attributes [data-help]');
-    if (icon && !icon.contains(e.relatedTarget)) hidePhotoTooltip();
-  }
   if (activePress?.source === 'pointer' && !activePress.zoomed && e.pointerId === activePress.id && e.target === activePress.target) clearPress();
 });
 window.addEventListener('pointerup', e => {
@@ -899,7 +829,6 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     return;
   }
-  if (e.key === 'Escape') hidePhotoTooltip();
   const menu = e.target?.closest?.('.filter-menu[open]');
   if (menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
     if (e.target.matches('.brand-search') && ['Home', 'End', 'ArrowUp'].includes(e.key)) return;

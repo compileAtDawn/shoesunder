@@ -60,7 +60,7 @@ Today’s Picks is available in the masthead and mobile navigation. The link ope
 
 ### Mobile catalog
 
-The category index, budget shortcuts, audience links and sort menu sit above a two-column gallery on phones. Search the catalog from the masthead. Open **Filters** to narrow by brand, size, color, material or offer type. The result count updates as you type or select filters. Holding a shoe photo enlarges the pair and shows its category and audience. The footer links to the card icon guide.
+The category index, budget shortcuts, audience links and sort menu sit above a two-column gallery on phones. Search the catalog from the masthead. Open **Filters** to narrow by brand, size, color, material or offer type. The result count updates as you type or select filters. Hold a shoe photo to enlarge it. The caption below each photo lists the category and audience.
 
 ### Coupons and brands
 
