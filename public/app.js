@@ -93,7 +93,7 @@ function productCard(p, returnUrl, { featured = false, catalogTile = false } = {
   const observation = catalogTile ? '' : observationText(p);
   const price = `<div class="price">${priceMarkup(p, observation)}</div>`;
   return `<a class="product-card${featured ? ' picks-card' : ''}" href="${href}" data-link aria-label="View ${escapeHtml(p.name)}, ${category}, ${audience}, ${metadata ? escapeHtml(metadata) + ', ' : ''}${priceText(p)}${observation ? ' · ' + escapeHtml(observation) : ''}">
-    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offerLabel(p))}</span>${catalogTile ? photoAttributes(p) : ''}</div>
+    <div class="product-art">${productImage(p)}<span class="product-badge">${escapeHtml(offerLabel(p))}</span>${catalogTile ? photoAttributes(p) + `<span class="card-focus-key" aria-hidden="true">${category} · ${escapeHtml(p.color || 'Color not listed')} · ${audience}</span>` : ''}</div>
     <div class="product-info"><div>
       ${catalogTile ? '' : `<div class="eyebrow product-classification">
         <span class="product-category" title="${category}">${catalogIcon(categoryIcons[p.category])}<span class="classification-label">${category}</span></span>
@@ -279,6 +279,24 @@ function catalogSearch(query, filtered) {
   </form>`;
 }
 
+function guideExamples(items) {
+  if (!items.length) return '<p>No shoe cards on this page.</p>';
+  const groups = [
+    ['Category', 'category', value => catalogIcon(categoryIcons[value])],
+    ['Audience', 'audience', value => catalogIcon(audienceIcons[value])],
+    ['Color', 'color', value => {
+      const swatch = colorwaySwatch(value);
+      return `<span class="color-swatch" aria-hidden="true"${swatch ? ` style="--swatch:${swatch.background}"` : ''}></span>`;
+    }]
+  ];
+  return groups.map(([heading, field, icon]) => {
+    const values = [...new Set(items.map(item => item[field]?.trim() || 'Color not listed'))];
+    const examples = field === 'color' ? values.slice(0, 5) : values;
+    const entries = examples.map(value => `<li>${icon(value)}<span>${escapeHtml(value)}</span></li>`);
+    return `<section class="guide-group"><h3>${heading}</h3><ul>${entries.join('')}</ul></section>`;
+  }).join('');
+}
+
 function catalog(state, listing, animate = false) {
   const { items, total, page, pageCount, first, last } = listing;
   const returnUrl = pageUrl(page);
@@ -299,8 +317,16 @@ function catalog(state, listing, animate = false) {
     ${filterMenu('size-filter', 'Size', [{value:null,label:'Any size'}, ...sizeOptions(filterScope)], state.size, state, 'size')}
     ${filterMenu('color-filter', 'Color', [{value:null,label:'Any color'}, ...colors.map(color => ({value:color,label:color,swatch:colorSwatches[color]}))], state.color, state, 'color')}
     ${filterMenu('material-filter', 'Material', [{value:null,label:'Any material'}, ...availableMaterials(filterScope).map(material => ({value:material,label:material}))], state.material, state, 'material')}
+  ${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}
+  </div>
+  <div class="icon-guide">
+    <button class="guide-trigger" type="button" popovertarget="icon-guide-panel">${catalogIcon(categoryIcons.Sneakers)} Icon guide</button>
+    <section id="icon-guide-panel" popover aria-label="Icon guide">
+      <button type="button" class="guide-close" popovertarget="icon-guide-panel" popovertargetaction="hide" aria-label="Close icon guide">×</button>
+      <h2>Shoe card icons</h2>
+      <div class="guide-examples">${guideExamples(items)}</div>
+    </section>
   </div></div>
-  <div class="results-reset">${hasSelection ? '<a class="clear-filters" href="/" data-link>Clear filters</a>' : '<span class="clear-filters clear-filters-placeholder" aria-hidden="true">Clear filters</span>'}</div>
   <div class="results-line">${todayLink()}<p class="results-summary" tabindex="-1">${summary}</p>${catalogSearch(state.query, filtered)}<div class="results-actions">${filterMenu('price-sort', 'Price', [{value:'featured',label:'Default'},{value:'price-asc',label:'Low to high'},{value:'price-desc',label:'High to low'}], state.sort.startsWith('price-') ? state.sort : 'featured', state, 'sort', 'Price')}<button type="button" class="discount-sort-button${discountActive ? ' active' : ''}" id="discount-sort-button" data-link data-href="${escapeHtml(stateUrl({...state, sort: nextDiscountSort}))}" aria-pressed="${discountActive}" aria-label="${discountAction}">Discount <span aria-hidden="true">${discountDirection}</span></button><label class="discount-sort-button coupon-filter"><input type="checkbox" name="include-coupons"${state.includeCoupons ? ' checked' : ''}> Include coupons</label></div></div>
 
   ${items.length ? `<div class="product-grid">${items.map(p => productCard(p, returnUrl, { catalogTile: true })).join('')}</div>` : `<div class="empty-state"><h3>No deals found</h3><p>Try another search or adjust your filters.</p><a href="${filtered && state.query ? '/?q=' + encodeURIComponent(state.query) : '/'}" data-link class="button primary-button">${filtered && state.query ? 'Search all deals' : 'Browse all deals'}</a></div>`}
@@ -365,7 +391,7 @@ function productDetail(slug) {
     }
   }
   document.title = `${p.name} | ShoesUnder`;
-  return `<section class="wrap detail"><div class="breadcrumbs"><a href="${escapeHtml(back)}" data-link>Shop</a><span> / </span><a href="/category/${p.category.toLowerCase()}" data-link>${escapeHtml(p.category)}</a><span> / </span>${escapeHtml(p.name)}</div><div class="detail-layout"><div class="detail-art">${productImage(p, true)}<span class="detail-art-label">${escapeHtml(offerLabel(p))}</span></div><div class="detail-copy"><span class="eyebrow accent">${escapeHtml(p.category.toUpperCase())} · ${escapeHtml(p.audience.toUpperCase())}</span><h1>${escapeHtml(p.name)}</h1><div class="detail-price">${priceMarkup(p)}${p.dealType === 'coupon' ? '<span class="coupon-instruction">Clip on Amazon</span>' : ''}</div><p class="offer-note">${escapeHtml(offerNote(p))}.</p><div class="detail-rule"></div><h2>Product information</h2><p>Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p><div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong class="fact-with-icon">${catalogIcon(audienceIcons[p.audience])} ${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><strong>${escapeHtml(p.asin)}</strong></div></div>${productOptions(p)}<div class="detail-actions">
+  return `<section class="wrap detail"><div class="breadcrumbs"><a href="${escapeHtml(back)}" data-link>Shop</a><span> / </span><a href="/category/${p.category.toLowerCase()}" data-link>${escapeHtml(p.category)}</a><span> / </span>${escapeHtml(p.name)}</div><div class="detail-layout"><div class="detail-art">${productImage(p, true)}<span class="detail-art-label">${escapeHtml(offerLabel(p))}</span></div><div class="detail-copy"><span class="eyebrow accent">${escapeHtml(p.category.toUpperCase())} · ${escapeHtml(p.audience.toUpperCase())}</span><h1>${escapeHtml(p.name)}</h1><div class="detail-price">${priceMarkup(p)}${p.dealType === 'coupon' ? '<span class="coupon-instruction">Clip on Amazon</span>' : ''}</div><p class="offer-note">${escapeHtml(offerNote(p))}.</p><div class="detail-rule"></div><h2>Product information</h2><p>Check Amazon for the current price, coupon terms, and eligible sizes or colors.</p><div class="detail-facts"><div><span>Brand</span><strong class="fact-with-icon">${brandIcon(p.brand)} ${escapeHtml(p.brand)}</strong></div><div><span>Audience</span><strong class="fact-with-icon">${catalogIcon(audienceIcons[p.audience])} ${escapeHtml(p.audience)}</strong></div><div><span>ASIN</span><button type="button" class="asin-trigger" aria-expanded="false" aria-controls="asin-action" aria-label="Show copy option for ASIN ${escapeHtml(p.asin)}">${escapeHtml(p.asin)} ▾</button><button type="button" id="asin-action" data-asin="${escapeHtml(p.asin)}" hidden>Copy ASIN</button><span class="asin-status" role="status"></span></div></div>${productOptions(p)}<div class="detail-actions">
       <a class="detail-retailer-link" href="${escapeHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">&#8599;</span></a>
       <a class="detail-back-link" href="${escapeHtml(back)}" data-link><span aria-hidden="true">&#8592;</span> Back to deals</a>
     </div></div></div></section><section class="wrap related"><div class="section-intro"><div><h2>More deals</h2></div></div><div class="product-grid">${products.filter(item=>item.deal&&item.image&&item.category===p.category&&item.slug!==p.slug).slice(0,4).map(item=>productCard(item,back)).join('')}</div></section>`;
@@ -390,6 +416,8 @@ function refreshFilterToolbar(header, toolbar, selectedMenu) {
       header.querySelector(`#${next.id}`).replaceWith(next);
     }
   }
+  header.querySelector('.clear-filters').replaceWith(toolbar.querySelector('.clear-filters'));
+  header.querySelector('.guide-examples').replaceWith(toolbar.querySelector('.guide-examples'));
   toolbar.remove();
 }
 
@@ -438,7 +466,7 @@ function render({ animateCatalog = false, openingDetail = false, openingOffset =
     if (selectedMenu) refreshFilterToolbar(headerControls, toolbar, selectedMenu);
     else if (toolbar) headerControls?.append?.(toolbar);
     if (highlightFilter) document.getElementById?.(highlightFilter)?.classList.add('is-changed');
-    if (revealClear) app.querySelector?.('.clear-filters')?.classList.add('is-new');
+    if (revealClear) headerControls?.querySelector?.('.clear-filters')?.classList.add('is-new');
   }
 }
 
@@ -509,6 +537,40 @@ function hidePhotoTooltip() {
   photoTooltip?.remove();
   photoTooltip = null;
 }
+
+function revealAsinAction(trigger) {
+  trigger.setAttribute('aria-expanded', 'true');
+  trigger.nextElementSibling.hidden = false;
+}
+
+let asinHold;
+function cancelAsinHold() { clearTimeout(asinHold); }
+document.addEventListener('pointerdown', event => {
+  const trigger = event.target.closest?.('.asin-trigger');
+  cancelAsinHold();
+  if (trigger && event.button === 0) asinHold = setTimeout(() => revealAsinAction(trigger), 450);
+});
+document.addEventListener('pointerout', event => {
+  if (event.target.matches?.('.asin-trigger')) cancelAsinHold();
+});
+window.addEventListener('pointerup', cancelAsinHold);
+window.addEventListener('pointercancel', cancelAsinHold);
+document.addEventListener('contextmenu', event => {
+  const trigger = event.target.closest?.('.asin-trigger');
+  if (trigger) { event.preventDefault(); revealAsinAction(trigger); }
+});
+document.addEventListener('click', async event => {
+  const trigger = event.target.closest?.('.asin-trigger');
+  if (trigger) revealAsinAction(trigger);
+  const action = event.target.closest?.('#asin-action');
+  if (!action) return;
+  try {
+    await navigator.clipboard.writeText(action.dataset.asin);
+    action.nextElementSibling.textContent = 'ASIN copied';
+  } catch {
+    action.nextElementSibling.textContent = 'Copy blocked. Check clipboard access.';
+  }
+});
 
 document.addEventListener('pointerover', e => {
   if (e.pointerType === 'touch') return;
@@ -648,7 +710,7 @@ document.addEventListener('click', e => {
   navigate(url.pathname + url.search, {
     card: link.matches('.product-card') ? link : null,
     highlightFilter,
-    revealClear: Boolean(highlightFilter && !document.querySelector('.clear-filters'))
+    revealClear: Boolean(highlightFilter && !document.querySelector('a.clear-filters'))
   });
   if (link.closest('.pagination')) app.querySelector('.results-summary').focus({ preventScroll: true });
   if (filter) {
