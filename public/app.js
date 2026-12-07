@@ -307,9 +307,9 @@ function homeIntro(returnUrl) {
     ${shoe ? `<article class="product-card home-feature">
       <a class="card-details home-feature-link" href="/shoe/${escapeHtml(shoe.slug)}?from=${encodeURIComponent(returnUrl)}" data-link aria-haspopup="dialog">
         <span class="home-feature-label">Featured pair</span>
-        <div class="product-art"><img src="${escapeHtml(shoe.image)}" alt="" draggable="false" fetchpriority="high" decoding="async">${offerBadge(shoe)}</div>
+        <div class="product-art"><img src="${escapeHtml(shoe.image)}" alt="" draggable="false" fetchpriority="high" decoding="async"></div>
         <div class="home-caption">
-          <strong class="home-model">${escapeHtml(shoe.name)}</strong>
+          <div><strong class="home-model">${escapeHtml(shoe.name)}</strong><small class="home-offer">${escapeHtml(offerLabel(shoe))}</small></div>
           <div class="home-price"><strong>${priceText(shoe)}</strong>${shoe.couponPercent !== null ? '<small>before coupon</small>' : ''}</div>
           ${shoe.offerVariant ? `<small class="home-variant">Size ${escapeHtml(shoe.offerVariant.size)} · ${escapeHtml(shoe.offerVariant.color)}</small>` : ''}
         </div>

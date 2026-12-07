@@ -195,10 +195,10 @@ test('rendered cards and detail show discount basis and audience', async () => {
     const firstCard = html => html.match(/<article class="product-card">[\s\S]*?<\/article>/)[0].replaceAll(/\?from=[^"]+/g, '');
     const catalogCard = firstCard(elements.get('#app').innerHTML);
     assert.equal(firstCard(picks), catalogCard);
-    const badge = catalogCard.match(/<span class="product-badge[^"]*">[^<]+<\/span>/)[0];
+    const offer = catalogCard.match(/<span class="product-badge[^"]*">([^<]+)<\/span>/)[1];
     const feature = home.match(/<article class="product-card home-feature">[\s\S]*?<\/article>/)[0];
-    assert.ok(feature.includes(badge + '</div>'));
-    assert.doesNotMatch(feature.split('class="home-caption"')[1], /% off|% coupon/);
+    assert.ok(feature.includes(`</strong><small class="home-offer">${offer}</small></div>`));
+    assert.doesNotMatch(feature, /product-badge/);
     const deal = products.find(p => p.deal && p.discountPercent);
     const motionClasses = new Set();
     elements.get('#app').querySelector = selector => selector === '.detail-art img' ? {

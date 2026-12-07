@@ -80,9 +80,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .home-feature .product-art img { padding: 0 4%; }
 .home-feature .product-art.is-zoomed { transform: none; box-shadow: none; }
 .home-feature .product-art.is-zoomed img { transform: scale(1.25); }
-.home-caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; }
+.home-caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; margin-top: 4px; }
 .home-caption strong { font-size: clamp(20px, 1.8vw, 31px); line-height: 1.12; letter-spacing: -.04em; font-weight: 550; }
 .home-caption small { display: block; color: var(--su-text-subtle); font-size: 12px; }
+.home-model { display: block; text-wrap: pretty; }
+.home-caption .home-offer { margin-top: 4px; color: var(--su-ink); font-size: 13px; font-weight: 500; }
 .home-price { text-align: right; font-variant-numeric: tabular-nums; }
 .home-variant { grid-column: 1 / -1; }
 @media (max-width: 740px) {
