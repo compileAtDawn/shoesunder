@@ -71,7 +71,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .home-intro p { margin: 18px 0 22px; max-width: 45ch; font-size: clamp(15px, 1.15vw, 18px); color: var(--su-text-subtle); }
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; }
 .home-editorial-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.home-feature-link { display: grid; gap: 6px; padding: clamp(16px, 1.8vw, 30px); border-radius: 8px; background: var(--su-feature-surface); }
+.home-feature-link {
+  display: grid;
+  gap: 6px;
+  padding: clamp(16px, 1.8vw, 30px);
+  border-radius: 8px;
+  background: var(--su-feature-surface);
+  box-shadow: 0 2px 5px rgb(25 25 22 / 7%), 0 10px 26px -6px rgb(25 25 22 / 14%);
+}
 .home-feature .home-feature-link::after { content: none; }
 .home-feature .home-feature-link:is(:hover, :focus-visible) { text-decoration: none; }
 .home-feature-label { font-size: 13px; font-weight: 550; }
