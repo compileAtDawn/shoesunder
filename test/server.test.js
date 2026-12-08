@@ -10,9 +10,9 @@ import { featuredAsins, featuredEditions, picksForDate, nextPicksCountdown } fro
 test('direct today entry stays in sync with the main page', async () => {
   const shell = await readFile('public/index.html', 'utf8');
   assert.equal(await readFile('public/today/index.html', 'utf8'), shell);
-  // The guide stays attached to the viewport when a budget change replaces the catalog.
-  assert.match(shell, /<button class="guide-trigger"[^>]*popovertarget="icon-guide-panel"/);
-  assert.match(shell, /<section id="icon-guide-panel" popover/);
+  assert.match(shell, /<form id="catalog-search".*action="\/" method="get"/);
+  assert.match(shell, /<a href="\/today" data-link>Today’s picks<\/a>/);
+  assert.match(shell, /<dialog id="catalog-filters" aria-labelledby="filters-title">/);
   assert.match(shell, /<main id="app" tabindex="-1"><\/main>/);
 });
 
@@ -63,6 +63,21 @@ test('rendered cards and detail show discount basis and audience', async () => {
   const saved = Object.fromEntries(['document', 'window', 'location'].map(key => [key, globalThis[key]]));
   const elements = new Map();
   const listeners = new Map();
+  const clickHandlers = [];
+  const controls = { innerHTML: '' };
+  const drawer = {
+    open: false,
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    addEventListener() {},
+    querySelector(selector) { return selector === '.filter-controls' ? controls : {}; }
+  };
+  function openFilters() {
+    const trigger = { closest: selector => selector === '#open-filters' ? trigger : null };
+    for (const handler of clickHandlers) handler({ target: trigger });
+    assert.ok(drawer.open);
+    return controls.innerHTML;
+  }
   const budgetLinks = html => html.match(/<nav class="budget-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
   globalThis.document = {
     title: '',
@@ -75,27 +90,29 @@ test('rendered cards and detail show discount basis and audience', async () => {
       });
       return elements.get(selector);
     },
-    addEventListener() {}
+    getElementById(id) { return id === 'catalog-filters' ? drawer : null; },
+    addEventListener(type, fn) { if (type === 'click') clickHandlers.push(fn); }
   };
   globalThis.window = { addEventListener(type, fn) { listeners.set(type, fn); } };
   globalThis.location = new URL('http://localhost/');
   try {
     await import('../public/app.js');
     const home = elements.get('#app').innerHTML;
+    assert.ok(home.includes('id="home-title"'));
+    assert.ok(home.includes('href="#shop">Browse all deals'));
+    assert.ok(home.includes(`class="card-details home-feature-link" href="/shoe/${picksForDate()[0].slug}?from=%2F" data-link aria-haspopup="dialog"`));
     const all = distinctOffers(filterProducts(readState(location)));
-    assert.match(home, /<h1 id="home-title">Find your next pair/);
-    assert.match(home, /class="home-feature"/);
-    assert.match(home, /href="#shop">Browse all deals/);
-    assert.match(home, /href="\/editorial-standard">How we choose deals/);
+    assert.match(home, /<nav class="category-index" aria-label="Shop by category">/);
+    assert.ok(home.includes('href="/category/boots" data-link>Boots</a>'));
+    assert.ok(home.includes('href="/?audience=women" data-link>Women</a>'));
+    assert.ok(home.includes(`${all.length.toLocaleString('en-US')} deals`));
+    const facets = openFilters();
+    for (const id of ['brand', 'size', 'color', 'material', 'offer']) {
+      assert.ok(facets.includes(`id="${id}-filter"`));
+    }
     const quickBudgets = budgetLinks(home);
     assert.ok(quickBudgets.startsWith('<a href="/" data-link aria-current="page"><span>Any</span> <strong>budget</strong></a>'));
     for (const n of [10, 25, 50, 100, 150]) assert.ok(quickBudgets.includes(`href="/${n}" data-link><span>Under</span> <strong>$${n}</strong></a>`));
-    assert.match(home, /id="shop"[^>]* data-all-deals/);
-    assert.match(home, /<h2 class="home-catalog-title">All deals<\/h2>/);
-    assert.doesNotMatch(home, /class="results-summary"|1–50 of/);
-    assert.ok(home.indexOf('id="budget-shortcuts"') < home.indexOf('id="catalog-search"'));
-    assert.ok(home.indexOf('id="catalog-search"') < home.indexOf('id="category-filter"'));
-    assert.ok(home.indexOf('id="material-filter"') < home.indexOf('id="price-sort"'));
     assert.equal((home.match(/class="product-card"/g) || []).length, 50);
     assert.equal((home.match(/<h3><a class="card-details"/g) || []).length, 50);
     assert.doesNotMatch(home, /View details/);
@@ -105,21 +122,14 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.ok(home.includes('href="/?page=2"'));
     globalThis.location = new URL('http://localhost/?page=2');
     listeners.get('popstate')();
-    assert.ok(elements.get('#app').innerHTML.includes(`/shoe/${all[50].slug}?from=%2F%3Fpage%3D2"`));
     assert.doesNotMatch(elements.get('#app').innerHTML, /id="home-title"/);
-    globalThis.location = new URL('http://localhost/deals');
-    listeners.get('popstate')();
-    assert.doesNotMatch(elements.get('#app').innerHTML, /class="results-summary"|1–50 of/);
-    assert.doesNotMatch(home, /class="hero wrap"/);
-    assert.match(elements.get('#app').innerHTML, /class="catalog-intro wrap"/);
-    assert.doesNotMatch(home, /<h1><img class="title-mark"/);
+    assert.ok(elements.get('#app').innerHTML.includes(`/shoe/${all[50].slug}?from=%2F%3Fpage%3D2"`));
     globalThis.location = new URL('http://localhost/?brand=adidas');
     listeners.get('popstate')();
     const branded = elements.get('#app').innerHTML;
-    assert.match(branded, /<h1><img class="title-mark" src="\/assets\/brands\/adidas\.svg" alt=""> adidas<\/h1>/);
+    assert.doesNotMatch(branded, /id="home-title"/);
+    assert.match(branded, /aria-label="Remove adidas filter"/);
     assert.ok(budgetLinks(branded).includes('href="/50?brand=adidas"'));
-    assert.doesNotMatch(branded, /data-all-deals/);
-    assert.doesNotMatch(branded, /<h3><img class="title-mark"/);
     const typical = products.find(p => p.deal && p.referencePriceType === 'typical');
     if (typical) {
       globalThis.location = new URL('http://localhost/shoe/' + typical.slug);
@@ -130,79 +140,38 @@ test('rendered cards and detail show discount basis and audience', async () => {
     }
     for (const brand of brands) {
       const file = brandArtwork.get(brand.toLowerCase());
-      if (file) assert.ok(home.includes('src="/assets/brands/' + file + '"'), brand);
+      if (file) assert.ok(facets.includes('src="/assets/brands/' + file + '"'), brand);
     }
     globalThis.location = new URL('http://localhost/category/running');
     listeners.get('popstate')();
     const category = elements.get('#app').innerHTML;
-    assert.match(category, /<h1 class="sr-only">Running shoes<\/h1>/);
-    for (const listing of [home, branded, category]) {
-      assert.match(listing, /<div class="results-line"><a class="today-link"/);
-      assert.doesNotMatch(listing, /class="guide-trigger"|id="icon-guide-panel"/);
-      assert.equal((listing.match(/class="today-link"/g) || []).length, 1);
-    }
-    assert.match(home, /class="today-link" href="\/today" data-link/);
-    assert.ok(home.includes(`<span class="today-link-count">${picksForDate().length} pairs</span>`));
-    assert.match(home, /<strong>View today’s picks<\/strong>/);
-    assert.doesNotMatch(home, /class="product-meta">Sizes /);
-    assert.doesNotMatch(home, /class="budget-section wrap"|class="categories wrap"|class="listing-budgets wrap"/);
-    assert.doesNotMatch(home, /id="lightning-filter"|Lightning deals|Over 40% off/);
+    assert.match(category, /href="\/category\/running" data-link aria-current="true">Running/);
     assert.match(home, /% off list price/);
-    assert.match(home, /id="audience-filter"/);
-    assert.match(home, /<details class="filter-menu" id="brand-filter">/);
-    assert.match(home, /id="size-filter"/);
-    assert.match(home, /id="color-filter"/);
-    assert.match(home, /id="material-filter"/);
-    assert.match(home, /id="price-sort"/);
-    assert.match(home, /id="offer-filter"><summary aria-label="Offer type: All deals"/);
-    assert.match(home, /class="photo-color" data-help="Color"><span class="color-swatch"/);
-    assert.doesNotMatch(home, /class="photo-label">Color<\/span>/);
-    assert.match(home, /id="discount-sort-button"/);
-    assert.doesNotMatch(home, /id="discount-sort"/);
-    assert.ok(home.indexOf('class="results-actions"') < home.indexOf('id="price-sort"'));
-    assert.ok(home.indexOf('id="price-sort"') < home.indexOf('id="discount-sort-button"'));
-    assert.match(home, /id="discount-sort-button"[^>]*aria-pressed="false"/);
-    assert.doesNotMatch(home, /id="sort-filter"/);
+    assert.doesNotMatch(home, /photo-attributes|data-help|card-focus-key/);
     assert.doesNotMatch(home, /class="clear-filters"/);
-    assert.doesNotMatch(home, /Deals only/);
     const mixed = products.find(p => p.image && p.deal && p.couponPercent && p.discountPercent);
     globalThis.location = new URL('http://localhost/?coupons=only&q=' + mixed.asin);
     listeners.get('popstate')();
     const filtered = elements.get('#app').innerHTML;
     const mixedLabel = `${mixed.discountPercent}% off ${mixed.referencePriceType} price · ${mixed.couponPercent}% coupon`;
-    assert.match(filtered, /id="offer-filter"><summary aria-label="Offer type: With coupons"/);
-    assert.ok(filtered.includes(`<span class="card-offer">${mixedLabel}</span>`));
+    assert.match(filtered, /aria-label="Remove With coupons filter"/);
+    assert.ok(filtered.includes(`<span class="product-badge">${mixedLabel}</span>`));
     assert.match(filtered, /<small>before coupon<\/small>/);
     globalThis.location = new URL('http://localhost/shoe/' + mixed.slug);
     listeners.get('popstate')();
     const mixedDetail = elements.get('#app').innerHTML;
     assert.ok(mixedDetail.includes(`<span class="detail-art-label">${mixedLabel}</span>`));
     assert.match(mixedDetail, /Clip on Amazon/);
-    globalThis.location = new URL('http://localhost/?sort=price-asc');
-    listeners.get('popstate')();
-    assert.match(elements.get('#app').innerHTML, /id="discount-sort-button"[^>]*data-href="[^"]*sort=discount-desc"[^>]*aria-pressed="false"/);
-    globalThis.location = new URL('http://localhost/?sort=discount-desc');
-    listeners.get('popstate')();
-    assert.match(elements.get('#app').innerHTML, /id="price-sort"><summary aria-label="Price sort: Default"/);
-    assert.match(elements.get('#app').innerHTML, /id="discount-sort-button"[^>]*data-href="[^"]*sort=discount-asc"[^>]*aria-pressed="true"/);
-    assert.match(elements.get('#app').innerHTML, /Discount <span aria-hidden="true">↓<\/span>/);
-    globalThis.location = new URL('http://localhost/?sort=discount-asc');
-    listeners.get('popstate')();
-    const ascendingButton = elements.get('#app').innerHTML.match(/<button[^>]*id="discount-sort-button"[^>]*>/)?.[0];
-    assert.ok(ascendingButton);
-    assert.doesNotMatch(ascendingButton, /sort=/);
-    assert.match(elements.get('#app').innerHTML, /Discount <span aria-hidden="true">↑<\/span>/);
-    globalThis.location = new URL('http://localhost/deals');
-    listeners.get('popstate')();
-    assert.match(elements.get('#app').innerHTML, /class="product-card"/);
-    assert.match(elements.get('#app').innerHTML, /class="shop-section wrap is-entering"/);
-    assert.match(elements.get('#app').innerHTML, /Low to high/);
-    assert.doesNotMatch(elements.get('#app').innerHTML, /Featured/);
+    for (const sort of ['price-asc', 'price-desc', 'discount-desc', 'discount-asc']) {
+      globalThis.location = new URL(`http://localhost/?sort=${sort}`);
+      listeners.get('popstate')();
+      assert.ok(elements.get('#app').innerHTML.includes(`<option value="${sort}" selected>`));
+    }
     globalThis.location = new URL('http://localhost/50?category=boots&audience=women');
     listeners.get('popstate')();
     assert.doesNotMatch(elements.get('#app').innerHTML, /id="budget-filter"/);
     assert.ok(budgetLinks(elements.get('#app').innerHTML).startsWith('<a href="/category/boots?audience=women" data-link><span>Any</span> <strong>budget</strong></a>'));
-    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/"/);
+    assert.match(elements.get('#app').innerHTML, /class="clear-filters" href="\/deals"/);
     globalThis.location = new URL('http://localhost/today');
     listeners.get('popstate')();
     const picks = elements.get('#app').innerHTML;
@@ -214,12 +183,22 @@ test('rendered cards and detail show discount basis and audience', async () => {
     assert.match(picks, /class="picks-lead"/);
     assert.match(picks, /class="picks-timer"[^>]*>\s*<span>Next picks in<\/span>/);
     assert.equal((picks.match(/class="picks-time-tile"/g) || []).length, 3);
-    assert.equal((picks.match(/class="product-card picks-card"/g) || []).length, featuredEditions[0].length);
+    assert.deepEqual([...picks.matchAll(/class="picks-time-next">\d{2}<\/span><\/span><small>([hms])<\/small>/g)].map(match => match[1]), ['h', 'm', 's']);
+    assert.equal((picks.match(/class="product-card"/g) || []).length, edition.length);
     assert.equal((picks.match(/class="card-amazon"/g) || []).length, edition.length);
     assert.doesNotMatch(picks, /View details/);
     assert.doesNotMatch(picks, /class="product-meta">Sizes /);
     assert.doesNotMatch(picks, /id="budget-filter"/);
     assert.match(picks, /from=%2Ftoday/);
+    globalThis.location = new URL('http://localhost/?q=' + edition[0].asin);
+    listeners.get('popstate')();
+    const firstCard = html => html.match(/<article class="product-card">[\s\S]*?<\/article>/)[0].replaceAll(/\?from=[^"]+/g, '');
+    const catalogCard = firstCard(elements.get('#app').innerHTML);
+    assert.equal(firstCard(picks), catalogCard);
+    const offer = catalogCard.match(/<span class="product-badge[^"]*">([^<]+)<\/span>/)[1];
+    const feature = home.match(/<article class="product-card home-feature">[\s\S]*?<\/article>/)[0];
+    assert.ok(feature.includes(`</strong><small class="home-offer">${offer}</small></div>`));
+    assert.doesNotMatch(feature, /product-badge/);
     const deal = products.find(p => p.deal && p.discountPercent);
     const motionClasses = new Set();
     elements.get('#app').querySelector = selector => selector === '.detail-art img' ? {

@@ -13,10 +13,8 @@ if (latest) {
   time.dateTime = latest;
   time.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(latest + 'T00:00:00Z'));
   time.parentElement.hidden = false;
+  document.getElementById('edition-note').textContent = `Latest price check · ${time.textContent}`;
 }
-let seen = false;
-try { seen = !!localStorage.getItem('weekly-shortlist-intro'); } catch {}
-
 function show() {
   banner.hidden = false;
   if (window.Motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -28,17 +26,10 @@ function updateIntro() {
   invite.hidden = !preview;
   reopen.hidden = !preview;
   if (!preview) setFormOpen(false);
-  if (location.pathname.startsWith('/shoe/') || document.querySelector('.picks-page') || (document.getElementById('home-title') && !preview && location.hash !== '#weekly-shortlist')) {
-    banner.hidden = true;
-    return;
-  }
-  if (seen) return;
-  seen = true;
-  show();
-  try { localStorage.setItem('weekly-shortlist-intro', '1'); } catch {}
+  const requested = preview || location.hash === '#weekly-shortlist';
+  banner.hidden = !requested || !document.getElementById('shop');
 }
-if (document.getElementById('app').firstElementChild) updateIntro();
-if (location.hash === '#weekly-shortlist' || previewEnabled()) show();
+updateIntro();
 document.addEventListener('catalog-rendered', updateIntro);
 banner.querySelector('.shortlist-close').addEventListener('click', () => {
   banner.hidden = true;

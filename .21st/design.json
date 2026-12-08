@@ -3,11 +3,19 @@
   "project": {
     "name": "shoesunder-demo",
     "productType": "shoe deal catalog",
-    "stack": ["Vanilla JavaScript", "CSS"]
+    "stack": [
+      "Vanilla JavaScript",
+      "CSS"
+    ]
   },
   "sources": {
-    "tokens": ["public/theme.css", "public/styles.css"],
-    "components": ["public/app.js"],
+    "tokens": [
+      "public/theme.css",
+      "public/styles.css"
+    ],
+    "components": [
+      "public/app.js"
+    ],
     "assets": [
       "public/assets"
     ],
@@ -16,22 +24,21 @@
   "design": {
     "colorMode": "light",
     "colors": {
-      "ink": "#18202f",
-      "canvas": "#f7f8fb",
-      "surface": "#ffffff",
-      "coral": "#b44735"
+      "ink": "#191916",
+      "canvas": "#f3f3f3",
+      "tile": "#e7e7e5",
+      "surface": "#ffffff"
     },
     "typography": {
-      "body": "DM Sans",
-      "display": "Nunito"
+      "body": "Inter, Helvetica Neue, Arial, sans-serif",
+      "display": "Same as body"
     },
     "spacing": {},
     "radius": {},
     "shadows": {},
     "motion": {
-      "menuEntrance": "160ms fade and 4px rise",
-      "controlFeedback": "120-160ms color and shadow transitions",
-      "cardHover": "3px spring lift for a mouse pointer; shorter entrances on mobile"
+      "controlFeedback": "Native focus and selection states",
+      "cardEntrance": "Animate visible cards and respect reduced motion"
     },
     "density": "compact"
   },
@@ -41,36 +48,28 @@
     "patterns": []
   },
   "constraints": {
-    "must": ["Keep the primary mobile actions together beside Today’s Picks; use the separate compact grid for catalog dropdowns", "Preserve visible keyboard focus and reduced-motion behavior"],
-    "avoid": ["Touch hover flashes", "Animating the full product grid on load"]
+    "must": [
+      "Keep category, budget and audience links shareable",
+      "Keep the observed price, comparison basis, coupon qualifier and eligible variant available on cards",
+      "Preserve keyboard focus and reduced-motion behavior"
+    ],
+    "avoid": [
+      "Touch hover flashes",
+      "Animating the full product grid on load"
+    ]
   },
   "decisions": [
     {
-      "area": "homepage",
-      "choice": "Lead with the site's purpose and a photographed pair from the current edition. Link the five price ceilings to the full catalog and let shoppers narrow the daily picks by audience and budget.",
-      "references": ["https://www.toysunder.com/", "https://21st.dev/@kedhareswer/components/sneaker-product-hero"]
-    },
-    {
-      "area": "catalog interactions",
-      "choice": "Use CSS transitions for native controls and Motion for card, page and drawer animations. Respect reduced motion.",
-      "references": [
-        "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
-        "https://21st.dev/@alexander-rukin/components/chip",
-        "https://21st.dev/@dillionverma/components/interactive-hover-button"
-      ]
-    },
-    {
-      "area": "sorting and product navigation",
-      "choice": "On mobile, group search, Price, Discount and Offers beside Today’s Picks. The discount button cycles biggest first, smallest first and default. On a held shoe tile, center the category and audience in one line at the top of the enlarged photo. Use a medium-weight sans serif for the caption. Use a short directional detail-image slide. Keep the image trail on desktop only.",
-      "references": [
-        "https://21st.dev/@Shatlyk1011/components/animated-dropdown",
-        "https://21st.dev/@alexander-rukin/components/chip"
-      ]
-    },
-    {
-      "area": "catalog introduction and featured picks",
-      "choice": "Keep category names in the filter and place Today’s Picks first in the results row on every catalog view. Put the curated picks on a soft accent-tinted panel with white cards. Show a restrained three-tile flip countdown to a real daily selection rotation. Use a small animated callout in the catalog to make the picks easy to find, while respecting reduced motion.",
+      "area": "homepage introduction",
+      "choice": "Pair the shopping introduction with the first shoe from Today’s picks above the unfiltered homepage catalog. Keep the product photo on a warm stone surface, put the observed offer below it, and open its details in the catalog dialog.",
       "references": []
+    },
+    {
+      "area": "premium catalog",
+      "choice": "Lead with a typographic category index. Place budget and audience shortcuts above a borderless photo grid. Move brand, size, color, material and offer type into a filter drawer. Show the latest observation date in a utility strip.",
+      "references": [
+        "docs/premium example.html"
+      ]
     },
     {
       "area": "theme architecture",
@@ -78,32 +77,9 @@
       "references": []
     },
     {
-      "area": "shopper color themes",
-      "choice": "Use Coral for the storefront and keep the alternative palettes available in theme.css. Keep white and cool-gray catalog and product backgrounds and dark text in every theme so product photos remain consistent. Tint only the Today's Picks callout and panel.",
-      "references": [
-        "https://21st.dev/%40zweiundeins/components/theme-switch",
-        "https://www.nngroup.com/articles/color-enhance-design/",
-        "https://www.w3.org/TR/WCAG22/#contrast-minimum"
-      ]
-    },
-    {
       "area": "product detail title",
       "choice": "Show the product name without an added trailing dot.",
       "references": []
-    },
-    {
-      "area": "site header",
-      "choice": "Place the shoe icon and ShoesUnder wordmark in the dark masthead, above the catalog filters. Keep price information in the introduction, product details and footer.",
-      "references": []
-    },
-    {
-      "area": "mobile navigation and catalog prices",
-      "choice": "Use a three-line icon on the dark masthead and a matching close icon inside the drawer. Group the observed price, reference price and offer beneath the shoe name. Label coupon prices as before coupon.",
-      "references": [
-        "https://github.com/VoltAgent/awesome-design-md/blob/7bbe41f49bf73c902d5825b4374976c3be3f3f62/design-md/nike/DESIGN.md",
-        "https://21st.dev/@wensity/components/animated-hamburger-menu",
-        "https://21st.dev/@shadcnstore/components/product-card-1"
-      ]
     },
     {
       "area": "site information",
@@ -117,7 +93,9 @@
     {
       "area": "brand picker",
       "choice": "Keep the search field and Clear action above the scrolling list. Align brand marks, names and checkboxes in three columns and keep the menu open for multiple choices.",
-      "references": ["https://21st.dev/@originui/components/multiselect"]
+      "references": [
+        "https://21st.dev/@originui/components/multiselect"
+      ]
     }
   ],
   "evidence": [],
