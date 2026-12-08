@@ -1,3 +1,4 @@
+import { fetchRetailPage, readRetailHtml } from './retailer-fetch.js';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { products } from '../public/catalog-source.js';
 import { productImages } from '../public/catalog-images.js';
@@ -29,9 +30,9 @@ let fetched = 0, unavailable = 0;
 for (let index = 0; index < selected.length; index += batchSize) {
   await Promise.all(selected.slice(index, index + batchSize).map(async product => {
     try {
-      const response = await fetch(product.productUrl, { headers, signal: AbortSignal.timeout(25000) });
-      if (!response.ok) { unavailable++; return; }
-      const html = await response.text();
+      const response = await fetchRetailPage(product.productUrl, { headers, signal: AbortSignal.timeout(25000) });
+      if (!response.ok) { await response.body?.cancel(); unavailable++; return; }
+      const html = await readRetailHtml(response);
       if (!html.includes(product.asin) || /Enter the characters you see below/i.test(html)) { unavailable++; return; }
       const result = parseProductMetadata(html, product.asin, product.title);
       if (!result.sizes.length && !result.color) { unavailable++; return; }

@@ -1,8 +1,9 @@
+import { fetchRetailPage, readRetailHtml } from './retailer-fetch.js';
 import { randomUUID } from 'node:crypto';
 import { rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { searchResultPages } from './search-pages.js';
+import { resultCardHtml, searchResultPages } from './search-pages.js';
 
 const SEARCHES = [
   ['Sneakers', 'sneakers shoes'],
@@ -42,6 +43,11 @@ export function isShoe(title) {
   return !/\b(shoe\s*(?:laces?|racks?|organizers?|boxes?|horns?|cleaners?|polish|bags?|charms?|covers?|trees?|stretchers?|shapers?|inserts?|dryers?)|boot\s*dryers?|fracture\s*boots?|cam\s*walker|massagers?|compression\s*recovery\s*boots?|shoelaces?|insoles?|socks?|orthotics?|cleaning|storage|accessories|stickers?|shirts?|pants?|dresses?|gloves?|hats?|blu[ -]?ray|dvd|movie|film|soundtrack|video game|book)\b/i.test(title);
 }
 
+export function cardPriceWidget(card) {
+  const tag = /<div\b[^>]*\sdata-cy=["']price-recipe["'][^>]*>/i.exec(card);
+  return tag ? resultCardHtml(card, tag) : '';
+}
+
 export function parseCard(card, asin, category, sourceUrl, observedDate) {
   const titleStart = card.indexOf('data-cy="title-recipe"');
   if (titleStart < 0) return null;
@@ -63,9 +69,8 @@ export function parseCard(card, asin, category, sourceUrl, observedDate) {
     productUrl: `https://www.amazon.com/dp/${asin}`,
     sourceUrl, observedDate
   };
-  const priceStart = card.indexOf('data-cy="price-recipe"', titleStart);
-  if (priceStart >= 0) {
-    const priceBlock = card.slice(priceStart, priceStart + 7000);
+  const priceBlock = cardPriceWidget(card);
+  if (priceBlock) {
     const price = /<span\b(?=[^>]*\bclass="[^"]*\ba-price\b[^"]*")(?=[^>]*\bdata-a-color="base")[^>]*>\s*<span\b[^>]*\bclass="a-offscreen"[^>]*>([^<]+)<\/span>/i.exec(priceBlock)?.[1];
     const amount = /^\$([\d,]+\.\d{2})$/.exec(price?.trim() ?? '');
     if (amount) product.price = Number(amount[1].replaceAll(',', ''));
@@ -97,15 +102,15 @@ async function collect() {
   const products = [];
   const asins = new Set();
   async function loadPage(sourceUrl) {
-    const response = await fetch(sourceUrl, {
-      redirect: 'manual',
+    const response = await fetchRetailPage(sourceUrl, {
       signal: AbortSignal.timeout(30000),
       headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en;q=0.9' }
     });
     if (response.status !== 200 || response.url !== sourceUrl) {
+      await response.body?.cancel();
       throw new Error(`Search request failed at ${sourceUrl}: HTTP ${response.status}`);
     }
-    return response.text();
+    return readRetailHtml(response);
   }
   for (const [category, query] of SEARCHES) {
     const firstUrl = 'https://www.amazon.com/s?k=' + encodeURIComponent(query) + '&page=1';

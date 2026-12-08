@@ -1,4 +1,7 @@
 dist/
+/dist.stage-*/
+/dist.previous/
+/dist.lock/
 # Static information pages generated from scripts/information-pages.js.
 /public/about/
 /public/editorial-standard/

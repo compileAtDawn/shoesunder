@@ -1,4 +1,5 @@
-import { cp, mkdir, rm, stat } from 'node:fs/promises';
+import { publishDirectory } from './publish-directory.js';
+import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { audiences, categories, products, hasDealSavings } from '../public/catalog.js';
 import { products as sourceProducts } from '../public/catalog-source.js';
@@ -80,7 +81,5 @@ for (const [index, source] of sourceProducts.entries()) {
 }
 const dist = resolve('dist');
 await writeInformationPages(resolve('public'));
-await rm(dist, { recursive: true, force: true });
-await mkdir(dist);
-await cp(resolve('public'), dist, { recursive: true });
+await publishDirectory(resolve('public'), dist);
 console.log(`Built ${products.length} catalog products in dist/`);

@@ -1,3 +1,4 @@
+import { fetchRetailPage, fetchRetailImage, readRetailHtml, readRetailImage } from './retailer-fetch.js';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,9 +11,12 @@ import { resultCardHtml } from './search-pages.js';
 const agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';
 
 async function readImagePage(url) {
-  const response = await fetch(url, { headers: { 'user-agent': agent, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw Object.assign(new Error('HTTP ' + response.status), { stopCollection: [401, 403, 429].includes(response.status) });
-  return response.text();
+  const response = await fetchRetailPage(url, { headers: { 'user-agent': agent, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw Object.assign(new Error('HTTP ' + response.status), { stopCollection: [401, 403, 429].includes(response.status) });
+  }
+  return readRetailHtml(response);
 }
 
 async function saveFile(path, data) {
@@ -94,9 +98,12 @@ export async function collectImages(products, { requested, loadPage = readImageP
       try {
         // Amazon can serve a WebP rendition even when the asset URL ends in .jpg.
         const jpegUrl = image.url.replace(/_FMwebp_(?=\.jpg$)/i, '_');
-        const response = await fetch(jpegUrl, { signal: AbortSignal.timeout(30000) });
-        if (!response.ok || !response.headers.get('content-type')?.startsWith('image/jpeg')) return;
-        bytes = Buffer.from(await response.arrayBuffer());
+        const response = await fetchRetailImage(jpegUrl, { signal: AbortSignal.timeout(30000) });
+        if (!response.ok || !response.headers.get('content-type')?.startsWith('image/jpeg')) {
+          await response.body?.cancel();
+          return;
+        }
+        bytes = await readRetailImage(response);
       } catch { return; }
       if (bytes.length < 2000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return;
       await saveFile(`public/assets/products/${asin}.jpg`, bytes);

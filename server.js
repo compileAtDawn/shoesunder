@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
+import { open, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { writeInformationPages } from './scripts/information-pages.js';
 
@@ -17,26 +18,49 @@ export function resolveRequest(pathname) {
   return target;
 }
 
-export const app = createServer(async (request, response) => {
+async function sendFile(target, request, response) {
+  if ((await stat(target)).isDirectory()) target = resolve(target, 'index.html');
+  const file = await open(target, 'r');
+  try {
+    const info = await file.stat();
+    if (!info.isFile()) throw Object.assign(new Error('Not a file'), { code: 'ENOENT' });
+    response.writeHead(200, {
+      'Content-Type': mime[extname(target)] || 'application/octet-stream',
+      'Content-Length': info.size, 'Cache-Control': 'no-cache'
+    });
+    if (request.method === 'HEAD') response.end();
+    else await pipeline(file.createReadStream(), response);
+  } finally { await file.close(); }
+}
+
+async function handleRequest(request, response) {
+  if (!URL.canParse(request.url, 'http://localhost')) {
+    response.writeHead(400).end();
+    return;
+  }
+  const pathname = new URL(request.url, 'http://localhost').pathname;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
-  const pathname = new URL(request.url, 'http://localhost').pathname;
   let target = resolveRequest(pathname);
   if (!target) { response.writeHead(400).end(); return; }
   try {
-    if ((await stat(target)).isDirectory()) target = resolve(target, 'index.html');
-    const bytes = await readFile(target);
-    response.writeHead(200, { 'Content-Type': mime[extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    response.end(request.method === 'HEAD' ? undefined : bytes);
-  } catch {
-    if (/^\/(?:shoe\/[^/]+|10|25|50|100|150|deals|today|category\/[^/]+)\/?$/.test(pathname)) {
-      const bytes = await readFile(resolve(root, 'index.html'));
-      response.writeHead(200, { 'Content-Type': mime['.html'], 'Cache-Control': 'no-cache' });
-      response.end(request.method === 'HEAD' ? undefined : bytes);
+    await sendFile(target, request, response);
+  } catch (error) {
+    if (response.headersSent || !['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
+    if (pathname === '/' || /^\/(?:shoe\/[^/]+|10|25|50|100|150|deals|today|category\/[^/]+)\/?$/.test(pathname)) {
+      await sendFile(resolve(root, 'index.html'), request, response);
     } else response.writeHead(404).end('Not found');
   }
+}
+
+export const app = createServer((request, response) => {
+  handleRequest(request, response).catch(() => {
+    if (response.destroyed) return;
+    if (response.headersSent) response.destroy();
+    else response.writeHead(503, { 'Cache-Control': 'no-store' }).end('Temporarily unavailable');
+  });
 });
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve('server.js')) {

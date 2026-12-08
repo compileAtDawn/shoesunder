@@ -30,7 +30,7 @@ Open <http://localhost:3000>. To use another port, set `PORT` before starting th
 npm run build
 ```
 
-The build requires at least 300 mapped products and validates source records, unique ASINs and slugs, Amazon links, categories, observation dates, preservation of known or unknown prices, and mapped image files. It removes and recreates `dist/`, then copies `public/` into it. To serve the build locally, run `SHOESUNDER_STATIC_ROOT=dist npm run dev` on macOS/Linux or `$env:SHOESUNDER_STATIC_ROOT='dist'; npm run dev` in PowerShell.
+The build requires at least 300 mapped products and validates source records, unique ASINs and slugs, Amazon links, categories, observation dates, preservation of known or unknown prices, and mapped image files. It builds a complete copy beside `dist/` before switching directories. A failed copy keeps the previous build available. Publication uses a shared filesystem lock. If a publisher is killed, stop all publishers, restore `dist.previous` if `dist` is missing, then clear the abandoned backup and `dist.lock` before rebuilding. To serve the build locally, run `SHOESUNDER_STATIC_ROOT=dist npm run dev` on macOS/Linux or `$env:SHOESUNDER_STATIC_ROOT='dist'; npm run dev` in PowerShell.
 
 For static hosting, serve `dist/` at the domain root and configure a single-page app fallback that serves `index.html` for direct visits to routes such as `/shoe/b0c2jzmcpc`, `/category/running`, and `/25`. The `/today` route also has its own entry file for direct visits; keep `public/today/index.html` in sync with `public/index.html`. The app uses root-relative paths for routes and assets, so hosting it under a subpath requires code changes. The local development server already handles these routes.
 

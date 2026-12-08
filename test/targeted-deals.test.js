@@ -367,6 +367,23 @@ test('the collector stops on an HTTP 200 Amazon interstitial and retains the cat
   assert.match(run.stdout, /Requests made 1\b/);
 });
 
+test('a priced product detail takes precedence over a coupon on a search card', async () => {
+  const card = '<div data-component-type="s-search-result" data-asin="' + sale + '">' +
+    '<div data-cy="title-recipe"><h2 class="a-text-normal">Sample shoe</h2></div>' +
+    '<div data-cy="price-recipe"><span class="a-price" data-a-color="base"><span class="a-offscreen">$42.00</span></span></div>' +
+    '<span class="s-coupon-unclipped">Save 10% with coupon</span></div>';
+  const events = [];
+  const { verified, examined } = await collectTargetedDeals(async url => {
+    const location = new URL(url);
+    if (location.pathname.endsWith(sale)) return productPage(sale, '42.00');
+    if (location.pathname.endsWith(fullPrice)) return productPage(fullPrice, '75.00');
+    return card;
+  }, '2026-12-06', 'mens boots', { includeDepartments: true, catalog: [], report: event => events.push(event) });
+  assert.ok(events.some(event => event.event === 'card-offer' && event.asin === sale && event.couponPercent === 10));
+  assert.ok(examined.has(sale));
+  assert.equal(verified.has(sale), false);
+});
+
 test('only a measurable price reduction or an explicit percentage coupon qualifies', () => {
   const typical = variantObservation(productPage(sale, '89.74', 'Typical price: $121.09'), sale).offer;
   assert.equal(typical.referencePriceType, 'typical');

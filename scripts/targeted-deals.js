@@ -1,4 +1,4 @@
-import { isShoe, parseCard, plainText } from './collect-amazon.js';
+import { cardPriceWidget, isShoe, parseCard, plainText } from './collect-amazon.js';
 import { jsonValueAfter, matchesProductPage, productPageBrand } from './product-metadata.js';
 import { materialsInText } from '../public/materials.js';
 import { audienceFromTitle } from '../public/catalog.js';
@@ -67,6 +67,20 @@ function savings(price, listText, couponText) {
     ...(referencePrice > price ? { referencePrice } : {}),
     ...(referencePrice > price && /^typical/i.test(basis[1]) ? { referencePriceType: 'typical' } : {}),
     ...(hasCoupon ? { couponPercent: percent } : {}) };
+}
+
+export function resultCardSavings(card, price, asin) {
+  for (const [, id] of card.matchAll(/<[^>]+\sdata-(?:csa-c-)?asin=["']([A-Z0-9]{10})["']/gi)) {
+    if (id !== asin) return null;
+  }
+  const pricing = cardPriceWidget(card);
+  const coupons = [];
+  // Coupon badges may be a separate row from the price recipe.
+  for (const [, label] of card.matchAll(/<span\b[^>]*\sclass=["'][^"']*\bs-coupon-(?:unclipped|highlight-color)\b[^"']*["'][^>]*>([^<>]*)<\/span>/gi)) {
+    const percent = /^(?:save\s+|apply\s+)?([1-9]\d?|100)\s*%(?:\s+(?:(?:with|off)\s+)?coupon)?$/i.exec(plainText(label))?.[1];
+    if (percent) coupons.push(percent + '% coupon');
+  }
+  return savings(price, plainText(pricing), coupons.join(' '));
 }
 
 // Isolate a single product widget so ads, installments and other colors cannot
@@ -247,20 +261,12 @@ export async function collectTargetedDeals(loadPage, observedDate, term, {
       if (product && !candidate.product.title) candidate.product = product;
       if (product && candidate.product.brand === 'Unspecified') candidate.product.brand = product.brand;
       // A department result can establish a discount even if the detail page is unavailable.
-      if (!includeDepartments || !product || candidate.rejected) continue;
-      const text = plainText(card);
-      const offer = savings(product.price, text, text);
-      if (examined.has(asin)) {
-        if (offer?.couponPercent && candidate.priceObservation?.price === product.price && !verified.has(asin)) {
-          verified.set(asin, { ...candidate.priceObservation, dealType: 'coupon', couponPercent: offer.couponPercent });
-          report({ event: 'product', asin, outcome: 'card-coupon', price: product.price });
-        }
-        continue;
-      }
+      if (!includeDepartments || !product || candidate.rejected || examined.has(asin)) continue;
+      const offer = resultCardSavings(card, product.price, asin);
       if (offer && (!verified.has(asin) || offer.referencePrice)) {
         report({ event: 'card-offer', asin, ...offer });
         const image = /<img\b(?=[^>]*\bclass="s-image")[^>]*\bsrc="(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+\.jpg)"/i.exec(card);
-        verified.set(asin, { ...product, ...offer, category: category(product.brand + ' ' + product.title),
+        verified.set(asin, { ...product, ...offer, offerEvidence: { source: 'search-widget', url: sourceUrl }, category: category(product.brand + ' ' + product.title),
           ...(image ? { imageUrl: image[1] } : {}) });
       }
     }
@@ -342,13 +348,14 @@ export async function collectTargetedDeals(loadPage, observedDate, term, {
         title, category: observation.category, audience: observation.audience, price: observation.price,
         brand: product.brand === 'Unspecified' ? productPageBrand(html, product.asin) ?? product.brand : product.brand,
         ...(observation.imageUrl ? { imageUrl: observation.imageUrl } : {}) };
-      if (card?.dealType !== 'coupon' || card.price !== observation.price) verified.delete(product.asin);
-      decision(verified.has(product.asin) ? 'card-coupon' : 'no-measurable-savings', { price: observation.price });
+      verified.delete(product.asin);
+      decision('no-measurable-savings', { price: observation.price });
       return;
     }
     const style = observation.combat ? 'Combat' : observation.barefoot ? 'Barefoot' : observation.chelsea ? 'Chelsea' : observation.fashion ? 'Fashion' : null;
     verified.set(product.asin, {
-      ...product, ...observation.offer, title: observation.title || product.title,
+      ...product, ...observation.offer, offerEvidence: { source: 'product-widget', url: product.productUrl },
+      title: observation.title || product.title,
       category: observation.chelsea ? 'Boots' : observation.fashion ? 'Sneakers' : observation.category,
       audience: observation.audience,
       brand: product.brand === 'Unspecified' ? productPageBrand(html, product.asin) ?? product.brand : product.brand,

@@ -1,3 +1,4 @@
+import { fetchRetailPage, readRetailHtml } from './retailer-fetch.js';
 import { mkdir, open, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -23,12 +24,12 @@ let accessError;
 
 async function loadPage(url, { allowMissing = false } = {}) {
   if (accessError) throw accessError;
-  let response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+  let response = await fetchRetailPage(url, { signal: AbortSignal.timeout(45000) });
   if (!allowMissing && [502, 503, 504].includes(response.status) && !response.headers.has('retry-after') &&
       !response.headers.has('x-amzn-waf-action')) {
     await response.body?.cancel();
     await new Promise(resolve => setTimeout(resolve, 3000));
-    response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+    response = await fetchRetailPage(url, { signal: AbortSignal.timeout(45000) });
   }
   const challenge = /^(?:challenge|captcha)$/i.test(response.headers.get('x-amzn-waf-action') ?? '');
   if (challenge || !response.ok) {
@@ -42,7 +43,7 @@ async function loadPage(url, { allowMissing = false } = {}) {
     }
     throw error;
   }
-  const html = await response.text();
+  const html = await readRetailHtml(response);
   const challengeShell = /<title>\s*(?:&nbsp;)?\s*<\/title>/i.test(html) && /\btriggerInterstitialChallenge\b/.test(html);
   if (challengeShell || /Enter the characters you see below|id="captchacharacters"|Click the button below to continue shopping/i.test(html)) {
     accessError = Object.assign(new Error('Amazon returned a verification page at ' + url), { stopCollection: true });
@@ -52,7 +53,7 @@ async function loadPage(url, { allowMissing = false } = {}) {
 }
 
 function retireOffer(product) {
-  const { dealType, referencePrice, referencePriceType, couponPercent, offerVariant, ...observation } = product;
+  const { dealType, referencePrice, referencePriceType, couponPercent, offerVariant, offerEvidence, ...observation } = product;
   return observation;
 }
 
@@ -88,7 +89,7 @@ if (!verified.size && !examined.size) {
     if (!product.dealType) return priceOnly.get(product.asin) ?? product;
     // Missing from a partial run is different from observing that a price reduction ended.
     if ((targetedOnly || captureRun || incomplete) && hasDealSavings(product) &&
-        !(examined.has(product.asin) && product.dealType === 'reference-price')) return product;
+        !examined.has(product.asin)) return product;
     return priceOnly.get(product.asin) ?? retireOffer(product);
   });
   for (const [asin, product] of verified) if (!byAsin.has(asin)) output.push(product);
