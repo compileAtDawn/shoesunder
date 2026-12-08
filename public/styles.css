@@ -112,6 +112,7 @@ html:has(dialog[open]) { overflow: hidden; }
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   padding-block: 4px;
+  padding-inline-end: .12em; /* Allow for the final glyph's overhang with tight letter spacing. */
   font-size: clamp(20px, calc(3.5cqi - .33rem), 64px);
   font-weight: 500;
   line-height: 1.08;
