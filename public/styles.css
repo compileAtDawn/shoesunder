@@ -74,7 +74,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .home-feature-link { display: grid; gap: 6px; padding: clamp(16px, 1.8vw, 30px); border-radius: 8px; background: var(--su-feature-surface); }
 .home-feature .home-feature-link::after { content: none; }
 .home-feature .home-feature-link:is(:hover, :focus-visible) { text-decoration: none; }
-.home-feature-link:is(:hover, :focus-visible) .home-model { text-decoration: underline; text-underline-offset: 4px; }
 .home-feature-label { font-size: 13px; font-weight: 550; }
 .home-feature .product-art { height: clamp(164px, 16vw, 290px); aspect-ratio: auto; overflow: hidden; background: transparent; }
 .home-feature .product-art img { padding: 0 4%; }
